@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#111111">
+<title>SOS SERVICES | خدماتك بسهولة</title>
+<style>
+:root{--red:#e32636;--bg:#090909;--panel:#151515;--muted:#b9b9b9}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 85% 10%,#401015 0,transparent 34%),var(--bg);color:#fff;font-family:Arial,Tahoma,sans-serif;line-height:1.7}
+.wrap{max-width:980px;margin:auto;padding:22px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0 32px}
+.logo{font-weight:900;font-size:23px;letter-spacing:1px}.logo span{color:var(--red)}
+.lang{border:1px solid #555;background:#171717;color:#fff;border-radius:30px;padding:9px 16px;font-weight:bold}
+.hero{padding:44px 26px;text-align:center;border:1px solid #3b2023;border-radius:26px;background:linear-gradient(145deg,#1a1a1a,#100d0e);box-shadow:0 18px 55px #0008}
+.pill{display:inline-block;color:#ff7c86;border:1px solid #733039;background:#351318;padding:4px 13px;border-radius:30px;font-size:13px}
+h1{font-size:clamp(36px,7vw,64px);line-height:1.15;margin:18px 0 10px}h1 b{color:var(--red)}
+.lead{color:#ddd;max-width:620px;margin:0 auto 26px;font-size:18px}
+.download{display:inline-block;background:var(--red);color:white;text-decoration:none;padding:15px 28px;border-radius:12px;font-size:18px;font-weight:800;box-shadow:0 8px 25px #e3263644}
+.download:hover{filter:brightness(1.12)}.hint{font-size:13px;color:#aaa;margin-top:12px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:22px 0}
+.card{background:var(--panel);border:1px solid #292929;border-radius:18px;padding:22px}
+.card h2{margin:0 0 8px;color:#fff;font-size:21px}.card p{margin:0;color:var(--muted)}
+.qrbox{text-align:center}.qrbox img{display:block;background:white;padding:10px;border-radius:12px;width:170px;height:170px;margin:12px auto}
+footer{text-align:center;color:#888;padding:26px 10px;font-size:13px}
+@media(max-width:650px){.grid{grid-template-columns:1fr}.hero{padding:34px 18px}.wrap{padding:15px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><div class="logo"><span>SOS</span> SERVICES</div><button class="lang" id="langBtn">Français</button></header>
+<main>
+<section class="hero">
+<div class="pill" id="eyebrow">الموقع الرسمي</div>
+<h1 id="title">كل خدماتك مع <b>SOS SERVICES</b></h1>
+<p class="lead" id="lead">حمّل التطبيق بسهولة ومجاناً، وابدأ الاستفادة من خدماتنا مباشرة.</p>
+<a class="download" href="base.apk" download id="downloadBtn">⬇ تحميل التطبيق مجاناً</a>
+<div class="hint" id="hint">تحميل مباشر لملف Android APK — بدون إنشاء حساب.</div>
+</section>
+<section class="grid">
+<div class="card"><h2 id="infoTitle">عن التطبيق</h2><p id="infoText">تطبيق SOS SERVICES بين يديك. حمّله على هاتفك واستعمله بسهولة.</p></div>
+<div class="card qrbox"><h2 id="qrTitle">امسح الرمز للزيارة</h2><p id="qrText">وجّه كاميرا هاتفك نحو الرمز لفتح صفحة التحميل.</p><img id="qr" alt="QR code"><p class="hint" id="qrHint">الرمز مرتبط برابط هذه الصفحة.</p></div>
+</section>
+</main>
+<footer>© <span id="year"></span> SOS SERVICES</footer>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrious/4.0.2/qrious.min.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+let fr=false;
+const copy={
+ar:{eyebrow:"الموقع الرسمي",title:'كل خدماتك مع <b>SOS SERVICES</b>',lead:"حمّل التطبيق بسهولة ومجاناً، وابدأ الاستفادة من خدماتنا مباشرة.",download:"⬇ تحميل التطبيق مجاناً",hint:"تحميل مباشر لملف Android APK — بدون إنشاء حساب.",infoTitle:"عن التطبيق",infoText:"تطبيق SOS SERVICES بين يديك. حمّله على هاتفك واستعمله بسهولة.",qrTitle:"امسح الرمز للزيارة",qrText:"وجّه كاميرا هاتفك نحو الرمز لفتح صفحة التحميل.",qrHint:"الرمز مرتبط برابط هذه الصفحة.",btn:"Français",dir:"rtl"},
+fr:{eyebrow:"Site officiel",title:'Tous vos services avec <b>SOS SERVICES</b>',lead:"Téléchargez l’application gratuitement et commencez à utiliser nos services.",download:"⬇ Télécharger gratuitement",hint:"Téléchargement direct du fichier Android APK — sans inscription.",infoTitle:"À propos",infoText:"SOS SERVICES à portée de main. Téléchargez l’application sur votre téléphone.",qrTitle:"Scannez pour visiter",qrText:"Pointez l’appareil photo de votre téléphone vers ce code pour ouvrir la page.",qrHint:"Le code QR utilise l’adresse de cette page.",btn:"العربية",dir:"ltr"}
+};
+function render(){
+const c=fr?copy.fr:copy.ar;document.documentElement.lang=fr?"fr":"ar";document.documentElement.dir=c.dir;
+["eyebrow","title","lead","downloadBtn","hint","infoTitle","infoText","qrTitle","qrText","qrHint"].forEach(k=>$(k).innerHTML=c[k]);
+$("langBtn").textContent=c.btn;
+}
+$("langBtn").addEventListener("click",()=>{fr=!fr;render()});
+$("year").textContent=new Date().getFullYear();
+if(window.QRious){const qr=new QRious({value:location.href,width:220,height:220,level:"H"});$("qr").src=qr.toDataURL();}
+render();
+</script>
+</body></html>
