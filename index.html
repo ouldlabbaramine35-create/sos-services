@@ -1,65 +1,412 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#111111">
-<title>SOS SERVICES | خدماتك بسهولة</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071426">
+<title>SOS SERVICES</title>
+
 <style>
-:root{--red:#e32636;--bg:#090909;--panel:#151515;--muted:#b9b9b9}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 85% 10%,#401015 0,transparent 34%),var(--bg);color:#fff;font-family:Arial,Tahoma,sans-serif;line-height:1.7}
-.wrap{max-width:980px;margin:auto;padding:22px}
-header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0 32px}
-.logo{font-weight:900;font-size:23px;letter-spacing:1px}.logo span{color:var(--red)}
-.lang{border:1px solid #555;background:#171717;color:#fff;border-radius:30px;padding:9px 16px;font-weight:bold}
-.hero{padding:44px 26px;text-align:center;border:1px solid #3b2023;border-radius:26px;background:linear-gradient(145deg,#1a1a1a,#100d0e);box-shadow:0 18px 55px #0008}
-.pill{display:inline-block;color:#ff7c86;border:1px solid #733039;background:#351318;padding:4px 13px;border-radius:30px;font-size:13px}
-h1{font-size:clamp(36px,7vw,64px);line-height:1.15;margin:18px 0 10px}h1 b{color:var(--red)}
-.lead{color:#ddd;max-width:620px;margin:0 auto 26px;font-size:18px}
-.download{display:inline-block;background:var(--red);color:white;text-decoration:none;padding:15px 28px;border-radius:12px;font-size:18px;font-weight:800;box-shadow:0 8px 25px #e3263644}
-.download:hover{filter:brightness(1.12)}.hint{font-size:13px;color:#aaa;margin-top:12px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:22px 0}
-.card{background:var(--panel);border:1px solid #292929;border-radius:18px;padding:22px}
-.card h2{margin:0 0 8px;color:#fff;font-size:21px}.card p{margin:0;color:var(--muted)}
-.qrbox{text-align:center}.qrbox img{display:block;background:white;padding:10px;border-radius:12px;width:170px;height:170px;margin:12px auto}
-footer{text-align:center;color:#888;padding:26px 10px;font-size:13px}
-@media(max-width:650px){.grid{grid-template-columns:1fr}.hero{padding:34px 18px}.wrap{padding:15px}}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+ font-family:Arial,sans-serif;
+ background:#f2f5fa;
+ color:#17243a;
+}
+
+header{
+ background:linear-gradient(135deg,#071426,#123b63);
+ color:#ffffff;
+ padding:25px 18px 35px;
+ border-radius:0 0 28px 28px;
+}
+.top{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+}
+.logo{
+ font-size:24px;
+ font-weight:900;
+ letter-spacing:1px;
+}
+.logo span{color:#20c6e8}
+.lang{
+ border:1px solid #ffffff55;
+ background:#ffffff15;
+ color:#ffffff;
+ padding:9px 13px;
+ border-radius:20px;
+ cursor:pointer;
+ font-weight:bold;
+}
+
+.hero{margin-top:30px}
+.hero h1{font-size:27px;line-height:1.5}
+.hero p{color:#c5d5e8;margin-top:9px;line-height:1.7}
+.online{
+ display:inline-block;
+ background:#0e9c79;
+ padding:7px 13px;
+ border-radius:20px;
+ font-size:12px;
+ margin-top:15px;
+}
+
+.container{
+ padding:20px 16px;
+ max-width:650px;
+ margin:auto;
+}
+.section-title{
+ font-size:19px;
+ font-weight:bold;
+ margin:22px 0 15px;
+}
+
+.services{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:12px;
+}
+.service{
+ background:#ffffff;
+ padding:18px 12px;
+ border-radius:17px;
+ box-shadow:0 4px 15px #152a4410;
+ border:1px solid #edf0f5;
+}
+.service .ico{font-size:27px;margin-bottom:12px}
+.service h3{font-size:14px;margin-bottom:7px}
+.service p{font-size:12px;color:#778397;line-height:1.6}
+
+.form-box{
+ background:#ffffff;
+ border-radius:20px;
+ padding:20px;
+ box-shadow:0 5px 20px #152a4410;
+}
+label{
+ display:block;
+ font-size:13px;
+ font-weight:bold;
+ margin:15px 0 8px;
+}
+input,select,textarea{
+ width:100%;
+ padding:13px;
+ border:1px solid #dfe5ed;
+ border-radius:11px;
+ font-size:14px;
+ background:#fafcff;
+ outline:none;
+}
+input:focus,select:focus,textarea:focus{border-color:#159dc9}
+textarea{height:95px;resize:vertical}
+
+.location{
+ background:#edf8fc;
+ color:#087b9f;
+ border:1px solid #c9eaf5;
+ padding:12px;
+ border-radius:10px;
+ width:100%;
+ margin-top:10px;
+ font-weight:bold;
+ cursor:pointer;
+}
+#gpsText{
+ font-size:12px;
+ color:#66758b;
+ margin-top:8px;
+ direction:ltr;
+ text-align:left;
+}
+
+.send{
+ width:100%;
+ padding:16px;
+ border:0;
+ border-radius:13px;
+ background:linear-gradient(100deg,#08a982,#087c9d);
+ color:#ffffff;
+ font-weight:bold;
+ font-size:16px;
+ margin-top:20px;
+ cursor:pointer;
+}
+.call{
+ display:block;
+ text-align:center;
+ text-decoration:none;
+ background:#102b49;
+ color:#ffffff;
+ padding:15px;
+ border-radius:13px;
+ margin-top:12px;
+ font-weight:bold;
+}
+.apk-btn{
+ display:block;
+ text-align:center;
+ text-decoration:none;
+ background:#ef4444;
+ color:#ffffff;
+ padding:15px;
+ border-radius:13px;
+ margin-top:12px;
+ font-weight:bold;
+}
+
+footer{
+ background:#071426;
+ color:#aebed0;
+ text-align:center;
+ padding:25px 12px;
+ margin-top:30px;
+ font-size:12px;
+ line-height:2;
+}
+footer strong{color:#ffffff}
 </style>
 </head>
+
 <body>
-<div class="wrap">
-<header><div class="logo"><span>SOS</span> SERVICES</div><button class="lang" id="langBtn">Français</button></header>
-<main>
-<section class="hero">
-<div class="pill" id="eyebrow">الموقع الرسمي</div>
-<h1 id="title">كل خدماتك مع <b>SOS SERVICES</b></h1>
-<p class="lead" id="lead">حمّل التطبيق بسهولة ومجاناً، وابدأ الاستفادة من خدماتنا مباشرة.</p>
-<a class="download" href="base.apk" download id="downloadBtn">⬇ تحميل التطبيق مجاناً</a>
-<div class="hint" id="hint">تحميل مباشر لملف Android APK — بدون إنشاء حساب.</div>
-</section>
-<section class="grid">
-<div class="card"><h2 id="infoTitle">عن التطبيق</h2><p id="infoText">تطبيق SOS SERVICES بين يديك. حمّله على هاتفك واستعمله بسهولة.</p></div>
-<div class="card qrbox"><h2 id="qrTitle">امسح الرمز للزيارة</h2><p id="qrText">وجّه كاميرا هاتفك نحو الرمز لفتح صفحة التحميل.</p><img id="qr" alt="QR code"><p class="hint" id="qrHint">الرمز مرتبط برابط هذه الصفحة.</p></div>
-</section>
+
+<header>
+ <div class="top">
+  <div class="logo">SOS <span>SERVICES</span></div>
+  <button class="lang" type="button" onclick="toggleLang()" id="langBtn">FR</button>
+ </div>
+
+ <div class="hero">
+  <h1 id="welcome">خدمات الصيانة والتركيب في منزلك</h1>
+  <p id="subtitle">خدمة احترافية، سرعة في التدخل وجودة في العمل. نحن رهن إشارتكم.</p>
+  <div class="online" id="available">● متاحون 24/24 - 7/7</div>
+ </div>
+</header>
+
+<main class="container">
+
+ <h2 class="section-title" id="servicesTitle">خدماتنا</h2>
+
+ <div class="services">
+  <div class="service">
+   <div class="ico">⚡</div>
+   <h3 data-ar="الكهرباء المنزلية" data-fr="Électricité domestique">الكهرباء المنزلية</h3>
+   <p data-ar="تركيب وإصلاح الأعطال الكهربائية." data-fr="Installation et réparation électrique.">تركيب وإصلاح الأعطال الكهربائية.</p>
+  </div>
+
+  <div class="service">
+   <div class="ico">📹</div>
+   <h3 data-ar="كاميرات المراقبة" data-fr="Caméras de surveillance">كاميرات المراقبة</h3>
+   <p data-ar="تركيب وصيانة أنظمة المراقبة." data-fr="Installation et maintenance des caméras.">تركيب وصيانة أنظمة المراقبة.</p>
+  </div>
+
+  <div class="service">
+   <div class="ico">📶</div>
+   <h3 data-ar="نقاط الولوج Wi-Fi" data-fr="Points d'accès Wi-Fi">نقاط الولوج Wi-Fi</h3>
+   <p data-ar="تركيب وصيانة أجهزة تقوية وتوزيع الإنترنت." data-fr="Installation et maintenance Wi-Fi.">تركيب وصيانة أجهزة تقوية وتوزيع الإنترنت.</p>
+  </div>
+
+  <div class="service">
+   <div class="ico">📺</div>
+   <h3 data-ar="التلفاز وملحقاته" data-fr="Télévision et accessoires">التلفاز وملحقاته</h3>
+   <p data-ar="تركيب التلفاز وصيانة ملحقاته." data-fr="Installation TV et accessoires.">تركيب التلفاز وصيانة ملحقاته.</p>
+  </div>
+
+  <div class="service">
+   <div class="ico">🔔</div>
+   <h3 data-ar="الإنترفون والجرس" data-fr="Interphone et sonnette">الإنترفون والجرس</h3>
+   <p data-ar="تركيب وإصلاح أجهزة الاتصال والجرس." data-fr="Installation et réparation interphone.">تركيب وإصلاح أجهزة الاتصال والجرس.</p>
+  </div>
+
+  <div class="service">
+   <div class="ico">🚘</div>
+   <h3 data-ar="النوافذ الكهربائية" data-fr="Vitres électriques">النوافذ الكهربائية</h3>
+   <p data-ar="خدمات تركيب وصيانة النوافذ الكهربائية." data-fr="Installation et maintenance.">خدمات تركيب وصيانة النوافذ الكهربائية.</p>
+  </div>
+ </div>
+
+ <h2 class="section-title" id="requestTitle">اطلب خدمتنا الآن</h2>
+
+ <div class="form-box">
+  <form id="requestForm">
+
+   <label id="nameLabel" for="name">الاسم الكامل</label>
+   <input id="name" type="text" placeholder="أدخل اسمك" required>
+
+   <label id="phoneLabel" for="phone">رقم الهاتف</label>
+   <input id="phone" type="tel" placeholder="رقم هاتفك" required>
+
+   <label id="serviceLabel" for="service">اختر الخدمة</label>
+   <select id="service" required>
+    <option value="" data-ar="-- اختر الخدمة --" data-fr="-- Choisissez un service --">-- اختر الخدمة --</option>
+    <option value="الكهرباء المنزلية" data-ar="الكهرباء المنزلية" data-fr="Électricité domestique">الكهرباء المنزلية</option>
+    <option value="كاميرات المراقبة" data-ar="كاميرات المراقبة" data-fr="Caméras de surveillance">كاميرات المراقبة</option>
+    <option value="نقاط الولوج Wi-Fi" data-ar="نقاط الولوج Wi-Fi" data-fr="Points d'accès Wi-Fi">نقاط الولوج Wi-Fi</option>
+    <option value="التلفاز وملحقاته" data-ar="التلفاز وملحقاته" data-fr="Télévision et accessoires">التلفاز وملحقاته</option>
+    <option value="الإنترفون والجرس" data-ar="الإنترفون والجرس" data-fr="Interphone et sonnette">الإنترفون والجرس</option>
+    <option value="النوافذ الكهربائية" data-ar="النوافذ الكهربائية" data-fr="Vitres électriques">النوافذ الكهربائية</option>
+    <option value="خدمة أخرى" data-ar="خدمة أخرى" data-fr="Autre service">خدمة أخرى</option>
+   </select>
+
+   <label id="problemLabel" for="problem">اشرح لنا المشكل أو الطلب</label>
+   <textarea id="problem" placeholder="اكتب هنا تفاصيل طلبك..." required></textarea>
+
+   <label id="addressLabel" for="address">العنوان</label>
+   <input id="address" type="text" placeholder="المدينة والحي أو العنوان">
+
+   <label id="locationLabel">الموقع الجغرافي</label>
+   <button type="button" class="location" onclick="getLocation()" id="gpsBtn">
+    📍 تحديد موقعي GPS
+   </button>
+   <div id="gpsText">لم يتم تحديد الموقع بعد</div>
+
+   <button type="submit" class="send" id="sendBtn">
+    إرسال الطلب عبر WhatsApp
+   </button>
+  </form>
+
+  <a class="call" href="tel:0630992899" id="callBtn">
+   ☎ اتصل بنا: 0630992899
+  </a>
+
+  <a class="apk-btn" href="https://github.com/ouldlabbaramine35-create/sos-services/releases/download/v1.0/sosservices-v1.0.0-5.apk" download="sosservices-v1.0.0-5.apk" id="apkBtn">
+   ⬇ تحميل التطبيق مجاناً (APK)
+  </a>
+ </div>
 </main>
-<footer>© <span id="year"></span> SOS SERVICES</footer>
-</div>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrious/4.0.2/qrious.min.js"></script>
+
+<footer>
+ <strong>SOS SERVICES</strong><br>
+ <span id="footerText">خدمات احترافية في منزلك - آسفي والمناطق المجاورة</span><br>
+ WhatsApp: 0630992899<br>
+ © 2026 SOS SERVICES - All Rights Reserved
+</footer>
+
 <script>
-const $=id=>document.getElementById(id);
-let fr=false;
-const copy={
-ar:{eyebrow:"الموقع الرسمي",title:'كل خدماتك مع <b>SOS SERVICES</b>',lead:"حمّل التطبيق بسهولة ومجاناً، وابدأ الاستفادة من خدماتنا مباشرة.",download:"⬇ تحميل التطبيق مجاناً",hint:"تحميل مباشر لملف Android APK — بدون إنشاء حساب.",infoTitle:"عن التطبيق",infoText:"تطبيق SOS SERVICES بين يديك. حمّله على هاتفك واستعمله بسهولة.",qrTitle:"امسح الرمز للزيارة",qrText:"وجّه كاميرا هاتفك نحو الرمز لفتح صفحة التحميل.",qrHint:"الرمز مرتبط برابط هذه الصفحة.",btn:"Français",dir:"rtl"},
-fr:{eyebrow:"Site officiel",title:'Tous vos services avec <b>SOS SERVICES</b>',lead:"Téléchargez l’application gratuitement et commencez à utiliser nos services.",download:"⬇ Télécharger gratuitement",hint:"Téléchargement direct du fichier Android APK — sans inscription.",infoTitle:"À propos",infoText:"SOS SERVICES à portée de main. Téléchargez l’application sur votre téléphone.",qrTitle:"Scannez pour visiter",qrText:"Pointez l’appareil photo de votre téléphone vers ce code pour ouvrir la page.",qrHint:"Le code QR utilise l’adresse de cette page.",btn:"العربية",dir:"ltr"}
-};
-function render(){
-const c=fr?copy.fr:copy.ar;document.documentElement.lang=fr?"fr":"ar";document.documentElement.dir=c.dir;
-["eyebrow","title","lead","downloadBtn","hint","infoTitle","infoText","qrTitle","qrText","qrHint"].forEach(k=>$(k).innerHTML=c[k]);
-$("langBtn").textContent=c.btn;
+let lang = "ar";
+let latitude = "";
+let longitude = "";
+
+function toggleLang() {
+ lang = lang === "ar" ? "fr" : "ar";
+ document.documentElement.lang = lang;
+ document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+ document.getElementById("langBtn").textContent = lang === "ar" ? "FR" : "AR";
+
+ const translations = {
+  ar: {
+   welcome: "خدمات الصيانة والتركيب في منزلك",
+   subtitle: "خدمة احترافية، سرعة في التدخل وجودة في العمل. نحن رهن إشارتكم.",
+   available: "● متاحون 24/24 - 7/7",
+   servicesTitle: "خدماتنا",
+   requestTitle: "اطلب خدمتنا الآن",
+   nameLabel: "الاسم الكامل",
+   phoneLabel: "رقم الهاتف",
+   serviceLabel: "اختر الخدمة",
+   problemLabel: "اشرح لنا المشكل أو الطلب",
+   addressLabel: "العنوان",
+   locationLabel: "الموقع الجغرافي",
+   gpsBtn: "📍 تحديد موقعي GPS",
+   sendBtn: "إرسال الطلب عبر WhatsApp",
+   callBtn: "☎ اتصل بنا: 0630992899",
+   apkBtn: "⬇ تحميل التطبيق مجاناً (APK)",
+   footerText: "خدمات احترافية في منزلك - آسفي والمناطق المجاورة"
+  },
+  fr: {
+   welcome: "Services de maintenance et installation à domicile",
+   subtitle: "Service professionnel, intervention rapide et travail de qualité.",
+   available: "● Disponible 24h/24 - 7j/7",
+   servicesTitle: "Nos services",
+   requestTitle: "Demandez votre service",
+   nameLabel: "Nom complet",
+   phoneLabel: "Numéro de téléphone",
+   serviceLabel: "Choisissez un service",
+   problemLabel: "Décrivez votre problème",
+   addressLabel: "Adresse",
+   locationLabel: "Position géographique",
+   gpsBtn: "📍 Localiser ma position GPS",
+   sendBtn: "Envoyer la demande par WhatsApp",
+   callBtn: "☎ Appelez-nous : 0630992899",
+   apkBtn: "⬇ Télécharger l'application (APK)",
+   footerText: "Services professionnels à domicile - Safi et environs"
+  }
+ };
+
+ const current = translations[lang];
+ Object.keys(current).forEach((id) => {
+  const el = document.getElementById(id);
+  if (el) el.textContent = current[id];
+ });
+
+ document.querySelectorAll("[data-ar]").forEach((el) => {
+  if (el.dataset[lang]) el.textContent = el.dataset[lang];
+ });
+
+ document.getElementById("name").placeholder = lang === "ar" ? "أدخل اسمك" : "Entrez votre nom";
+ document.getElementById("phone").placeholder = lang === "ar" ? "رقم هاتفك" : "Votre numéro";
+ document.getElementById("problem").placeholder = lang === "ar" ? "اكتب هنا تفاصيل طلبك..." : "Décrivez votre demande...";
+ document.getElementById("address").placeholder = lang === "ar" ? "المدينة والحي أو العنوان" : "Ville, quartier ou adresse";
 }
-$("langBtn").addEventListener("click",()=>{fr=!fr;render()});
-$("year").textContent=new Date().getFullYear();
-if(window.QRious){const qr=new QRious({value:location.href,width:220,height:220,level:"H"});$("qr").src=qr.toDataURL();}
-render();
+
+function getLocation() {
+ const txt = document.getElementById("gpsText");
+ try {
+  if (!navigator.geolocation) {
+   txt.textContent = lang === "ar" ? "المتصفح لا يدعم GPS" : "GPS non disponible";
+   return;
+  }
+  txt.textContent = lang === "ar" ? "جاري تحديد موقعك..." : "Localisation en cours...";
+  navigator.geolocation.getCurrentPosition(
+   (pos) => {
+    latitude = pos.coords.latitude;
+    longitude = pos.coords.longitude;
+    txt.textContent = "GPS: " + latitude + ", " + longitude;
+   },
+   () => {
+    txt.textContent = lang === "ar"
+     ? "تعذر تحديد الموقع. اسمح للتطبيق باستخدام الموقع."
+     : "Position impossible. Autorisez la localisation.";
+   },
+   { enableHighAccuracy: true, timeout: 15000 }
+  );
+ } catch (err) {
+  txt.textContent = lang === "ar" ? "حدث خطأ أثناء تحديد الموقع." : "Erreur de localisation.";
+ }
+}
+
+document.getElementById("requestForm").addEventListener("submit", function (e) {
+ e.preventDefault();
+
+ try {
+  const name = document.getElementById("name").value.trim();
+  const phone = document.getElementById("phone").value.trim();
+  const serviceSelect = document.getElementById("service");
+  const selectedOption = serviceSelect.options[serviceSelect.selectedIndex];
+  const service = selectedOption ? (selectedOption.dataset[lang] || serviceSelect.value) : "";
+  const problem = document.getElementById("problem").value.trim();
+  const address = document.getElementById("address").value.trim();
+
+  if (!name || !phone || !service || !problem) return;
+
+  const gpsLine = latitude && longitude ? `${latitude}, ${longitude}` : (lang === "ar" ? "غير محدد" : "Non défini");
+
+  const msg = lang === "ar"
+   ? `طلب خدمة جديد - SOS SERVICES\n\nالاسم: ${name}\nالهاتف: ${phone}\nالخدمة: ${service}\nالمشكل: ${problem}\nالعنوان: ${address}\nالموقع GPS: ${gpsLine}\n\nشكراً لكم.`
+   : `Nouvelle demande - SOS SERVICES\n\nNom: ${name}\nTéléphone: ${phone}\nService: ${service}\nProblème: ${problem}\nAdresse: ${address}\nGPS: ${gpsLine}\n\nMerci.`;
+
+  const url = "https://wa.me/212630992899?text=" + encodeURIComponent(msg);
+  window.open(url, "_blank", "noopener,noreferrer");
+ } catch (err) {
+  const gpsText = document.getElementById("gpsText");
+  if (gpsText) {
+   gpsText.textContent = lang === "ar" ? "تعذر فتح WhatsApp." : "Impossible d'ouvrir WhatsApp.";
+  }
+ }
+});
 </script>
-</body></html>
+
+</body>
+</html
