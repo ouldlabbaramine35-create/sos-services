@@ -80,11 +80,88 @@ header{
 .service h3{font-size:14px;margin-bottom:7px}
 .service p{font-size:12px;color:#778397;line-height:1.6}
 
-.form-box{
+/* صندوق الأزرار في الواجهة الرئيسية */
+.actions-box{
  background:#ffffff;
  border-radius:20px;
  padding:20px;
  box-shadow:0 5px 20px #152a4410;
+ margin-top:22px;
+}
+.action-btn{
+ display:block;
+ width:100%;
+ text-align:center;
+ text-decoration:none;
+ border:0;
+ padding:16px;
+ border-radius:13px;
+ font-weight:bold;
+ font-size:16px;
+ cursor:pointer;
+ margin-top:12px;
+}
+.action-btn:first-child{margin-top:0}
+.btn-request{
+ background:linear-gradient(100deg,#08a982,#087c9d);
+ color:#ffffff;
+}
+.btn-pro{
+ background:linear-gradient(100deg,#071426,#123b63);
+ color:#ffffff;
+}
+.btn-apk{
+ background:#ef4444;
+ color:#ffffff;
+}
+.call{
+ display:block;
+ text-align:center;
+ text-decoration:none;
+ background:#102b49;
+ color:#ffffff;
+ padding:14px;
+ border-radius:13px;
+ margin-top:12px;
+ font-weight:bold;
+ font-size:15px;
+}
+
+/* الصفحات الداخلية داخل نفس الموقع */
+.sub-page{
+ display:none;
+ background:#ffffff;
+ border-radius:20px;
+ padding:22px 20px;
+ box-shadow:0 5px 20px #152a4410;
+ border:1px solid #dce7f3;
+}
+.back-btn{
+ display:inline-flex;
+ align-items:center;
+ gap:6px;
+ background:#edf2f7;
+ color:#071426;
+ border:1px solid #cbd5e1;
+ padding:10px 14px;
+ border-radius:11px;
+ font-weight:bold;
+ font-size:14px;
+ cursor:pointer;
+ margin-bottom:14px;
+}
+.page-title{
+ font-size:20px;
+ font-weight:bold;
+ color:#071426;
+ margin-bottom:6px;
+ line-height:1.4;
+}
+.page-sub{
+ font-size:13px;
+ color:#66758b;
+ margin-bottom:12px;
+ line-height:1.6;
 }
 label{
  display:block;
@@ -123,53 +200,20 @@ textarea{height:95px;resize:vertical}
  text-align:left;
 }
 
-.send{
- width:100%;
- padding:16px;
- border:0;
- border-radius:13px;
- background:linear-gradient(100deg,#08a982,#087c9d);
- color:#ffffff;
- font-weight:bold;
- font-size:16px;
- margin-top:20px;
- cursor:pointer;
-}
-
-/* قسم تسجيل المهنيين بين إرسال الطلب وأزرار الاتصال والتحميل */
-.pro-box{
- background:#f7fafe;
- border-radius:16px;
- padding:18px;
- margin-top:20px;
- border:1px solid #d7e5f2;
-}
-.pro-title{
- font-size:17px;
- font-weight:bold;
- color:#071426;
- margin-bottom:6px;
-}
-.pro-sub{
- font-size:13px;
- color:#66758b;
- margin-bottom:10px;
- line-height:1.6;
-}
 .zones-grid{
  display:grid;
  grid-template-columns:1fr;
- gap:9px;
+ gap:10px;
  margin-top:8px;
 }
 .zone-option{
  display:flex;
  align-items:center;
  gap:10px;
- padding:12px 14px;
+ padding:13px 14px;
  border:1px solid #dfe5ed;
  border-radius:11px;
- background:#ffffff;
+ background:#fafcff;
  cursor:pointer;
  font-size:14px;
  font-weight:bold;
@@ -180,40 +224,18 @@ textarea{height:95px;resize:vertical}
  margin:0;
  accent-color:#087c9d;
 }
-.pro-send{
+
+.submit-btn{
  width:100%;
- padding:15px;
+ padding:16px;
  border:0;
  border-radius:13px;
- background:linear-gradient(100deg,#071426,#123b63);
+ background:linear-gradient(100deg,#08a982,#087c9d);
  color:#ffffff;
  font-weight:bold;
- font-size:15px;
- margin-top:16px;
+ font-size:16px;
+ margin-top:20px;
  cursor:pointer;
-}
-
-.call{
- display:block;
- text-align:center;
- text-decoration:none;
- background:#102b49;
- color:#ffffff;
- padding:15px;
- border-radius:13px;
- margin-top:16px;
- font-weight:bold;
-}
-.apk-btn{
- display:block;
- text-align:center;
- text-decoration:none;
- background:#ef4444;
- color:#ffffff;
- padding:15px;
- border-radius:13px;
- margin-top:12px;
- font-weight:bold;
 }
 
 footer{
@@ -246,51 +268,77 @@ footer strong{color:#ffffff}
 
 <main class="container">
 
- <h2 class="section-title" id="servicesTitle">خدماتنا</h2>
+ <!-- الواجهة الرئيسية -->
+ <div id="homeView">
+  <h2 class="section-title" id="servicesTitle">خدماتنا</h2>
 
- <div class="services">
-  <div class="service">
-   <div class="ico">⚡</div>
-   <h3 data-ar="الكهرباء المنزلية" data-fr="Électricité domestique">الكهرباء المنزلية</h3>
-   <p data-ar="تركيب وإصلاح الأعطال الكهربائية." data-fr="Installation et réparation électrique.">تركيب وإصلاح الأعطال الكهربائية.</p>
+  <div class="services">
+   <div class="service">
+    <div class="ico">⚡</div>
+    <h3 data-ar="الكهرباء المنزلية" data-fr="Électricité domestique">الكهرباء المنزلية</h3>
+    <p data-ar="تركيب وإصلاح الأعطال الكهربائية." data-fr="Installation et réparation électrique.">تركيب وإصلاح الأعطال الكهربائية.</p>
+   </div>
+
+   <div class="service">
+    <div class="ico">📹</div>
+    <h3 data-ar="كاميرات المراقبة" data-fr="Caméras de surveillance">كاميرات المراقبة</h3>
+    <p data-ar="تركيب وصيانة أنظمة المراقبة." data-fr="Installation et maintenance des caméras.">تركيب وصيانة أنظمة المراقبة.</p>
+   </div>
+
+   <div class="service">
+    <div class="ico">📶</div>
+    <h3 data-ar="نقاط الولوج Wi-Fi" data-fr="Points d'accès Wi-Fi">نقاط الولوج Wi-Fi</h3>
+    <p data-ar="تركيب وصيانة أجهزة تقوية وتوزيع الإنترنت." data-fr="Installation et maintenance Wi-Fi.">تركيب وصيانة أجهزة تقوية وتوزيع الإنترنت.</p>
+   </div>
+
+   <div class="service">
+    <div class="ico">📺</div>
+    <h3 data-ar="التلفاز وملحقاته" data-fr="Télévision et accessoires">التلفاز وملحقاته</h3>
+    <p data-ar="تركيب التلفاز وصيانة ملحقاته." data-fr="Installation TV et accessoires.">تركيب التلفاز وصيانة ملحقاته.</p>
+   </div>
+
+   <div class="service">
+    <div class="ico">🔔</div>
+    <h3 data-ar="الإنترفون والجرس" data-fr="Interphone et sonnette">الإنترفون والجرس</h3>
+    <p data-ar="تركيب وإصلاح أجهزة الاتصال والجرس." data-fr="Installation et réparation interphone.">تركيب وإصلاح أجهزة الاتصال والجرس.</p>
+   </div>
+
+   <div class="service">
+    <div class="ico">🚘</div>
+    <h3 data-ar="النوافذ الكهربائية" data-fr="Vitres électriques">النوافذ الكهربائية</h3>
+    <p data-ar="خدمات تركيب وصيانة النوافذ الكهربائية." data-fr="Installation et maintenance.">خدمات تركيب وصيانة النوافذ الكهربائية.</p>
+   </div>
   </div>
 
-  <div class="service">
-   <div class="ico">📹</div>
-   <h3 data-ar="كاميرات المراقبة" data-fr="Caméras de surveillance">كاميرات المراقبة</h3>
-   <p data-ar="تركيب وصيانة أنظمة المراقبة." data-fr="Installation et maintenance des caméras.">تركيب وصيانة أنظمة المراقبة.</p>
-  </div>
+  <div class="actions-box">
+   <button type="button" class="action-btn btn-request" onclick="openPage('requestView')" id="openRequestBtn">
+    📝 طلب الخدمة
+   </button>
 
-  <div class="service">
-   <div class="ico">📶</div>
-   <h3 data-ar="نقاط الولوج Wi-Fi" data-fr="Points d'accès Wi-Fi">نقاط الولوج Wi-Fi</h3>
-   <p data-ar="تركيب وصيانة أجهزة تقوية وتوزيع الإنترنت." data-fr="Installation et maintenance Wi-Fi.">تركيب وصيانة أجهزة تقوية وتوزيع الإنترنت.</p>
-  </div>
+   <button type="button" class="action-btn btn-pro" onclick="openPage('proView')" id="openProBtn">
+    🛠 تسجيل الحرفيين
+   </button>
 
-  <div class="service">
-   <div class="ico">📺</div>
-   <h3 data-ar="التلفاز وملحقاته" data-fr="Télévision et accessoires">التلفاز وملحقاته</h3>
-   <p data-ar="تركيب التلفاز وصيانة ملحقاته." data-fr="Installation TV et accessoires.">تركيب التلفاز وصيانة ملحقاته.</p>
-  </div>
+   <a class="action-btn btn-apk" href="https://github.com/ouldlabbaramine35-create/sos-services/releases/download/v1.0/sosservices-v1.0.0-5.apk" download="sosservices-v1.0.0-5.apk" id="apkBtn">
+    ⬇ تحميل التطبيق مجانا
+   </a>
 
-  <div class="service">
-   <div class="ico">🔔</div>
-   <h3 data-ar="الإنترفون والجرس" data-fr="Interphone et sonnette">الإنترفون والجرس</h3>
-   <p data-ar="تركيب وإصلاح أجهزة الاتصال والجرس." data-fr="Installation et réparation interphone.">تركيب وإصلاح أجهزة الاتصال والجرس.</p>
-  </div>
-
-  <div class="service">
-   <div class="ico">🚘</div>
-   <h3 data-ar="النوافذ الكهربائية" data-fr="Vitres électriques">النوافذ الكهربائية</h3>
-   <p data-ar="خدمات تركيب وصيانة النوافذ الكهربائية." data-fr="Installation et maintenance.">خدمات تركيب وصيانة النوافذ الكهربائية.</p>
+   <a class="call" href="tel:0630992899" id="callBtn">
+    ☎ اتصل بنا: 0630992899
+   </a>
   </div>
  </div>
 
- <h2 class="section-title" id="requestTitle">اطلب خدمتنا الآن</h2>
+ <!-- صفحة 2: طلب الخدمة -->
+ <div id="requestView" class="sub-page">
+  <button type="button" class="back-btn" onclick="openPage('homeView')" id="backFromRequest">
+   ← رجوع للصفحة الرئيسية
+  </button>
 
- <div class="form-box">
+  <h2 class="page-title" id="requestTitle">طلب الخدمة</h2>
+  <p class="page-sub" id="requestSub">عمر معلومات الطلب ديالك وغادي يتصيفط مباشرة عبر WhatsApp.</p>
+
   <form id="requestForm">
-
    <label id="nameLabel" for="name">الاسم الكامل</label>
    <input id="name" type="text" placeholder="أدخل اسمك" required>
 
@@ -321,53 +369,50 @@ footer strong{color:#ffffff}
    </button>
    <div id="gpsText">لم يتم تحديد الموقع بعد</div>
 
-   <button type="submit" class="send" id="sendBtn">
-    إرسال الطلب عبر WhatsApp
+   <button type="submit" class="submit-btn" id="sendBtn">
+    إرسال الطلب
    </button>
   </form>
-
-  <!-- قسم تسجيل المهنيين -->
-  <div class="pro-box">
-   <h3 class="pro-title" id="proTitle">إلا كنتي معلم وباغي تسجل من هنا</h3>
-   <p class="pro-sub" id="proSub">عمر معلوماتك وغادي يوصلك طلب التسجيل مباشرة على WhatsApp.</p>
-
-   <form id="proForm">
-    <label id="proNameLabel" for="proName">الاسم كامل</label>
-    <input id="proName" type="text" placeholder="أدخل الاسم كامل" required>
-
-    <label id="proPhoneLabel" for="proPhone">رقم الواتس</label>
-    <input id="proPhone" type="tel" placeholder="مثال: 0630992899" required>
-
-    <label id="proZoneLabel">اختر المنطقة في آسفي</label>
-    <div class="zones-grid">
-     <label class="zone-option">
-      <input type="radio" name="proZone" value="شمال اسفي" data-ar="شمال اسفي" data-fr="Nord de Safi" required>
-      <span data-ar="شمال اسفي" data-fr="Nord de Safi">شمال اسفي</span>
-     </label>
-     <label class="zone-option">
-      <input type="radio" name="proZone" value="وسط اسفي" data-ar="وسط اسفي" data-fr="Centre de Safi">
-      <span data-ar="وسط اسفي" data-fr="Centre de Safi">وسط اسفي</span>
-     </label>
-     <label class="zone-option">
-      <input type="radio" name="proZone" value="جنوب اسفي" data-ar="جنوب اسفي" data-fr="Sud de Safi">
-      <span data-ar="جنوب اسفي" data-fr="Sud de Safi">جنوب اسفي</span>
-     </label>
-    </div>
-
-    <button type="submit" class="pro-send" id="proSendBtn">
-     تسجيل كمهني عبر WhatsApp
-    </button>
-   </form>
-  </div>
-
-  <a class="call" href="tel:0630992899" id="callBtn">
-   ☎ اتصل بنا: 0630992899
-  </a>
-
-  <a class="apk-btn" href="https://github.com/ouldlabbaramine35-create/sos-services/releases/download/v1.0/sosservices-v1.0.0-5.apk" download="sosservices-v1.0.0-5.apk" id="apkBtn">
-   ⬇ تحميل التطبيق مجاناً (APK)
-  </a>
  </div>
+
+ <!-- صفحة 3: تسجيل الحرفيين -->
+ <div id="proView" class="sub-page">
+  <button type="button" class="back-btn" onclick="openPage('homeView')" id="backFromPro">
+   ← رجوع للصفحة الرئيسية
+  </button>
+
+  <h2 class="page-title" id="proTitle">تسجيل الحرفيين</h2>
+  <p class="page-sub" id="proSub">إلا كنتي معلم وباغي تسجل من هنا، عمر معلوماتك وغادي يوصلك الطلب على WhatsApp.</p>
+
+  <form id="proForm">
+   <label id="proNameLabel" for="proName">الاسم كامل</label>
+   <input id="proName" type="text" placeholder="أدخل الاسم كامل" required>
+
+   <label id="proPhoneLabel" for="proPhone">رقم الواتس</label>
+   <input id="proPhone" type="tel" placeholder="مثال: 0630992899" required>
+
+   <label id="proZoneLabel">اختر المنطقة في آسفي</label>
+   <div class="zones-grid">
+    <label class="zone-option">
+     <input type="radio" name="proZone" value="شمال اسفي" data-ar="شمال اسفي" data-fr="Nord de Safi" required>
+     <span data-ar="شمال اسفي" data-fr="Nord de Safi">شمال اسفي</span>
+    </label>
+    <label class="zone-option">
+     <input type="radio" name="proZone" value="وسط اسفي" data-ar="وسط اسفي" data-fr="Centre de Safi">
+     <span data-ar="وسط اسفي" data-fr="Centre de Safi">وسط اسفي</span>
+    </label>
+    <label class="zone-option">
+     <input type="radio" name="proZone" value="جنوب اسفي" data-ar="جنوب اسفي" data-fr="Sud de Safi">
+     <span data-ar="جنوب اسفي" data-fr="Sud de Safi">جنوب اسفي</span>
+    </label>
+   </div>
+
+   <button type="submit" class="submit-btn" id="proSendBtn">
+    إرسال الطلب
+   </button>
+  </form>
+ </div>
+
 </main>
 
 <footer>
@@ -382,6 +427,16 @@ let lang = "ar";
 let latitude = "";
 let longitude = "";
 
+function openPage(viewId) {
+ document.getElementById("homeView").style.display = "none";
+ document.getElementById("requestView").style.display = "none";
+ document.getElementById("proView").style.display = "none";
+
+ const target = document.getElementById(viewId);
+ if (target) target.style.display = "block";
+ window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
 function toggleLang() {
  lang = lang === "ar" ? "fr" : "ar";
  document.documentElement.lang = lang;
@@ -394,7 +449,14 @@ function toggleLang() {
    subtitle: "خدمة احترافية، سرعة في التدخل وجودة في العمل. نحن رهن إشارتكم.",
    available: "● متاحون 24/24 - 7/7",
    servicesTitle: "خدماتنا",
-   requestTitle: "اطلب خدمتنا الآن",
+   openRequestBtn: "📝 طلب الخدمة",
+   openProBtn: "🛠 تسجيل الحرفيين",
+   apkBtn: "⬇ تحميل التطبيق مجانا",
+   callBtn: "☎ اتصل بنا: 0630992899",
+   backFromRequest: "← رجوع للصفحة الرئيسية",
+   backFromPro: "← رجوع للصفحة الرئيسية",
+   requestTitle: "طلب الخدمة",
+   requestSub: "عمر معلومات الطلب ديالك وغادي يتصيفط مباشرة عبر WhatsApp.",
    nameLabel: "الاسم الكامل",
    phoneLabel: "رقم الهاتف",
    serviceLabel: "اختر الخدمة",
@@ -402,15 +464,13 @@ function toggleLang() {
    addressLabel: "العنوان",
    locationLabel: "الموقع الجغرافي",
    gpsBtn: "📍 تحديد موقعي GPS",
-   sendBtn: "إرسال الطلب عبر WhatsApp",
-   proTitle: "إلا كنتي معلم وباغي تسجل من هنا",
-   proSub: "عمر معلوماتك وغادي يوصلك طلب التسجيل مباشرة على WhatsApp.",
+   sendBtn: "إرسال الطلب",
+   proTitle: "تسجيل الحرفيين",
+   proSub: "إلا كنتي معلم وباغي تسجل من هنا، عمر معلوماتك وغادي يوصلك الطلب على WhatsApp.",
    proNameLabel: "الاسم كامل",
    proPhoneLabel: "رقم الواتس",
    proZoneLabel: "اختر المنطقة في آسفي",
-   proSendBtn: "تسجيل كمهني عبر WhatsApp",
-   callBtn: "☎ اتصل بنا: 0630992899",
-   apkBtn: "⬇ تحميل التطبيق مجاناً (APK)",
+   proSendBtn: "إرسال الطلب",
    footerText: "خدمات احترافية في منزلك - آسفي والمناطق المجاورة"
   },
   fr: {
@@ -418,7 +478,14 @@ function toggleLang() {
    subtitle: "Service professionnel, intervention rapide et travail de qualité.",
    available: "● Disponible 24h/24 - 7j/7",
    servicesTitle: "Nos services",
-   requestTitle: "Demandez votre service",
+   openRequestBtn: "📝 Demander un service",
+   openProBtn: "🛠 Inscription artisans",
+   apkBtn: "⬇ Télécharger l'application gratuitement",
+   callBtn: "☎ Appelez-nous : 0630992899",
+   backFromRequest: "← Retour à l'accueil",
+   backFromPro: "← Retour à l'accueil",
+   requestTitle: "Demande de service",
+   requestSub: "Remplissez votre demande pour l'envoyer directement sur WhatsApp.",
    nameLabel: "Nom complet",
    phoneLabel: "Numéro de téléphone",
    serviceLabel: "Choisissez un service",
@@ -426,15 +493,13 @@ function toggleLang() {
    addressLabel: "Adresse",
    locationLabel: "Position géographique",
    gpsBtn: "📍 Localiser ma position GPS",
-   sendBtn: "Envoyer la demande par WhatsApp",
-   proTitle: "Inscription des professionnels (Safi)",
+   sendBtn: "Envoyer la demande",
+   proTitle: "Inscription des artisans",
    proSub: "Remplissez vos informations pour envoyer votre demande sur WhatsApp.",
    proNameLabel: "Nom complet",
    proPhoneLabel: "Numéro WhatsApp",
    proZoneLabel: "Choisissez la zone à Safi",
-   proSendBtn: "S'inscrire via WhatsApp",
-   callBtn: "☎ Appelez-nous : 0630992899",
-   apkBtn: "⬇ Télécharger l'application (APK)",
+   proSendBtn: "Envoyer la demande",
    footerText: "Services professionnels à domicile - Safi et environs"
   }
  };
@@ -527,7 +592,7 @@ document.getElementById("proForm").addEventListener("submit", function (e) {
 
   const msg = lang === "ar"
    ? `طلب تسجيل معلم جديد - SOS SERVICES\n\nالاسم كامل: ${proName}\nرقم الواتس: ${proPhone}\nالمنطقة: ${zoneText}`
-   : `Inscription professionnel - SOS SERVICES\n\nNom complet: ${proName}\nWhatsApp: ${proPhone}\nZone: ${zoneText}`;
+   : `Inscription artisan - SOS SERVICES\n\nNom complet: ${proName}\nWhatsApp: ${proPhone}\nZone: ${zoneText}`;
 
   const url = "https://wa.me/212630992899?text=" + encodeURIComponent(msg);
   window.open(url, "_blank", "noopener,noreferrer");
