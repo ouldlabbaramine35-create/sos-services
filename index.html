@@ -73,10 +73,22 @@ header{
  background:#ffffff;
  padding:18px 12px;
  border-radius:17px;
- box-shadow:0 4px 15px #152a4410;
+ box-shadow:0 6px 18px #152a4414;
  border:1px solid #edf0f5;
+ text-align:center;
 }
-.service .ico{font-size:27px;margin-bottom:12px}
+.service .ico{
+ margin-bottom:12px;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ height:68px;
+}
+.service .ico svg{
+ width:62px;
+ height:62px;
+ filter:drop-shadow(0 8px 10px rgba(16,43,73,0.18));
+}
 .service h3{font-size:14px;margin-bottom:7px}
 .service p{font-size:12px;color:#778397;line-height:1.6}
 
@@ -273,38 +285,144 @@ footer strong{color:#ffffff}
   <h2 class="section-title" id="servicesTitle">خدماتنا</h2>
 
   <div class="services">
+   <!-- 1. الكهرباء المنزلية (3D) -->
    <div class="service">
-    <div class="ico">⚡</div>
+    <div class="ico">
+     <svg viewBox="0 0 64 64" fill="none">
+      <defs>
+       <linearGradient id="bulb3d" x1="18" y1="6" x2="46" y2="42" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#fff078"/>
+        <stop offset="55%" stop-color="#ffb703"/>
+        <stop offset="100%" stop-color="#e85d04"/>
+       </linearGradient>
+       <linearGradient id="base3d" x1="22" y1="42" x2="42" y2="58" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#94a3b8"/>
+        <stop offset="100%" stop-color="#334155"/>
+       </linearGradient>
+      </defs>
+      <circle cx="32" cy="24" r="15" fill="url(#bulb3d)"/>
+      <path d="M24 38h16l-2 7H26l-2-7z" fill="url(#base3d)"/>
+      <rect x="26" y="47" width="12" height="4" rx="2" fill="#475569"/>
+      <rect x="28" y="53" width="8" height="4" rx="2" fill="#1e293b"/>
+      <path d="M32 15v12M27 21h10" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round"/>
+      <path d="M12 12l4 4M52 12l-4 4M32 3v4" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round"/>
+     </svg>
+    </div>
     <h3 data-ar="الكهرباء المنزلية" data-fr="Électricité domestique">الكهرباء المنزلية</h3>
     <p data-ar="تركيب وإصلاح الأعطال الكهربائية." data-fr="Installation et réparation électrique.">تركيب وإصلاح الأعطال الكهربائية.</p>
    </div>
 
+   <!-- 2. كاميرات المراقبة (3D) -->
    <div class="service">
-    <div class="ico">📹</div>
+    <div class="ico">
+     <svg viewBox="0 0 64 64" fill="none">
+      <defs>
+       <linearGradient id="camBody" x1="10" y1="16" x2="50" y2="42" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#e2e8f0"/>
+        <stop offset="60%" stop-color="#64748b"/>
+        <stop offset="100%" stop-color="#1e293b"/>
+       </linearGradient>
+       <linearGradient id="lens3d" x1="36" y1="22" x2="56" y2="40" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#38bdf8"/>
+        <stop offset="100%" stop-color="#0f172a"/>
+       </linearGradient>
+      </defs>
+      <path d="M12 29l31-11 5 18-31 10-5-17z" fill="url(#camBody)"/>
+      <rect x="44" y="20" width="9" height="16" rx="3" transform="rotate(-14 44 20)" fill="url(#lens3d)"/>
+      <circle cx="48" cy="28" r="3" fill="#22d3ee"/>
+      <path d="M22 42l-5 12h12" stroke="#334155" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="14" cy="26" r="3" fill="#ef4444"/>
+     </svg>
+    </div>
     <h3 data-ar="كاميرات المراقبة" data-fr="Caméras de surveillance">كاميرات المراقبة</h3>
     <p data-ar="تركيب وصيانة أنظمة المراقبة." data-fr="Installation et maintenance des caméras.">تركيب وصيانة أنظمة المراقبة.</p>
    </div>
 
+   <!-- 3. نقاط الولوج Wi-Fi (3D) -->
    <div class="service">
-    <div class="ico">📶</div>
+    <div class="ico">
+     <svg viewBox="0 0 64 64" fill="none">
+      <defs>
+       <linearGradient id="router3d" x1="8" y1="34" x2="56" y2="54" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#334155"/>
+        <stop offset="100%" stop-color="#071426"/>
+       </linearGradient>
+      </defs>
+      <path d="M18 36v-22" stroke="#087c9d" stroke-width="4" stroke-linecap="round"/>
+      <path d="M46 36v-22" stroke="#087c9d" stroke-width="4" stroke-linecap="round"/>
+      <rect x="8" y="34" width="48" height="18" rx="6" fill="url(#router3d)"/>
+      <circle cx="18" cy="43" r="2.5" fill="#22c55e"/>
+      <circle cx="26" cy="43" r="2.5" fill="#20c6e8"/>
+      <circle cx="34" cy="43" r="2.5" fill="#20c6e8"/>
+      <path d="M22 22a14 14 0 0 1 20 0" stroke="#20c6e8" stroke-width="3" stroke-linecap="round"/>
+      <path d="M27 27a7 7 0 0 1 10 0" stroke="#38bdf8" stroke-width="3" stroke-linecap="round"/>
+     </svg>
+    </div>
     <h3 data-ar="نقاط الولوج Wi-Fi" data-fr="Points d'accès Wi-Fi">نقاط الولوج Wi-Fi</h3>
     <p data-ar="تركيب وصيانة أجهزة تقوية وتوزيع الإنترنت." data-fr="Installation et maintenance Wi-Fi.">تركيب وصيانة أجهزة تقوية وتوزيع الإنترنت.</p>
    </div>
 
+   <!-- 4. التلفاز وملحقاته (3D) -->
    <div class="service">
-    <div class="ico">📺</div>
+    <div class="ico">
+     <svg viewBox="0 0 64 64" fill="none">
+      <defs>
+       <linearGradient id="tvScreen" x1="12" y1="14" x2="52" y2="40" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#38bdf8"/>
+        <stop offset="55%" stop-color="#2563eb"/>
+        <stop offset="100%" stop-color="#1e1b4b"/>
+       </linearGradient>
+      </defs>
+      <rect x="8" y="12" width="48" height="31" rx="5" fill="#0f172a"/>
+      <rect x="11" y="15" width="42" height="25" rx="3" fill="url(#tvScreen)"/>
+      <path d="M24 49h16M32 43v6" stroke="#475569" stroke-width="4" stroke-linecap="round"/>
+      <rect x="44" y="34" width="11" height="22" rx="3" fill="#334155"/>
+      <circle cx="49.5" cy="40" r="2" fill="#22d3ee"/>
+     </svg>
+    </div>
     <h3 data-ar="التلفاز وملحقاته" data-fr="Télévision et accessoires">التلفاز وملحقاته</h3>
     <p data-ar="تركيب التلفاز وصيانة ملحقاته." data-fr="Installation TV et accessoires.">تركيب التلفاز وصيانة ملحقاته.</p>
    </div>
 
+   <!-- 5. الإنترفون والجرس (3D) -->
    <div class="service">
-    <div class="ico">🔔</div>
+    <div class="ico">
+     <svg viewBox="0 0 64 64" fill="none">
+      <defs>
+       <linearGradient id="bell3d" x1="18" y1="12" x2="46" y2="46" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#fde047"/>
+        <stop offset="60%" stop-color="#f59e0b"/>
+        <stop offset="100%" stop-color="#b45309"/>
+       </linearGradient>
+      </defs>
+      <rect x="10" y="14" width="22" height="36" rx="4" fill="#1e293b"/>
+      <rect x="13" y="18" width="16" height="12" rx="2" fill="#38bdf8"/>
+      <circle cx="21" cy="39" r="3" fill="#22c55e"/>
+      <path d="M44 18a11 11 0 0 1 11 11v8l4 4H35l4-4v-8a11 11 0 0 1 5-11z" fill="url(#bell3d)"/>
+      <circle cx="47" cy="44" r="3" fill="#92400e"/>
+     </svg>
+    </div>
     <h3 data-ar="الإنترفون والجرس" data-fr="Interphone et sonnette">الإنترفون والجرس</h3>
     <p data-ar="تركيب وإصلاح أجهزة الاتصال والجرس." data-fr="Installation et réparation interphone.">تركيب وإصلاح أجهزة الاتصال والجرس.</p>
    </div>
 
+   <!-- 6. النوافذ الكهربائية (3D) -->
    <div class="service">
-    <div class="ico">🚘</div>
+    <div class="ico">
+     <svg viewBox="0 0 64 64" fill="none">
+      <defs>
+       <linearGradient id="winGlass" x1="14" y1="12" x2="50" y2="50" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#bae6fd"/>
+        <stop offset="100%" stop-color="#0284c7"/>
+       </linearGradient>
+      </defs>
+      <rect x="12" y="10" width="40" height="44" rx="4" fill="#334155"/>
+      <rect x="16" y="14" width="32" height="36" rx="2" fill="url(#winGlass)"/>
+      <rect x="16" y="14" width="32" height="15" fill="#64748b"/>
+      <path d="M22 19h20M22 24h20" stroke="#cbd5e1" stroke-width="2" stroke-linecap="round"/>
+      <path d="M32 34v12M27 41l5 5 5-5" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+     </svg>
+    </div>
     <h3 data-ar="النوافذ الكهربائية" data-fr="Vitres électriques">النوافذ الكهربائية</h3>
     <p data-ar="خدمات تركيب وصيانة النوافذ الكهربائية." data-fr="Installation et maintenance.">خدمات تركيب وصيانة النوافذ الكهربائية.</p>
    </div>
