@@ -135,6 +135,64 @@ textarea{height:95px;resize:vertical}
  margin-top:20px;
  cursor:pointer;
 }
+
+/* قسم تسجيل المهنيين بين إرسال الطلب وأزرار الاتصال والتحميل */
+.pro-box{
+ background:#f7fafe;
+ border-radius:16px;
+ padding:18px;
+ margin-top:20px;
+ border:1px solid #d7e5f2;
+}
+.pro-title{
+ font-size:17px;
+ font-weight:bold;
+ color:#071426;
+ margin-bottom:6px;
+}
+.pro-sub{
+ font-size:13px;
+ color:#66758b;
+ margin-bottom:10px;
+ line-height:1.6;
+}
+.zones-grid{
+ display:grid;
+ grid-template-columns:1fr;
+ gap:9px;
+ margin-top:8px;
+}
+.zone-option{
+ display:flex;
+ align-items:center;
+ gap:10px;
+ padding:12px 14px;
+ border:1px solid #dfe5ed;
+ border-radius:11px;
+ background:#ffffff;
+ cursor:pointer;
+ font-size:14px;
+ font-weight:bold;
+ margin:0;
+}
+.zone-option input[type="radio"]{
+ width:auto;
+ margin:0;
+ accent-color:#087c9d;
+}
+.pro-send{
+ width:100%;
+ padding:15px;
+ border:0;
+ border-radius:13px;
+ background:linear-gradient(100deg,#071426,#123b63);
+ color:#ffffff;
+ font-weight:bold;
+ font-size:15px;
+ margin-top:16px;
+ cursor:pointer;
+}
+
 .call{
  display:block;
  text-align:center;
@@ -143,7 +201,7 @@ textarea{height:95px;resize:vertical}
  color:#ffffff;
  padding:15px;
  border-radius:13px;
- margin-top:12px;
+ margin-top:16px;
  font-weight:bold;
 }
 .apk-btn{
@@ -268,6 +326,40 @@ footer strong{color:#ffffff}
    </button>
   </form>
 
+  <!-- قسم تسجيل المهنيين -->
+  <div class="pro-box">
+   <h3 class="pro-title" id="proTitle">إلا كنتي معلم وباغي تسجل من هنا</h3>
+   <p class="pro-sub" id="proSub">عمر معلوماتك وغادي يوصلك طلب التسجيل مباشرة على WhatsApp.</p>
+
+   <form id="proForm">
+    <label id="proNameLabel" for="proName">الاسم كامل</label>
+    <input id="proName" type="text" placeholder="أدخل الاسم كامل" required>
+
+    <label id="proPhoneLabel" for="proPhone">رقم الواتس</label>
+    <input id="proPhone" type="tel" placeholder="مثال: 0630992899" required>
+
+    <label id="proZoneLabel">اختر المنطقة في آسفي</label>
+    <div class="zones-grid">
+     <label class="zone-option">
+      <input type="radio" name="proZone" value="شمال اسفي" data-ar="شمال اسفي" data-fr="Nord de Safi" required>
+      <span data-ar="شمال اسفي" data-fr="Nord de Safi">شمال اسفي</span>
+     </label>
+     <label class="zone-option">
+      <input type="radio" name="proZone" value="وسط اسفي" data-ar="وسط اسفي" data-fr="Centre de Safi">
+      <span data-ar="وسط اسفي" data-fr="Centre de Safi">وسط اسفي</span>
+     </label>
+     <label class="zone-option">
+      <input type="radio" name="proZone" value="جنوب اسفي" data-ar="جنوب اسفي" data-fr="Sud de Safi">
+      <span data-ar="جنوب اسفي" data-fr="Sud de Safi">جنوب اسفي</span>
+     </label>
+    </div>
+
+    <button type="submit" class="pro-send" id="proSendBtn">
+     تسجيل كمهني عبر WhatsApp
+    </button>
+   </form>
+  </div>
+
   <a class="call" href="tel:0630992899" id="callBtn">
    ☎ اتصل بنا: 0630992899
   </a>
@@ -311,6 +403,12 @@ function toggleLang() {
    locationLabel: "الموقع الجغرافي",
    gpsBtn: "📍 تحديد موقعي GPS",
    sendBtn: "إرسال الطلب عبر WhatsApp",
+   proTitle: "إلا كنتي معلم وباغي تسجل من هنا",
+   proSub: "عمر معلوماتك وغادي يوصلك طلب التسجيل مباشرة على WhatsApp.",
+   proNameLabel: "الاسم كامل",
+   proPhoneLabel: "رقم الواتس",
+   proZoneLabel: "اختر المنطقة في آسفي",
+   proSendBtn: "تسجيل كمهني عبر WhatsApp",
    callBtn: "☎ اتصل بنا: 0630992899",
    apkBtn: "⬇ تحميل التطبيق مجاناً (APK)",
    footerText: "خدمات احترافية في منزلك - آسفي والمناطق المجاورة"
@@ -329,6 +427,12 @@ function toggleLang() {
    locationLabel: "Position géographique",
    gpsBtn: "📍 Localiser ma position GPS",
    sendBtn: "Envoyer la demande par WhatsApp",
+   proTitle: "Inscription des professionnels (Safi)",
+   proSub: "Remplissez vos informations pour envoyer votre demande sur WhatsApp.",
+   proNameLabel: "Nom complet",
+   proPhoneLabel: "Numéro WhatsApp",
+   proZoneLabel: "Choisissez la zone à Safi",
+   proSendBtn: "S'inscrire via WhatsApp",
    callBtn: "☎ Appelez-nous : 0630992899",
    apkBtn: "⬇ Télécharger l'application (APK)",
    footerText: "Services professionnels à domicile - Safi et environs"
@@ -349,6 +453,8 @@ function toggleLang() {
  document.getElementById("phone").placeholder = lang === "ar" ? "رقم هاتفك" : "Votre numéro";
  document.getElementById("problem").placeholder = lang === "ar" ? "اكتب هنا تفاصيل طلبك..." : "Décrivez votre demande...";
  document.getElementById("address").placeholder = lang === "ar" ? "المدينة والحي أو العنوان" : "Ville, quartier ou adresse";
+ document.getElementById("proName").placeholder = lang === "ar" ? "أدخل الاسم كامل" : "Entrez votre nom complet";
+ document.getElementById("proPhone").placeholder = lang === "ar" ? "مثال: 0630992899" : "Ex : 0630992899";
 }
 
 function getLocation() {
@@ -406,7 +512,30 @@ document.getElementById("requestForm").addEventListener("submit", function (e) {
   }
  }
 });
+
+document.getElementById("proForm").addEventListener("submit", function (e) {
+ e.preventDefault();
+
+ try {
+  const proName = document.getElementById("proName").value.trim();
+  const proPhone = document.getElementById("proPhone").value.trim();
+  const checkedZone = document.querySelector('input[name="proZone"]:checked');
+
+  if (!proName || !proPhone || !checkedZone) return;
+
+  const zoneText = checkedZone.dataset[lang] || checkedZone.value;
+
+  const msg = lang === "ar"
+   ? `طلب تسجيل معلم جديد - SOS SERVICES\n\nالاسم كامل: ${proName}\nرقم الواتس: ${proPhone}\nالمنطقة: ${zoneText}`
+   : `Inscription professionnel - SOS SERVICES\n\nNom complet: ${proName}\nWhatsApp: ${proPhone}\nZone: ${zoneText}`;
+
+  const url = "https://wa.me/212630992899?text=" + encodeURIComponent(msg);
+  window.open(url, "_blank", "noopener,noreferrer");
+ } catch (err) {
+  alert(lang === "ar" ? "تعذر فتح WhatsApp." : "Impossible d'ouvrir WhatsApp.");
+ }
+});
 </script>
 
 </body>
-</html
+</html>
