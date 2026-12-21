@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -367,6 +366,46 @@ textarea{
  accent-color:#087c9d;
 }
 
+/* ترتيب اختيارات التخصصات المهنية */
+
+#proServices{
+ display:grid;
+ grid-template-columns:1fr;
+ gap:11px;
+ margin-top:12px;
+}
+
+#proServices .zone-option{
+ display:flex;
+ align-items:center;
+ gap:13px;
+ min-height:58px;
+ padding:13px 16px;
+ background:linear-gradient(120deg,#ffffff,#f2f7fc);
+ border:1px solid #dce7f2;
+ border-radius:14px;
+ box-shadow:0 4px 12px #102b4909;
+ transition:.2s;
+}
+
+#proServices .zone-option:has(input:checked){
+ background:#e8f8fb;
+ border-color:#159dc9;
+}
+
+#proServices input[type="checkbox"]{
+ width:19px;
+ height:19px;
+ accent-color:#087c9d;
+ flex-shrink:0;
+}
+
+#proServices .zone-option span{
+ font-size:14px;
+ font-weight:bold;
+ color:#17243a;
+}
+
 .submit-btn{
  width:100%;
  padding:16px;
@@ -649,7 +688,7 @@ footer strong{color:white}
 
  <p class="page-sub">
  مرحبا بجميع الحرفيين والمهنيين الراغبين في الانضمام إلى عائلة SOS SERVICES.
- 
+
  منصتنا كتساعدك تقرب من الزبائن وتوصلك بطلبات الخدمات حسب المنطقة والتخصص ديالك.
  </p>
 
@@ -669,17 +708,50 @@ footer strong{color:white}
   <label>رقم WhatsApp</label>
   <input id="proPhone" type="tel" required placeholder="مثال: 0630992899">
 
-  <label>التخصص المهني</label>
-  <select id="proService" required>
-   <option value="">اختر تخصصك</option>
-   <option>الكهرباء المنزلية</option>
-   <option>كاميرات المراقبة</option>
-   <option>نقاط الولوج Wi-Fi</option>
-   <option>التلفاز وملحقاته</option>
-   <option>الإنترفون والجرس</option>
-   <option>النوافذ الكهربائية</option>
-   <option>تخصص آخر</option>
-  </select>
+  <label>التخصصات المهنية</label>
+
+  <p style="font-size:12px;color:#778397;margin-bottom:12px">
+   يمكنك اختيار تخصص واحد أو عدة تخصصات حسب خبرتك.
+  </p>
+
+  <div class="zones-grid" id="proServices">
+
+   <label class="zone-option">
+    <input type="checkbox" name="proService" value="الكهرباء المنزلية">
+    <span>💡 الكهرباء المنزلية</span>
+   </label>
+
+   <label class="zone-option">
+    <input type="checkbox" name="proService" value="كاميرات المراقبة">
+    <span>📹 كاميرات المراقبة</span>
+   </label>
+
+   <label class="zone-option">
+    <input type="checkbox" name="proService" value="نقاط الولوج Wi-Fi">
+    <span>📡 نقاط الولوج Wi-Fi</span>
+   </label>
+
+   <label class="zone-option">
+    <input type="checkbox" name="proService" value="التلفاز وملحقاته">
+    <span>📺 التلفاز وملحقاته</span>
+   </label>
+
+   <label class="zone-option">
+    <input type="checkbox" name="proService" value="الإنترفون والجرس">
+    <span>🔔 الإنترفون والجرس</span>
+   </label>
+
+   <label class="zone-option">
+    <input type="checkbox" name="proService" value="النوافذ الكهربائية">
+    <span>🪟 النوافذ الكهربائية</span>
+   </label>
+
+   <label class="zone-option">
+    <input type="checkbox" name="proService" value="تخصص آخر">
+    <span>🔧 تخصص آخر</span>
+   </label>
+
+  </div>
 
   <label>المنطقة في آسفي</label>
 
@@ -878,7 +950,16 @@ document.getElementById("proForm")
 
  const name=document.getElementById("proName").value.trim();
  const phone=document.getElementById("proPhone").value.trim();
- const service=document.getElementById("proService").value;
+
+ const service=Array.from(
+  document.querySelectorAll('input[name="proService"]:checked')
+ ).map(el=>el.value).join("، ");
+
+ if(!service){
+  alert("المرجو اختيار تخصص مهني واحد على الأقل");
+  return;
+ }
+
  const zone=document.querySelector('input[name="proZone"]:checked').value;
 
  const message=
@@ -886,7 +967,7 @@ document.getElementById("proForm")
 
 الاسم الكامل: ${name}
 رقم WhatsApp: ${phone}
-التخصص: ${service}
+التخصصات المهنية: ${service}
 المنطقة: ${zone}
 
 شكراً على اهتمامكم بالانضمام إلى SOS SERVICES.`;
