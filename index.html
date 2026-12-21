@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -6,7 +7,6 @@
 <meta name="theme-color" content="#0d0d0d">
 <title>SOS SERVICES</title>
 
-<!-- خط عربي عصري -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
@@ -33,7 +33,6 @@ body{
  -webkit-font-smoothing:antialiased;
 }
 
-/* الهيدر */
 header{
  background:radial-gradient(circle at top left, rgba(229,9,20,0.22), transparent 55%),
             linear-gradient(160deg,#1a1a1a 0%,#0a0a0a 100%);
@@ -106,7 +105,6 @@ header{
  margin-top:18px;
 }
 
-/* القائمة الجانبية */
 .drawer{
  position:fixed;
  top:0;
@@ -187,9 +185,7 @@ header{
  border-color:var(--red);
 }
 
-.nav-icon{
- font-size:22px;
-}
+.nav-icon{font-size:22px}
 
 .overlay{
  position:fixed;
@@ -201,7 +197,6 @@ header{
 }
 .overlay.active{display:block}
 
-/* المحتوى */
 .container{
  padding:24px 16px;
  max-width:680px;
@@ -230,7 +225,6 @@ header{
  to{opacity:1;transform:translateY(0)}
 }
 
-/* الرئيسية */
 .welcome-card{
  background:linear-gradient(145deg,#1b1b1b 0%,#121212 100%);
  border:1px solid var(--border);
@@ -271,7 +265,6 @@ header{
  border:1px solid var(--border);
 }
 
-/* الخدمات */
 .services{
  display:grid;
  grid-template-columns:1fr 1fr;
@@ -318,9 +311,7 @@ header{
  transition:.25s ease;
 }
 
-.service:hover .ico img{
- transform:scale(1.06);
-}
+.service:hover .ico img{transform:scale(1.06)}
 
 .service h3{
  font-size:15px;
@@ -350,9 +341,7 @@ header{
  box-shadow:0 5px 16px var(--red-glow);
  transition:.2s;
 }
-.service-btn:active{
- transform:scale(.96);
-}
+.service-btn:active{transform:scale(.96)}
 
 .services-message{
  background:rgba(229,9,20,0.1);
@@ -365,7 +354,6 @@ header{
  font-size:14px;
 }
 
-/* الصفحات الداخلية */
 .sub-page{
  background:var(--surface);
  border-radius:22px;
@@ -447,9 +435,7 @@ input,select,textarea{
  transition:.2s;
 }
 
-input::placeholder, textarea::placeholder{
- color:#666;
-}
+input::placeholder,textarea::placeholder{color:#666}
 
 input:focus,select:focus,textarea:focus{
  border-color:var(--red);
@@ -546,11 +532,8 @@ textarea{
  box-shadow:0 8px 22px var(--red-glow);
  transition:.2s;
 }
-.submit-btn:active{
- transform:scale(.97);
-}
+.submit-btn:active{transform:scale(.97)}
 
-/* الفوتر */
 footer{
  background:#080808;
  border-top:1px solid var(--border);
@@ -661,42 +644,42 @@ footer strong{
  <div class="services">
 
   <div class="service">
-   <div class="ico"><img src="electricity.png" alt="الكهرباء المنزلية"></div>
+   <div class="ico"><img src="electricite.jpg" alt="الكهرباء المنزلية"></div>
    <h3>الكهرباء المنزلية</h3>
    <p>تركيب وإصلاح الأعطال الكهربائية والصيانة المنزلية.</p>
    <button type="button" class="service-btn" onclick="openServiceRequest('الكهرباء المنزلية')">اطلب الآن</button>
   </div>
 
   <div class="service">
-   <div class="ico"><img src="cctv.png" alt="كاميرات المراقبة"></div>
+   <div class="ico"><img src="camera.jpg" alt="كاميرات المراقبة"></div>
    <h3>كاميرات المراقبة</h3>
    <p>تركيب وصيانة أنظمة المراقبة وحماية المنازل والمحلات.</p>
    <button type="button" class="service-btn" onclick="openServiceRequest('كاميرات المراقبة')">اطلب الآن</button>
   </div>
 
   <div class="service">
-   <div class="ico"><img src="wifi.png" alt="نقاط الولوج Wi-Fi"></div>
+   <div class="ico"><img src="wifi.jpg" alt="نقاط الولوج Wi-Fi"></div>
    <h3>نقاط الولوج Wi-Fi</h3>
    <p>تركيب وصيانة أجهزة تقوية وتوزيع الإنترنت.</p>
    <button type="button" class="service-btn" onclick="openServiceRequest('نقاط الولوج Wi-Fi')">اطلب الآن</button>
   </div>
 
   <div class="service">
-   <div class="ico"><img src="tv.png" alt="التلفاز وملحقاته"></div>
+   <div class="ico"><img src="tv.jpg" alt="التلفاز وملحقاته"></div>
    <h3>التلفاز وملحقاته</h3>
    <p>تركيب التلفاز وصيانة ملحقاته وأجهزة الاستقبال.</p>
    <button type="button" class="service-btn" onclick="openServiceRequest('التلفاز وملحقاته')">اطلب الآن</button>
   </div>
 
   <div class="service">
-   <div class="ico"><img src="intercom.png" alt="الإنترفون والجرس"></div>
+   <div class="ico"><img src="interphone.jpg" alt="الإنترفون والجرس"></div>
    <h3>الإنترفون والجرس</h3>
    <p>تركيب وإصلاح أجهزة الاتصال والجرس.</p>
    <button type="button" class="service-btn" onclick="openServiceRequest('الإنترفون والجرس')">اطلب الآن</button>
   </div>
 
   <div class="service">
-   <div class="ico"><img src="shutters.png" alt="النوافذ الكهربائية"></div>
+   <div class="ico"><img src="rideau.jpg" alt="النوافذ الكهربائية"></div>
    <h3>النوافذ الكهربائية</h3>
    <p>خدمات تركيب وصيانة النوافذ الكهربائية.</p>
    <button type="button" class="service-btn" onclick="openServiceRequest('النوافذ الكهربائية')">اطلب الآن</button>
