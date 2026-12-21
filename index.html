@@ -493,4 +493,524 @@ textarea{
  background:#0f0f0f;
  border:1px solid var(--border);
  border-radius:14px;
- transition:.2
+ transition:.2s;
+}
+
+#proServices .zone-option:has(input:checked),
+.zone-option:has(input:checked){
+ background:rgba(229,9,20,0.12);
+ border-color:var(--red);
+}
+
+#proServices input[type="checkbox"]{
+ width:18px;
+ height:18px;
+ accent-color:var(--red);
+ flex-shrink:0;
+}
+
+#proServices .zone-option span{
+ font-size:14px;
+ font-weight:700;
+ color:var(--text);
+}
+
+.submit-btn{
+ width:100%;
+ padding:15px;
+ border:0;
+ border-radius:14px;
+ background:linear-gradient(135deg,var(--red),var(--red-dark));
+ color:white;
+ font-family:'Cairo',sans-serif;
+ font-weight:800;
+ font-size:16px;
+ margin-top:24px;
+ cursor:pointer;
+ box-shadow:0 8px 22px var(--red-glow);
+ transition:.2s;
+}
+.submit-btn:active{
+ transform:scale(.97);
+}
+
+/* الفوتر */
+footer{
+ background:#080808;
+ border-top:1px solid var(--border);
+ color:var(--text-muted);
+ text-align:center;
+ padding:26px 12px;
+ margin-top:34px;
+ font-size:12.5px;
+ line-height:2.2;
+}
+footer strong{
+ color:var(--red);
+ font-weight:900;
+ letter-spacing:1px;
+}
+
+@media(max-width:360px){
+ .services{gap:9px}
+ .service{padding:15px 8px}
+ .service h3{font-size:13px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="overlay" id="overlay" onclick="closeMenu()"></div>
+
+<!-- القائمة -->
+<nav class="drawer" id="drawer">
+
+ <div class="drawer-head">
+  <button class="close-btn" onclick="closeMenu()">×</button>
+  <div class="drawer-logo">SOS <span style="color:#e50914">SERVICES</span></div>
+ </div>
+
+ <button class="nav-item" onclick="showPage('home')">
+  <span>الصفحه الرئيسيه</span><span class="nav-icon">🏠</span>
+ </button>
+
+ <button class="nav-item" onclick="showPage('services')">
+  <span>خدماتنا</span><span class="nav-icon">🛠️</span>
+ </button>
+
+ <button class="nav-item" onclick="showPage('pro')">
+  <span>تسجيل الحرفيين</span><span class="nav-icon">👷</span>
+ </button>
+
+ <a class="nav-item" href="https://github.com/ouldlabbaramine35-create/sos-services/releases/download/V2.0.0/sosservices-v1.0.0-9.apk" download onclick="closeMenu()">
+  <span>تحميل التطبيق مجانا</span><span class="nav-icon">📲</span>
+ </a>
+
+ <button class="nav-item" onclick="showPage('complaint')">
+  <span>قسم الشكايات</span><span class="nav-icon">⚠️</span>
+ </button>
+
+</nav>
+
+<!-- الرأس -->
+<header>
+ <div class="top">
+  <div class="logo">SOS <span>SERVICES</span></div>
+  <button class="menu-btn" onclick="openMenu()">☰</button>
+ </div>
+
+ <div class="hero">
+  <h1>خدمات الصيانة والتركيب في منزلك</h1>
+  <p>
+   مرحبا بكم في SOS SERVICES.
+   نسعى دائماً لتسهيل وصولكم إلى الحرفيين المتخصصين،
+   بخدمة احترافية وسرعة في التدخل وجودة في العمل.
+  </p>
+  <div class="online">● متاحون 24/24 - 7/7</div>
+ </div>
+</header>
+
+<main class="container">
+
+<!-- الصفحة الرئيسية -->
+<section class="page active" id="home">
+
+ <div class="welcome-card">
+  <h2>مرحبا بكم في SOS SERVICES ❤️</h2>
+  <p>
+   شكراً على ثقتكم في خدماتنا.
+   هدفنا هو تقريب الخدمات المهنية منكم
+   وتسهيل العثور على المعلم المناسب دون عناء البحث.
+  </p>
+  <p class="welcome-highlight">
+   نحن رهن إشارتكم 24 ساعة على 24 و7 أيام على 7.
+  </p>
+ </div>
+
+ <div class="background-showcase"></div>
+
+</section>
+
+<!-- قسم الخدمات -->
+<section class="page" id="services">
+
+ <h2 class="section-title">خدماتنا المتوفرة 🛠️</h2>
+
+ <div class="services-message">
+  في SOS SERVICES جمعنا لكم مجموعة من خدمات التركيب والصيانة والإصلاح.
+  اختار الخدمة اللي محتاج وغادي نساعدوك تلقى الحرفي المختص.
+ </div>
+
+ <div class="services">
+
+  <div class="service">
+   <div class="ico">💡</div>
+   <h3>الكهرباء المنزلية</h3>
+   <p>تركيب وإصلاح الأعطال الكهربائية والصيانة المنزلية.</p>
+   <button type="button" class="service-btn" onclick="openServiceRequest('الكهرباء المنزلية')">اطلب الآن</button>
+  </div>
+
+  <div class="service">
+   <div class="ico">📹</div>
+   <h3>كاميرات المراقبة</h3>
+   <p>تركيب وصيانة أنظمة المراقبة وحماية المنازل والمحلات.</p>
+   <button type="button" class="service-btn" onclick="openServiceRequest('كاميرات المراقبة')">اطلب الآن</button>
+  </div>
+
+  <div class="service">
+   <div class="ico">📡</div>
+   <h3>نقاط الولوج Wi-Fi</h3>
+   <p>تركيب وصيانة أجهزة تقوية وتوزيع الإنترنت.</p>
+   <button type="button" class="service-btn" onclick="openServiceRequest('نقاط الولوج Wi-Fi')">اطلب الآن</button>
+  </div>
+
+  <div class="service">
+   <div class="ico">📺</div>
+   <h3>التلفاز وملحقاته</h3>
+   <p>تركيب التلفاز وصيانة ملحقاته وأجهزة الاستقبال.</p>
+   <button type="button" class="service-btn" onclick="openServiceRequest('التلفاز وملحقاته')">اطلب الآن</button>
+  </div>
+
+  <div class="service">
+   <div class="ico">🔔</div>
+   <h3>الإنترفون والجرس</h3>
+   <p>تركيب وإصلاح أجهزة الاتصال والجرس.</p>
+   <button type="button" class="service-btn" onclick="openServiceRequest('الإنترفون والجرس')">اطلب الآن</button>
+  </div>
+
+  <div class="service">
+   <div class="ico">🪟</div>
+   <h3>النوافذ الكهربائية</h3>
+   <p>خدمات تركيب وصيانة النوافذ الكهربائية.</p>
+   <button type="button" class="service-btn" onclick="openServiceRequest('النوافذ الكهربائية')">اطلب الآن</button>
+  </div>
+
+ </div>
+</section>
+
+<!-- طلب الخدمة -->
+<section class="page sub-page" id="request">
+
+ <button type="button" class="back-btn" onclick="showPage('services')">← الرجوع للخدمات</button>
+
+ <h2 class="page-title">📝 طلب الخدمة</h2>
+
+ <p class="page-sub">
+ مرحبا بكم في SOS SERVICES، شكراً على ثقتكم في خدماتنا.
+ رضاكم وثقتكم هما أولويتنا، وكنسعيو دائماً نوفروا ليكم خدمة احترافية.
+ </p>
+
+ <div class="notice">
+   تأكيداً على حقوقكم: إذا تعرضتم لأي نصب أو سوء معاملة أو أي مشكل من طرف أحد الحرفيين المسجلين معنا، يمكنكم تقديم شكاية مفصلة عبر قسم الشكايات.
+ </div>
+
+ <form id="requestForm">
+
+  <label>الاسم الكامل</label>
+  <input id="name" required placeholder="أدخل اسمك الكامل">
+
+  <label>رقم الهاتف</label>
+  <input id="phone" type="tel" required placeholder="رقم هاتفك">
+
+  <label>اختر الخدمة</label>
+  <select id="serviceSelect" required>
+   <option value="">-- اختر الخدمة --</option>
+   <option>الكهرباء المنزلية</option>
+   <option>كاميرات المراقبة</option>
+   <option>نقاط الولوج Wi-Fi</option>
+   <option>التلفاز وملحقاته</option>
+   <option>الإنترفون والجرس</option>
+   <option>النوافذ الكهربائية</option>
+   <option>خدمة أخرى</option>
+  </select>
+
+  <label>نوع الطلب</label>
+  <select id="problem" required>
+   <option value="">-- اختر نوع الطلب --</option>
+   <option value="تركيب">تركيب</option>
+   <option value="تبديل">تبديل</option>
+   <option value="صيانة">صيانة</option>
+  </select>
+
+  <label>الحي الذي تسكن فيه (اختياري)</label>
+  <input id="address" placeholder="مثلاً: حي السلام">
+
+  <button type="submit" class="submit-btn">
+   إرسال طلب
+  </button>
+
+ </form>
+</section>
+
+<!-- تسجيل الحرفيين -->
+<section class="page sub-page" id="pro">
+
+ <h2 class="page-title">👷 تسجيل الحرفيين</h2>
+
+ <p class="page-sub">
+ مرحبا بجميع الحرفيين والمهنيين الراغبين في الانضمام إلى عائلة SOS SERVICES.
+
+ منصتنا كتساعدك تقرب من الزبائن وتوصلك بطلبات الخدمات حسب المنطقة والتخصص ديالك.
+ </p>
+
+ <div class="notice">
+  انضمامك معنا فرصة باش توسع شبكة الزبائن ديالك وتستقبل طلبات جديدة بكل سهولة.
+ </div>
+
+ <div class="notice warning">
+  نصيحة مهمة: حافظ دائماً على احترام الزبائن، الالتزام بالمواعيد المتفق عليها، إتقان العمل والتعامل بأمانة واحترافية. سمعتك المهنية هي رأس مالك.
+ </div>
+
+ <form id="proForm">
+
+  <label>الاسم الكامل</label>
+  <input id="proName" required placeholder="أدخل اسمك الكامل">
+
+  <label>رقم WhatsApp</label>
+  <input id="proPhone" type="tel" required placeholder="مثال: 0630992899">
+
+  <label>التخصصات المهنية</label>
+
+  <p style="font-size:12px;color:#a3a3a3;margin-bottom:12px">
+   يمكنك اختيار تخصص واحد أو عدة تخصصات حسب خبرتك.
+  </p>
+
+  <div class="zones-grid" id="proServices">
+
+   <label class="zone-option">
+    <input type="checkbox" name="proService" value="الكهرباء المنزلية">
+    <span>💡 الكهرباء المنزلية</span>
+   </label>
+
+   <label class="zone-option">
+    <input type="checkbox" name="proService" value="كاميرات المراقبة">
+    <span>📹 كاميرات المراقبة</span>
+   </label>
+
+   <label class="zone-option">
+    <input type="checkbox" name="proService" value="نقاط الولوج Wi-Fi">
+    <span>📡 نقاط الولوج Wi-Fi</span>
+   </label>
+
+   <label class="zone-option">
+    <input type="checkbox" name="proService" value="التلفاز وملحقاته">
+    <span>📺 التلفاز وملحقاته</span>
+   </label>
+
+   <label class="zone-option">
+    <input type="checkbox" name="proService" value="الإنترفون والجرس">
+    <span>🔔 الإنترفون والجرس</span>
+   </label>
+
+   <label class="zone-option">
+    <input type="checkbox" name="proService" value="النوافذ الكهربائية">
+    <span>🪟 النوافذ الكهربائية</span>
+   </label>
+
+   <label class="zone-option">
+    <input type="checkbox" name="proService" value="تخصص آخر">
+    <span>🔧 تخصص آخر</span>
+   </label>
+
+  </div>
+
+  <label>المنطقة في آسفي</label>
+
+  <div class="zones-grid">
+   <label class="zone-option">
+    <input type="radio" name="proZone" value="شمال آسفي" required>
+    شمال آسفي
+   </label>
+
+   <label class="zone-option">
+    <input type="radio" name="proZone" value="وسط آسفي">
+    وسط آسفي
+   </label>
+
+   <label class="zone-option">
+    <input type="radio" name="proZone" value="جنوب آسفي">
+    جنوب آسفي
+   </label>
+  </div>
+
+  <button type="submit" class="submit-btn">
+   إرسال طلب
+  </button>
+
+ </form>
+</section>
+
+<!-- الشكايات -->
+<section class="page sub-page" id="complaint">
+
+ <h2 class="page-title">⚠️ قسم الشكايات</h2>
+
+ <p class="page-sub">
+ نعتذر لكم إذا واجهتم أي مشكل أثناء الاستفادة من خدمات SOS SERVICES.
+ نحن نهتم بآرائكم ونسعى دائماً لتحسين جودة خدماتنا.
+ </p>
+
+ <div class="notice warning">
+  إذا تعرضتم لأي نصب أو سوء معاملة أو عدم احترام الاتفاق من طرف أحد الحرفيين، المرجو شرح المشكل بالتفصيل حتى نتمكن من متابعة الشكاية.
+ </div>
+
+ <form id="complaintForm">
+
+  <label>الاسم الكامل</label>
+  <input id="complaintName" required placeholder="اسمك الكامل">
+
+  <label>رقم هاتفك</label>
+  <input id="complaintPhone" type="tel" required placeholder="رقم هاتفك">
+
+  <label>اسم الحرفي المتسبب في المشكل</label>
+  <input id="complaintPro" required placeholder="اسم الحرفي">
+
+  <label>شرح تفاصيل الشكاية</label>
+  <textarea id="complaintDetails" required placeholder="اشرح لنا ما وقع بالتفصيل..."></textarea>
+
+  <button type="submit" class="submit-btn">
+   إرسال الشكاية
+  </button>
+
+ </form>
+</section>
+
+</main>
+
+<footer>
+ <strong>SOS SERVICES</strong><br>
+ خدمات احترافية في منزلك - آسفي والمناطق المجاورة<br>
+ © 2026 SOS SERVICES - All Rights Reserved
+</footer>
+
+<script>
+
+const WHATSAPP="212630992899";
+
+function openMenu(){
+ document.getElementById("drawer").classList.add("active");
+ document.getElementById("overlay").classList.add("active");
+}
+
+function closeMenu(){
+ document.getElementById("drawer").classList.remove("active");
+ document.getElementById("overlay").classList.remove("active");
+}
+
+function showPage(id){
+ document.querySelectorAll(".page").forEach(p=>{
+  p.classList.remove("active");
+ });
+ document.getElementById(id).classList.add("active");
+ closeMenu();
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+
+/* فتح استمارة الطلب مع اختيار الخدمة تلقائياً */
+
+function openServiceRequest(service){
+ document.getElementById("serviceSelect").value=service;
+ showPage("request");
+}
+
+function sendWhatsApp(message){
+ const url="https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(message);
+ window.open(url,"_blank");
+}
+
+/* إرسال طلب الخدمة */
+
+document.getElementById("requestForm")
+.addEventListener("submit",function(e){
+
+ e.preventDefault();
+
+ const name=document.getElementById("name").value.trim();
+ const phone=document.getElementById("phone").value.trim();
+ const service=document.getElementById("serviceSelect").value;
+ const problem=document.getElementById("problem").value;
+ const address=document.getElementById("address").value.trim();
+
+ const message=
+`طلب خدمة جديد - SOS SERVICES
+
+الاسم: ${name}
+الهاتف: ${phone}
+الخدمة: ${service}
+نوع الطلب: ${problem}
+الحي: ${address || "غير محدد"}
+
+شكراً على ثقتكم في SOS SERVICES.`;
+
+ sendWhatsApp(message);
+
+});
+
+/* تسجيل الحرفيين */
+
+document.getElementById("proForm")
+.addEventListener("submit",function(e){
+
+ e.preventDefault();
+
+ const name=document.getElementById("proName").value.trim();
+ const phone=document.getElementById("proPhone").value.trim();
+
+ const service=Array.from(
+  document.querySelectorAll('input[name="proService"]:checked')
+ ).map(el=>el.value).join("، ");
+
+ if(!service){
+  alert("المرجو اختيار تخصص مهني واحد على الأقل");
+  return;
+ }
+
+ const zone=document.querySelector('input[name="proZone"]:checked').value;
+
+ const message=
+`طلب تسجيل حرفي جديد - SOS SERVICES
+
+الاسم الكامل: ${name}
+رقم WhatsApp: ${phone}
+التخصصات المهنية: ${service}
+المنطقة: ${zone}
+
+شكراً على اهتمامكم بالانضمام إلى SOS SERVICES.`;
+
+ sendWhatsApp(message);
+
+});
+
+/* إرسال الشكايات */
+
+document.getElementById("complaintForm")
+.addEventListener("submit",function(e){
+
+ e.preventDefault();
+
+ const name=document.getElementById("complaintName").value.trim();
+ const phone=document.getElementById("complaintPhone").value.trim();
+ const pro=document.getElementById("complaintPro").value.trim();
+ const details=document.getElementById("complaintDetails").value.trim();
+
+ const message=
+`شكاية جديدة - SOS SERVICES
+
+اسم الزبون: ${name}
+رقم الهاتف: ${phone}
+اسم الحرفي: ${pro}
+
+تفاصيل الشكاية:
+${details}
+
+المرجو مراجعة هذه الشكاية ومتابعتها.`;
+
+ sendWhatsApp(message);
+
+});
+
+</script>
+
+</body>
+</html>
