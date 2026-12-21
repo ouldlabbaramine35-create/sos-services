@@ -280,7 +280,7 @@ header{
 
 .service{
  background:var(--surface);
- padding:20px 13px;
+ padding:18px 12px;
  border-radius:20px;
  box-shadow:0 8px 24px rgba(0,0,0,0.35);
  border:1px solid var(--border);
@@ -298,18 +298,39 @@ header{
 .service:active{transform:scale(.97)}
 
 .service .ico{
- height:78px;
+ height:106px;
+ width:100%;
  display:flex;
  justify-content:center;
  align-items:center;
+ background:#101010;
+ border:1px solid #242424;
+ border-radius:16px;
+ padding:8px;
+ overflow:hidden;
+}
+
+.service .ico img{
+ width:100%;
+ height:100%;
+ object-fit:contain;
+ mix-blend-mode:lighten;
+ filter:drop-shadow(0 6px 10px rgba(0,0,0,0.65));
+ transition:.25s ease;
+}
+
+.service:hover .ico img{
+ transform:scale(1.06);
+}
+
+.service .ico-emoji{
  font-size:46px;
- filter:drop-shadow(0 6px 10px rgba(0,0,0,0.5));
 }
 
 .service h3{
  font-size:15px;
  font-weight:800;
- margin:10px 0 6px;
+ margin:12px 0 6px;
  color:var(--text);
 }
 
@@ -645,42 +666,42 @@ footer strong{
  <div class="services">
 
   <div class="service">
-   <div class="ico">💡</div>
+   <div class="ico"><img src="50604.png" alt="الكهرباء المنزلية"></div>
    <h3>الكهرباء المنزلية</h3>
    <p>تركيب وإصلاح الأعطال الكهربائية والصيانة المنزلية.</p>
    <button type="button" class="service-btn" onclick="openServiceRequest('الكهرباء المنزلية')">اطلب الآن</button>
   </div>
 
   <div class="service">
-   <div class="ico">📹</div>
+   <div class="ico"><img src="50603.png" alt="كاميرات المراقبة"></div>
    <h3>كاميرات المراقبة</h3>
    <p>تركيب وصيانة أنظمة المراقبة وحماية المنازل والمحلات.</p>
    <button type="button" class="service-btn" onclick="openServiceRequest('كاميرات المراقبة')">اطلب الآن</button>
   </div>
 
   <div class="service">
-   <div class="ico">📡</div>
+   <div class="ico"><img src="50600.png" alt="نقاط الولوج Wi-Fi"></div>
    <h3>نقاط الولوج Wi-Fi</h3>
    <p>تركيب وصيانة أجهزة تقوية وتوزيع الإنترنت.</p>
    <button type="button" class="service-btn" onclick="openServiceRequest('نقاط الولوج Wi-Fi')">اطلب الآن</button>
   </div>
 
   <div class="service">
-   <div class="ico">📺</div>
+   <div class="ico"><span class="ico-emoji">📺</span></div>
    <h3>التلفاز وملحقاته</h3>
    <p>تركيب التلفاز وصيانة ملحقاته وأجهزة الاستقبال.</p>
    <button type="button" class="service-btn" onclick="openServiceRequest('التلفاز وملحقاته')">اطلب الآن</button>
   </div>
 
   <div class="service">
-   <div class="ico">🔔</div>
+   <div class="ico"><img src="50601.png" alt="الإنترفون والجرس"></div>
    <h3>الإنترفون والجرس</h3>
    <p>تركيب وإصلاح أجهزة الاتصال والجرس.</p>
    <button type="button" class="service-btn" onclick="openServiceRequest('الإنترفون والجرس')">اطلب الآن</button>
   </div>
 
   <div class="service">
-   <div class="ico">🪟</div>
+   <div class="ico"><img src="50602.png" alt="النوافذ الكهربائية"></div>
    <h3>النوافذ الكهربائية</h3>
    <p>خدمات تركيب وصيانة النوافذ الكهربائية.</p>
    <button type="button" class="service-btn" onclick="openServiceRequest('النوافذ الكهربائية')">اطلب الآن</button>
