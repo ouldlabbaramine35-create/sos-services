@@ -6,1028 +6,332 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#0d0d0d">
 <title>SOS SERVICES</title>
-
-<!-- خط عربي عصري -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-
 <style>
-:root{
- --bg:#0d0d0d;
- --surface:#161616;
- --surface-2:#1f1f1f;
- --border:#2a2a2a;
- --red:#e50914;
- --red-dark:#b80710;
- --red-glow:rgba(229,9,20,0.28);
- --text:#f5f5f5;
- --text-muted:#a3a3a3;
-}
-
+:root{--bg:#0d0d0d;--surface:#161616;--surface2:#1f1f1f;--border:#2a2a2a;--red:#e50914;--text:#f5f5f5;--muted:#a3a3a3}
 *{box-sizing:border-box;margin:0;padding:0}
-
-body{
- font-family:'Cairo',sans-serif;
- background:var(--bg);
- color:var(--text);
- -webkit-font-smoothing:antialiased;
-}
-
-/* الهيدر */
-header{
- background:radial-gradient(circle at top left, rgba(229,9,20,0.22), transparent 55%),
-            linear-gradient(160deg,#1a1a1a 0%,#0a0a0a 100%);
- color:var(--text);
- padding:24px 18px 38px;
- border-radius:0 0 32px 32px;
- border-bottom:1px solid var(--border);
- position:relative;
- overflow:hidden;
- box-shadow:0 12px 35px rgba(0,0,0,0.6);
-}
-
-.top{
- display:flex;
- justify-content:space-between;
- align-items:center;
-}
-
-.logo{
- font-size:24px;
- font-weight:900;
- letter-spacing:1.2px;
-}
+body{font-family:'Cairo',sans-serif;background:var(--bg);color:var(--text)}
+header{background:radial-gradient(circle at top left,rgba(229,9,20,.22),transparent 55%),linear-gradient(160deg,#1a1a1a,#0a0a0a);padding:24px 18px 38px;border-radius:0 0 32px 32px;border-bottom:1px solid var(--border)}
+.top{display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:24px;font-weight:900;letter-spacing:1px}
 .logo span{color:var(--red)}
-
-.menu-btn{
- width:48px;
- height:48px;
- border:1px solid var(--border);
- border-radius:14px;
- background:rgba(255,255,255,0.05);
- color:white;
- font-size:24px;
- cursor:pointer;
- transition:.2s ease;
- display:flex;
- align-items:center;
- justify-content:center;
-}
-.menu-btn:active{
- transform:scale(.94);
- border-color:var(--red);
- color:var(--red);
-}
-
+.menu-btn,.close-btn{width:48px;height:48px;border:1px solid var(--border);border-radius:14px;background:#222;color:white;font-size:24px;cursor:pointer}
 .hero{margin-top:30px}
-.hero h1{
- font-size:26px;
- font-weight:800;
- line-height:1.5;
-}
-.hero p{
- color:var(--text-muted);
- margin-top:10px;
- line-height:1.9;
- font-size:14.5px;
-}
-
-.online{
- display:inline-flex;
- align-items:center;
- gap:8px;
- background:rgba(229,9,20,0.14);
- border:1px solid rgba(229,9,20,0.45);
- color:#ff4d57;
- padding:8px 16px;
- border-radius:30px;
- font-size:13px;
- font-weight:700;
- margin-top:18px;
-}
-
-/* القائمة الجانبية */
-.drawer{
- position:fixed;
- top:0;
- right:-100%;
- width:84%;
- max-width:360px;
- height:100%;
- background:#121212;
- z-index:1000;
- padding:24px 18px;
- border-left:1px solid var(--border);
- border-radius:0 0 0 28px;
- box-shadow:-15px 0 45px rgba(0,0,0,0.75);
- transition:.35s cubic-bezier(.4,0,.2,1);
- overflow-y:auto;
-}
-
+.hero h1{font-size:26px;line-height:1.5}
+.hero p{color:var(--muted);margin-top:10px;line-height:1.9;font-size:14px}
+.online{display:inline-block;background:#301316;border:1px solid #702027;color:#ff626a;padding:8px 16px;border-radius:30px;font-size:13px;margin-top:18px}
+.drawer{position:fixed;top:0;right:-100%;width:84%;max-width:360px;height:100%;background:#121212;z-index:1000;padding:24px 18px;border-left:1px solid var(--border);transition:.35s;overflow:auto}
 .drawer.active{right:0}
-
-.drawer-head{
- display:flex;
- justify-content:space-between;
- align-items:center;
- margin-bottom:32px;
- padding-bottom:16px;
- border-bottom:1px solid var(--border);
-}
-
-.drawer-logo{
- font-size:22px;
- font-weight:900;
- color:var(--text);
- letter-spacing:1px;
-}
-
-.close-btn{
- width:46px;
- height:46px;
- border:1px solid var(--border);
- border-radius:14px;
- background:var(--surface-2);
- color:var(--text);
- font-size:26px;
- cursor:pointer;
- transition:.2s;
-}
-.close-btn:active{
- background:var(--red);
- border-color:var(--red);
-}
-
-.nav-item{
- width:100%;
- display:flex;
- justify-content:space-between;
- align-items:center;
- padding:16px 18px;
- margin-bottom:12px;
- border:1px solid var(--border);
- border-radius:16px;
- background:var(--surface);
- color:var(--text);
- font-family:'Cairo',sans-serif;
- font-size:15.5px;
- font-weight:700;
- cursor:pointer;
- text-decoration:none;
- transition:.2s ease;
-}
-
-.nav-item:hover{
- border-color:rgba(229,9,20,0.5);
- background:#1c1c1c;
-}
-.nav-item:active{
- transform:scale(.97);
- background:rgba(229,9,20,0.15);
- border-color:var(--red);
-}
-
-.nav-icon{
- font-size:22px;
-}
-
-.overlay{
- position:fixed;
- inset:0;
- background:rgba(0,0,0,0.75);
- backdrop-filter:blur(3px);
- z-index:999;
- display:none;
-}
+.drawer-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:30px}
+.drawer-logo{font-size:22px;font-weight:900}
+.overlay{position:fixed;inset:0;background:#000b;z-index:999;display:none}
 .overlay.active{display:block}
-
-/* المحتوى */
-.container{
- padding:24px 16px;
- max-width:680px;
- margin:auto;
- min-height:350px;
-}
-
-.section-title{
- font-size:21px;
- font-weight:800;
- margin:10px 0 18px;
- color:var(--text);
- display:flex;
- align-items:center;
- gap:8px;
-}
-
-.page{
- display:none;
- animation:fade .3s ease;
-}
+.nav-item{width:100%;display:flex;justify-content:space-between;align-items:center;padding:15px;margin-bottom:12px;border:1px solid var(--border);border-radius:15px;background:var(--surface);color:white;font-family:inherit;font-size:15px;font-weight:700;cursor:pointer;text-decoration:none}
+.container{padding:24px 16px;max-width:680px;margin:auto;min-height:350px}
+.page{display:none;animation:fade .3s}
 .page.active{display:block}
-
-@keyframes fade{
- from{opacity:0;transform:translateY(10px)}
- to{opacity:1;transform:translateY(0)}
-}
-
-/* الرئيسية */
-.welcome-card{
- background:linear-gradient(145deg,#1b1b1b 0%,#121212 100%);
- border:1px solid var(--border);
- border-right:4px solid var(--red);
- color:var(--text);
- border-radius:22px;
- padding:24px 20px;
- box-shadow:0 12px 30px rgba(0,0,0,0.45);
- line-height:2;
-}
-
-.welcome-card h2{
- font-size:21px;
- font-weight:800;
- margin-bottom:10px;
-}
-
-.welcome-card p{
- color:var(--text-muted);
- font-size:14.5px;
-}
-
-.welcome-highlight{
- color:#ff4d57 !important;
- font-weight:700;
- margin-top:8px;
-}
-
-.background-showcase{
- margin-top:22px;
- width:100%;
- min-height:440px;
- border-radius:22px;
- background:
- linear-gradient(rgba(13,13,13,0.35),rgba(13,13,13,0.55)),
- url("back-round.jpg") center center/cover no-repeat;
- box-shadow:0 12px 30px rgba(0,0,0,0.55);
- border:1px solid var(--border);
-}
-
-/* الخدمات */
-.services{
- display:grid;
- grid-template-columns:1fr 1fr;
- gap:14px;
-}
-
-.service{
- background:var(--surface);
- padding:16px 12px;
- border-radius:20px;
- box-shadow:0 8px 24px rgba(0,0,0,0.35);
- border:1px solid var(--border);
- text-align:center;
- transition:.25s ease;
- display:flex;
- flex-direction:column;
- justify-content:space-between;
-}
-
-.service:hover{
- border-color:rgba(229,9,20,0.65);
- transform:translateY(-2px);
-}
-.service:active{transform:scale(.97)}
-
-.service .ico{
- height:122px;
- width:100%;
- display:flex;
- justify-content:center;
- align-items:center;
- background:#ffffff;
- border:1px solid #e6e6e6;
- border-radius:16px;
- padding:10px;
- overflow:hidden;
- box-shadow:inset 0 0 0 1px rgba(0,0,0,0.03);
-}
-
-.service .ico img{
- width:100%;
- height:100%;
- object-fit:contain;
- transition:.25s ease;
-}
-
-.service:hover .ico img{
- transform:scale(1.06);
-}
-
-.service h3{
- font-size:15px;
- font-weight:800;
- margin:12px 0 6px;
- color:var(--text);
-}
-
-.service p{
- font-size:12.5px;
- color:var(--text-muted);
- line-height:1.75;
-}
-
-.service-btn{
- width:100%;
- margin-top:14px;
- padding:11px 8px;
- border:0;
- border-radius:12px;
- background:linear-gradient(135deg,var(--red),var(--red-dark));
- color:white;
- font-family:'Cairo',sans-serif;
- font-size:13.5px;
- font-weight:700;
- cursor:pointer;
- box-shadow:0 5px 16px var(--red-glow);
- transition:.2s;
-}
-.service-btn:active{
- transform:scale(.96);
-}
-
-.services-message{
- background:rgba(229,9,20,0.1);
- border:1px solid rgba(229,9,20,0.3);
- padding:16px;
- border-radius:16px;
- line-height:1.9;
- margin-bottom:20px;
- color:#e5e5e5;
- font-size:14px;
-}
-
-/* الصفحات الداخلية */
-.sub-page{
- background:var(--surface);
- border-radius:22px;
- padding:24px 18px;
- box-shadow:0 12px 30px rgba(0,0,0,0.45);
- border:1px solid var(--border);
-}
-
-.back-btn{
- display:inline-flex;
- align-items:center;
- background:var(--surface-2);
- color:var(--text);
- border:1px solid var(--border);
- padding:10px 16px;
- border-radius:12px;
- font-family:'Cairo',sans-serif;
- font-weight:700;
- font-size:13.5px;
- cursor:pointer;
- margin-bottom:20px;
- transition:.2s;
-}
-.back-btn:active{
- border-color:var(--red);
- color:var(--red);
-}
-
-.page-title{
- font-size:21px;
- font-weight:800;
- color:var(--text);
- margin-bottom:10px;
- line-height:1.6;
-}
-
-.page-sub{
- font-size:13.5px;
- color:var(--text-muted);
- margin-bottom:18px;
- line-height:1.9;
-}
-
-.notice{
- background:rgba(255,255,255,0.04);
- color:#e5e5e5;
- border-right:4px solid var(--red);
- padding:14px 16px;
- border-radius:12px;
- font-size:13px;
- line-height:1.9;
- margin-bottom:18px;
-}
-
-.notice.warning{
- background:rgba(229,9,20,0.1);
- color:#ff8a90;
- border-color:var(--red);
-}
-
-label{
- display:block;
- font-size:14px;
- font-weight:700;
- color:var(--text);
- margin:16px 0 8px;
-}
-
-input,select,textarea{
- width:100%;
- padding:13px 14px;
- border:1px solid var(--border);
- border-radius:12px;
- font-size:14px;
- background:#0f0f0f;
- color:var(--text);
- outline:none;
- font-family:'Cairo',sans-serif;
- transition:.2s;
-}
-
-input::placeholder, textarea::placeholder{
- color:#666;
-}
-
-input:focus,select:focus,textarea:focus{
- border-color:var(--red);
- box-shadow:0 0 0 3px var(--red-glow);
-}
-
-select option{
- background:#161616;
- color:var(--text);
-}
-
-textarea{
- height:110px;
- resize:vertical;
-}
-
-.zones-grid{
- display:grid;
- gap:10px;
- margin-top:8px;
-}
-
-.zone-option{
- display:flex;
- align-items:center;
- gap:12px;
- padding:13px 15px;
- border:1px solid var(--border);
- border-radius:13px;
- background:#0f0f0f;
- color:var(--text);
- cursor:pointer;
- margin:0;
- font-weight:600;
- font-size:14px;
- transition:.2s;
-}
-
-.zone-option input{
- width:auto;
- accent-color:var(--red);
-}
-
-#proServices{
- display:grid;
- grid-template-columns:1fr;
- gap:10px;
- margin-top:12px;
-}
-
-#proServices .zone-option{
- display:flex;
- align-items:center;
- gap:13px;
- min-height:54px;
- padding:12px 16px;
- background:#0f0f0f;
- border:1px solid var(--border);
- border-radius:14px;
- transition:.2s;
-}
-
-#proServices .zone-option:has(input:checked),
-.zone-option:has(input:checked){
- background:rgba(229,9,20,0.12);
- border-color:var(--red);
-}
-
-#proServices input[type="checkbox"]{
- width:18px;
- height:18px;
- accent-color:var(--red);
- flex-shrink:0;
-}
-
-#proServices .zone-option span{
- font-size:14px;
- font-weight:700;
- color:var(--text);
-}
-
-.submit-btn{
- width:100%;
- padding:15px;
- border:0;
- border-radius:14px;
- background:linear-gradient(135deg,var(--red),var(--red-dark));
- color:white;
- font-family:'Cairo',sans-serif;
- font-weight:800;
- font-size:16px;
- margin-top:24px;
- cursor:pointer;
- box-shadow:0 8px 22px var(--red-glow);
- transition:.2s;
-}
-.submit-btn:active{
- transform:scale(.97);
-}
-
-/* الفوتر */
-footer{
- background:#080808;
- border-top:1px solid var(--border);
- color:var(--text-muted);
- text-align:center;
- padding:26px 12px;
- margin-top:34px;
- font-size:12.5px;
- line-height:2.2;
-}
-footer strong{
- color:var(--red);
- font-weight:900;
- letter-spacing:1px;
-}
-
-@media(max-width:360px){
- .services{gap:9px}
- .service{padding:15px 8px}
- .service h3{font-size:13px}
-}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.welcome-card{background:linear-gradient(145deg,#1b1b1b,#121212);border:1px solid var(--border);border-right:4px solid var(--red);border-radius:22px;padding:24px 20px;line-height:2}
+.welcome-card h2{font-size:21px;margin-bottom:10px}
+.welcome-card p{color:var(--muted);font-size:14px}
+.welcome-highlight{color:#ff4d57!important;font-weight:700;margin-top:8px}
+.background-showcase{margin-top:22px;width:100%;min-height:300px;border-radius:22px;background:linear-gradient(#0005,#0008),url("back-round.jpg") center/cover no-repeat;border:1px solid var(--border)}
+.section-title{font-size:21px;margin:10px 0 18px}
+.services{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.service{background:var(--surface);padding:16px 12px;border-radius:20px;border:1px solid var(--border);text-align:center}
+.service .ico{height:122px;background:white;border-radius:16px;padding:10px;overflow:hidden}
+.service .ico img{width:100%;height:100%;object-fit:contain}
+.service h3{font-size:15px;margin:12px 0 6px}
+.service p{font-size:12px;color:var(--muted);line-height:1.8}
+.service-btn,.submit-btn{width:100%;padding:13px;border:0;border-radius:12px;background:linear-gradient(135deg,#e50914,#b80710);color:white;font-family:inherit;font-weight:800;cursor:pointer;margin-top:14px}
+.services-message,.notice{background:#241315;border:1px solid #612027;padding:15px;border-radius:14px;line-height:1.9;margin-bottom:18px;font-size:13px}
+.sub-page{background:var(--surface);border-radius:22px;padding:22px 17px;border:1px solid var(--border)}
+.back-btn{background:var(--surface2);color:white;border:1px solid var(--border);padding:10px 16px;border-radius:12px;font-family:inherit;margin-bottom:20px;cursor:pointer}
+.page-title{font-size:21px;margin-bottom:10px;line-height:1.6}
+.page-sub{font-size:13px;color:var(--muted);margin-bottom:18px;line-height:1.9}
+.notice.warning{color:#ff9ba0}
+label{display:block;font-size:14px;font-weight:700;margin:16px 0 8px}
+input,select,textarea{width:100%;padding:13px 14px;border:1px solid var(--border);border-radius:12px;background:#0f0f0f;color:white;font-size:14px;font-family:inherit;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--red)}
+textarea{height:110px;resize:vertical}
+.zones-grid{display:grid;gap:10px;margin-top:8px}
+.zone-option{display:flex;align-items:center;gap:12px;padding:13px 15px;border:1px solid var(--border);border-radius:13px;background:#0f0f0f;margin:0}
+.zone-option input{width:auto;accent-color:var(--red)}
+.zone-option:has(input:checked){background:#301316;border-color:var(--red)}
+#proServices .zone-option{min-height:52px}
+#proServices input{width:18px;height:18px}
+.submit-btn{padding:15px;font-size:16px;margin-top:24px}
+.submit-btn:disabled{opacity:.6}
+.form-status{display:none;margin-top:14px;padding:12px;border-radius:12px;font-size:13px;line-height:1.8}
+.form-status.show{display:block}
+.form-status.success{background:#123021;border:1px solid #28734b;color:#a4edc3}
+.form-status.error{background:#301316;border:1px solid #8b252c;color:#ff9ba0}
+footer{background:#080808;border-top:1px solid var(--border);color:var(--muted);text-align:center;padding:26px 12px;margin-top:34px;font-size:12px;line-height:2.2}
+footer strong{color:var(--red)}
+@media(max-width:360px){.services{gap:9px}.service{padding:12px 8px}}
 </style>
 </head>
-
 <body>
 
 <div class="overlay" id="overlay" onclick="closeMenu()"></div>
-
-<!-- القائمة -->
 <nav class="drawer" id="drawer">
-
  <div class="drawer-head">
   <button class="close-btn" onclick="closeMenu()">×</button>
   <div class="drawer-logo">SOS <span style="color:#e50914">SERVICES</span></div>
  </div>
-
- <button class="nav-item" onclick="showPage('home')">
-  <span>الصفحه الرئيسيه</span><span class="nav-icon">🏠</span>
- </button>
-
- <button class="nav-item" onclick="showPage('services')">
-  <span>خدماتنا</span><span class="nav-icon">🛠️</span>
- </button>
-
- <button class="nav-item" onclick="showPage('pro')">
-  <span>تسجيل الحرفيين</span><span class="nav-icon">👷</span>
- </button>
-
- <a class="nav-item" href="https://github.com/ouldlabbaramine35-create/sos-services/releases/download/V4.0/sosservices-v1.0.0-13.apk" download onclick="closeMenu()">
-  <span>تحميل التطبيق مجانا</span><span class="nav-icon">📲</span>
- </a>
-
- <button class="nav-item" onclick="showPage('complaint')">
-  <span>قسم الشكايات</span><span class="nav-icon">⚠️</span>
- </button>
-
+ <button class="nav-item" onclick="showPage('home')">الصفحة الرئيسية 🏠</button>
+ <button class="nav-item" onclick="showPage('services')">خدماتنا 🛠️</button>
+ <button class="nav-item" onclick="showPage('pro')">تسجيل الحرفيين 👷</button>
+ <a class="nav-item" href="https://github.com/ouldlabbaramine35-create/sos-services/releases/download/V4.0/sosservices-v1.0.0-13.apk">تحميل التطبيق مجانا 📲</a>
+ <button class="nav-item" onclick="showPage('complaint')">قسم الشكايات ⚠️</button>
 </nav>
 
-<!-- الرأس -->
 <header>
  <div class="top">
   <div class="logo">SOS <span>SERVICES</span></div>
   <button class="menu-btn" onclick="openMenu()">☰</button>
  </div>
-
  <div class="hero">
   <h1>خدمات الصيانة والتركيب في منزلك</h1>
-  <p>
-   مرحبا بكم في SOS SERVICES.
-   نسعى دائماً لتسهيل وصولكم إلى الحرفيين المتخصصين،
-   بخدمة احترافية وسرعة في التدخل وجودة في العمل.
-  </p>
+  <p>مرحبا بكم في SOS SERVICES. نسعى دائماً لتسهيل وصولكم إلى الحرفيين المتخصصين، بخدمة احترافية وسرعة في التدخل وجودة في العمل.</p>
   <div class="online">● متاحون 24/24 - 7/7</div>
  </div>
 </header>
 
 <main class="container">
 
-<!-- الصفحة الرئيسية -->
 <section class="page active" id="home">
-
  <div class="welcome-card">
   <h2>مرحبا بكم في SOS SERVICES ❤️</h2>
-  <p>
-   شكراً على ثقتكم في خدماتنا.
-   هدفنا هو تقريب الخدمات المهنية منكم
-   وتسهيل العثور على المعلم المناسب دون عناء البحث.
-  </p>
-  <p class="welcome-highlight">
-   نحن رهن إشارتكم 24 ساعة على 24 و7 أيام على 7.
-  </p>
+  <p>هدفنا هو تقريب الخدمات المهنية منكم وتسهيل العثور على المعلم المناسب دون عناء البحث.</p>
+  <p class="welcome-highlight">نحن رهن إشارتكم 24 ساعة على 24 و7 أيام على 7.</p>
  </div>
-
  <div class="background-showcase"></div>
-
 </section>
 
-<!-- قسم الخدمات -->
 <section class="page" id="services">
-
  <h2 class="section-title">خدماتنا المتوفرة 🛠️</h2>
-
- <div class="services-message">
-  في SOS SERVICES جمعنا لكم مجموعة من خدمات التركيب والصيانة والإصلاح.
-  اختار الخدمة اللي محتاج وغادي نساعدوك تلقى الحرفي المختص.
- </div>
-
+ <div class="services-message">اختار الخدمة اللي محتاج وغادي نساعدوك تلقى الحرفي المختص.</div>
  <div class="services">
-
-  <div class="service">
-   <div class="ico"><img src="electricity.png" alt="الكهرباء المنزلية"></div>
-   <h3>الكهرباء المنزلية</h3>
-   <p>تركيب وإصلاح الأعطال الكهربائية والصيانة المنزلية.</p>
-   <button type="button" class="service-btn" onclick="openServiceRequest('الكهرباء المنزلية')">اطلب الآن</button>
-  </div>
-
-  <div class="service">
-   <div class="ico"><img src="cctv.png" alt="كاميرات المراقبة"></div>
-   <h3>كاميرات المراقبة</h3>
-   <p>تركيب وصيانة أنظمة المراقبة وحماية المنازل والمحلات.</p>
-   <button type="button" class="service-btn" onclick="openServiceRequest('كاميرات المراقبة')">اطلب الآن</button>
-  </div>
-
-  <div class="service">
-   <div class="ico"><img src="wifi.png" alt="نقاط الولوج Wi-Fi"></div>
-   <h3>نقاط الولوج Wi-Fi</h3>
-   <p>تركيب وصيانة أجهزة تقوية وتوزيع الإنترنت.</p>
-   <button type="button" class="service-btn" onclick="openServiceRequest('نقاط الولوج Wi-Fi')">اطلب الآن</button>
-  </div>
-
-  <div class="service">
-   <div class="ico"><img src="tv.png" alt="التلفاز وملحقاته"></div>
-   <h3>التلفاز وملحقاته</h3>
-   <p>تركيب التلفاز وصيانة ملحقاته وأجهزة الاستقبال.</p>
-   <button type="button" class="service-btn" onclick="openServiceRequest('التلفاز وملحقاته')">اطلب الآن</button>
-  </div>
-
-  <div class="service">
-   <div class="ico"><img src="intercom.png" alt="الإنترفون والجرس"></div>
-   <h3>الإنترفون والجرس</h3>
-   <p>تركيب وإصلاح أجهزة الاتصال والجرس.</p>
-   <button type="button" class="service-btn" onclick="openServiceRequest('الإنترفون والجرس')">اطلب الآن</button>
-  </div>
-
-  <div class="service">
-   <div class="ico"><img src="shutters.png" alt="النوافذ الكهربائية"></div>
-   <h3>النوافذ الكهربائية</h3>
-   <p>خدمات تركيب وصيانة النوافذ الكهربائية.</p>
-   <button type="button" class="service-btn" onclick="openServiceRequest('النوافذ الكهربائية')">اطلب الآن</button>
-  </div>
-
+  <div class="service"><div class="ico"><img src="electricity.png" alt="الكهرباء المنزلية"></div><h3>الكهرباء المنزلية</h3><p>تركيب وإصلاح الأعطال الكهربائية.</p><button class="service-btn" onclick="openServiceRequest('الكهرباء المنزلية')">اطلب الآن</button></div>
+  <div class="service"><div class="ico"><img src="cctv.png" alt="كاميرات المراقبة"></div><h3>كاميرات المراقبة</h3><p>تركيب وصيانة أنظمة المراقبة.</p><button class="service-btn" onclick="openServiceRequest('كاميرات المراقبة')">اطلب الآن</button></div>
+  <div class="service"><div class="ico"><img src="wifi.png" alt="نقاط الولوج Wi-Fi"></div><h3>نقاط الولوج Wi-Fi</h3><p>تركيب وصيانة أجهزة الإنترنت.</p><button class="service-btn" onclick="openServiceRequest('نقاط الولوج Wi-Fi')">اطلب الآن</button></div>
+  <div class="service"><div class="ico"><img src="tv.png" alt="التلفاز وملحقاته"></div><h3>التلفاز وملحقاته</h3><p>تركيب التلفاز وصيانة ملحقاته.</p><button class="service-btn" onclick="openServiceRequest('التلفاز وملحقاته')">اطلب الآن</button></div>
+  <div class="service"><div class="ico"><img src="intercom.png" alt="الإنترفون والجرس"></div><h3>الإنترفون والجرس</h3><p>تركيب وإصلاح أجهزة الاتصال.</p><button class="service-btn" onclick="openServiceRequest('الإنترفون والجرس')">اطلب الآن</button></div>
+  <div class="service"><div class="ico"><img src="shutters.png" alt="النوافذ الكهربائية"></div><h3>النوافذ الكهربائية</h3><p>تركيب وصيانة النوافذ الكهربائية.</p><button class="service-btn" onclick="openServiceRequest('النوافذ الكهربائية')">اطلب الآن</button></div>
  </div>
 </section>
 
-<!-- طلب الخدمة -->
 <section class="page sub-page" id="request">
-
- <button type="button" class="back-btn" onclick="showPage('services')">← الرجوع للخدمات</button>
-
+ <button class="back-btn" onclick="showPage('services')">← الرجوع للخدمات</button>
  <h2 class="page-title">📝 طلب الخدمة</h2>
-
- <p class="page-sub">
- مرحبا بكم في SOS SERVICES، شكراً على ثقتكم في خدماتنا.
- رضاكم وثقتكم هما أولويتنا، وكنسعيو دائماً نوفروا ليكم خدمة احترافية.
- </p>
-
- <div class="notice">
-   تأكيداً على حقوقكم: إذا تعرضتم لأي نصب أو سوء معاملة أو أي مشكل من طرف أحد الحرفيين المسجلين معنا، يمكنكم تقديم شكاية مفصلة عبر قسم الشكايات.
- </div>
-
+ <p class="page-sub">عمر المعلومات التالية باش نتمكنو من معالجة طلبك.</p>
+ <div class="notice">رقم هاتفك ومعلومات التواصل ديالك ما كيبانوش للحرفيين الآخرين.</div>
  <form id="requestForm">
-
-  <label>الاسم الكامل</label>
-  <input id="name" required placeholder="أدخل اسمك الكامل">
-
-  <label>رقم الهاتف</label>
-  <input id="phone" type="tel" required placeholder="رقم هاتفك">
-
-  <label>اختر الخدمة</label>
+  <label for="name">الاسم الكامل</label><input id="name" required maxlength="100" placeholder="أدخل اسمك الكامل">
+  <label for="phone">رقم الهاتف</label><input id="phone" type="tel" required maxlength="25" placeholder="رقم هاتفك">
+  <label for="serviceSelect">اختر الخدمة</label>
   <select id="serviceSelect" required>
    <option value="">-- اختر الخدمة --</option>
-   <option>الكهرباء المنزلية</option>
-   <option>كاميرات المراقبة</option>
-   <option>نقاط الولوج Wi-Fi</option>
-   <option>التلفاز وملحقاته</option>
-   <option>الإنترفون والجرس</option>
-   <option>النوافذ الكهربائية</option>
-   <option>خدمة أخرى</option>
+   <option>الكهرباء المنزلية</option><option>كاميرات المراقبة</option><option>نقاط الولوج Wi-Fi</option><option>التلفاز وملحقاته</option><option>الإنترفون والجرس</option><option>النوافذ الكهربائية</option><option>خدمة أخرى</option>
   </select>
-
-  <label>نوع الطلب</label>
-  <select id="problem" required>
-   <option value="">-- اختر نوع الطلب --</option>
-   <option value="تركيب">تركيب</option>
-   <option value="تبديل">تبديل</option>
-   <option value="صيانة">صيانة</option>
-  </select>
-
-  <label>الحي الذي تسكن فيه (اختياري)</label>
-  <input id="address" placeholder="مثلاً: حي السلام">
-
-  <button type="submit" class="submit-btn">
-   إرسال طلب
-  </button>
-
- </form>
-</section>
-
-<!-- تسجيل الحرفيين -->
-<section class="page sub-page" id="pro">
-
- <h2 class="page-title">👷 تسجيل الحرفيين</h2>
-
- <p class="page-sub">
- مرحبا بجميع الحرفيين والمهنيين الراغبين في الانضمام إلى عائلة SOS SERVICES.
-
- منصتنا كتساعدك تقرب من الزبائن وتوصلك بطلبات الخدمات حسب المنطقة والتخصص ديالك.
- </p>
-
- <div class="notice">
-  انضمامك معنا فرصة باش توسع شبكة الزبائن ديالك وتستقبل طلبات جديدة بكل سهولة.
- </div>
-
- <div class="notice warning">
-  نصيحة مهمة: حافظ دائماً على احترام الزبائن، الالتزام بالمواعيد المتفق عليها، إتقان العمل والتعامل بأمانة واحترافية. سمعتك المهنية هي رأس مالك.
- </div>
-
- <form id="proForm">
-
-  <label>الاسم الكامل</label>
-  <input id="proName" required placeholder="أدخل اسمك الكامل">
-
-  <label>رقم WhatsApp</label>
-  <input id="proPhone" type="tel" required placeholder="مثال: 0630992899">
-
-  <label>التخصصات المهنية</label>
-
-  <p style="font-size:12px;color:#a3a3a3;margin-bottom:12px">
-   يمكنك اختيار تخصص واحد أو عدة تخصصات حسب خبرتك.
-  </p>
-
-  <div class="zones-grid" id="proServices">
-
-   <label class="zone-option">
-    <input type="checkbox" name="proService" value="الكهرباء المنزلية">
-    <span>💡 الكهرباء المنزلية</span>
-   </label>
-
-   <label class="zone-option">
-    <input type="checkbox" name="proService" value="كاميرات المراقبة">
-    <span>📹 كاميرات المراقبة</span>
-   </label>
-
-   <label class="zone-option">
-    <input type="checkbox" name="proService" value="نقاط الولوج Wi-Fi">
-    <span>📡 نقاط الولوج Wi-Fi</span>
-   </label>
-
-   <label class="zone-option">
-    <input type="checkbox" name="proService" value="التلفاز وملحقاته">
-    <span>📺 التلفاز وملحقاته</span>
-   </label>
-
-   <label class="zone-option">
-    <input type="checkbox" name="proService" value="الإنترفون والجرس">
-    <span>🔔 الإنترفون والجرس</span>
-   </label>
-
-   <label class="zone-option">
-    <input type="checkbox" name="proService" value="النوافذ الكهربائية">
-    <span>🪟 النوافذ الكهربائية</span>
-   </label>
-
-   <label class="zone-option">
-    <input type="checkbox" name="proService" value="تخصص آخر">
-    <span>🔧 تخصص آخر</span>
-   </label>
-
-  </div>
-
+  <label for="problem">نوع الطلب</label>
+  <select id="problem" required><option value="">-- اختر نوع الطلب --</option><option value="تركيب">تركيب</option><option value="تبديل">تبديل</option><option value="صيانة">صيانة</option></select>
+  <label for="address">الحي الذي تسكن فيه</label><input id="address" required maxlength="150" placeholder="مثلاً: حي السلام">
   <label>المنطقة في آسفي</label>
-
   <div class="zones-grid">
-   <label class="zone-option">
-    <input type="radio" name="proZone" value="شمال آسفي" required>
-    شمال آسفي
-   </label>
-
-   <label class="zone-option">
-    <input type="radio" name="proZone" value="وسط آسفي">
-    وسط آسفي
-   </label>
-
-   <label class="zone-option">
-    <input type="radio" name="proZone" value="جنوب آسفي">
-    جنوب آسفي
-   </label>
+   <label class="zone-option"><input type="radio" name="requestZone" value="north" required> شمال آسفي</label>
+   <label class="zone-option"><input type="radio" name="requestZone" value="central"> وسط آسفي</label>
+   <label class="zone-option"><input type="radio" name="requestZone" value="south"> جنوب آسفي</label>
   </div>
-
-  <button type="submit" class="submit-btn">
-   إرسال طلب
-  </button>
-
+  <label for="requestDetails">تفاصيل إضافية (اختياري)</label><textarea id="requestDetails" maxlength="1500" placeholder="شرح لينا المشكل أو الخدمة اللي محتاج..."></textarea>
+  <button type="submit" class="submit-btn">إرسال طلب الخدمة</button>
+  <div id="requestStatus" class="form-status" role="status" aria-live="polite"></div>
  </form>
 </section>
 
-<!-- الشكايات -->
+<section class="page sub-page" id="pro">
+ <h2 class="page-title">👷 تسجيل الحرفيين</h2>
+ <p class="page-sub">سجل معنا باش تقرب من الزبائن وتوصلك طلبات الخدمات حسب المنطقة والتخصص ديالك.</p>
+ <div class="notice">التسجيل مجاني 100%. طلب الانضمام كيبقى قيد المراجعة، ومن بعد الموافقة غادي توصلك معلومات الانضمام للمجموعة المناسبة.</div>
+ <form id="proForm">
+  <label for="proName">الاسم الكامل</label><input id="proName" required maxlength="100" placeholder="أدخل اسمك الكامل">
+  <label for="proPhone">رقم WhatsApp</label><input id="proPhone" type="tel" required maxlength="25" placeholder="رقم هاتفك">
+  <label>التخصصات المهنية</label>
+  <div class="zones-grid" id="proServices">
+   <label class="zone-option"><input type="checkbox" name="proService" value="الكهرباء المنزلية"> 💡 الكهرباء المنزلية</label>
+   <label class="zone-option"><input type="checkbox" name="proService" value="كاميرات المراقبة"> 📹 كاميرات المراقبة</label>
+   <label class="zone-option"><input type="checkbox" name="proService" value="نقاط الولوج Wi-Fi"> 📡 نقاط الولوج Wi-Fi</label>
+   <label class="zone-option"><input type="checkbox" name="proService" value="التلفاز وملحقاته"> 📺 التلفاز وملحقاته</label>
+   <label class="zone-option"><input type="checkbox" name="proService" value="الإنترفون والجرس"> 🔔 الإنترفون والجرس</label>
+   <label class="zone-option"><input type="checkbox" name="proService" value="النوافذ الكهربائية"> 🪟 النوافذ الكهربائية</label>
+   <label class="zone-option"><input type="checkbox" name="proService" value="تخصص آخر"> 🔧 تخصص آخر</label>
+  </div>
+  <label>المنطقة في آسفي</label>
+  <div class="zones-grid">
+   <label class="zone-option"><input type="radio" name="proZone" value="north" required> شمال آسفي</label>
+   <label class="zone-option"><input type="radio" name="proZone" value="central"> وسط آسفي</label>
+   <label class="zone-option"><input type="radio" name="proZone" value="south"> جنوب آسفي</label>
+  </div>
+  <button type="submit" class="submit-btn">إرسال طلب التسجيل</button>
+  <div id="proStatus" class="form-status" role="status" aria-live="polite"></div>
+ </form>
+</section>
+
 <section class="page sub-page" id="complaint">
-
  <h2 class="page-title">⚠️ قسم الشكايات</h2>
-
- <p class="page-sub">
- نعتذر لكم إذا واجهتم أي مشكل أثناء الاستفادة من خدمات SOS SERVICES.
- نحن نهتم بآرائكم ونسعى دائماً لتحسين جودة خدماتنا.
- </p>
-
- <div class="notice warning">
-  إذا تعرضتم لأي نصب أو سوء معاملة أو عدم احترام الاتفاق من طرف أحد الحرفيين، المرجو شرح المشكل بالتفصيل حتى نتمكن من متابعة الشكاية.
- </div>
-
+ <p class="page-sub">نحن نهتم بآرائكم ونسعى دائماً لتحسين جودة خدماتنا.</p>
+ <div class="notice warning">شرح لينا المشكل بالتفصيل. غادي تتم مراجعة الشكاية واتخاذ الإجراء المناسب إذا تأكد وجود مخالفة.</div>
  <form id="complaintForm">
-
-  <label>الاسم الكامل</label>
-  <input id="complaintName" required placeholder="اسمك الكامل">
-
-  <label>رقم هاتفك</label>
-  <input id="complaintPhone" type="tel" required placeholder="رقم هاتفك">
-
-  <label>اسم الحرفي المتسبب في المشكل</label>
-  <input id="complaintPro" required placeholder="اسم الحرفي">
-
-  <label>شرح تفاصيل الشكاية</label>
-  <textarea id="complaintDetails" required placeholder="اشرح لنا ما وقع بالتفصيل..."></textarea>
-
-  <button type="submit" class="submit-btn">
-   إرسال الشكاية
-  </button>
-
+  <label for="complaintName">الاسم الكامل</label><input id="complaintName" required maxlength="100" placeholder="اسمك الكامل">
+  <label for="complaintPhone">رقم هاتفك</label><input id="complaintPhone" type="tel" required maxlength="25" placeholder="رقم هاتفك">
+  <label for="complaintPro">اسم الحرفي</label><input id="complaintPro" required maxlength="100" placeholder="اسم الحرفي">
+  <label for="complaintDetails">شرح تفاصيل الشكاية</label><textarea id="complaintDetails" required maxlength="3000" placeholder="اشرح لنا ما وقع بالتفصيل..."></textarea>
+  <button type="submit" class="submit-btn">إرسال الشكاية</button>
+  <div id="complaintStatus" class="form-status" role="status" aria-live="polite"></div>
  </form>
 </section>
 
 </main>
+<footer><strong>SOS SERVICES</strong><br>خدمات احترافية في منزلك - آسفي والنواحي<br>© 2026 SOS SERVICES - All Rights Reserved</footer>
 
-<footer>
- <strong>SOS SERVICES</strong><br>
- خدمات احترافية في منزلك - آسفي والمناطق المجاورة<br>
- © 2026 SOS SERVICES - All Rights Reserved
-</footer>
-
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-
-const WHATSAPP="212630992899";
+const SUPABASE_URL = "https://qhflrizbklzymizifeaq.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_UftTZE6XT-geMtpCCSdaQw_TvWOYzue";
+const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
 
 function openMenu(){
  document.getElementById("drawer").classList.add("active");
  document.getElementById("overlay").classList.add("active");
 }
-
 function closeMenu(){
  document.getElementById("drawer").classList.remove("active");
  document.getElementById("overlay").classList.remove("active");
 }
-
 function showPage(id){
- document.querySelectorAll(".page").forEach(p=>{
-  p.classList.remove("active");
- });
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
  document.getElementById(id).classList.add("active");
  closeMenu();
  window.scrollTo({top:0,behavior:"smooth"});
 }
-
-/* فتح استمارة الطلب مع اختيار الخدمة تلقائياً */
-
 function openServiceRequest(service){
  document.getElementById("serviceSelect").value=service;
  showPage("request");
 }
-
-function sendWhatsApp(message){
- const url="https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(message);
- window.open(url,"_blank");
+function showStatus(id,message,type){
+ const el=document.getElementById(id);
+ el.textContent=message;
+ el.className="form-status show "+type;
 }
 
-/* إرسال طلب الخدمة */
-
-document.getElementById("requestForm")
-.addEventListener("submit",function(e){
-
+document.getElementById("requestForm").addEventListener("submit",async function(e){
  e.preventDefault();
-
+ const form=this;
+ const btn=form.querySelector('button[type="submit"]');
+ const original=btn.textContent;
  const name=document.getElementById("name").value.trim();
  const phone=document.getElementById("phone").value.trim();
- const service=document.getElementById("serviceSelect").value;
+ const category=document.getElementById("serviceSelect").value;
  const problem=document.getElementById("problem").value;
  const address=document.getElementById("address").value.trim();
+ const region=document.querySelector('input[name="requestZone"]:checked')?.value;
+ const details=document.getElementById("requestDetails").value.trim();
 
- const message=
-`طلب خدمة جديد - SOS SERVICES
+ if(!region){showStatus("requestStatus","المرجو اختيار المنطقة.","error");return;}
 
-الاسم: ${name}
-الهاتف: ${phone}
-الخدمة: ${service}
-نوع الطلب: ${problem}
-الحي: ${address || "غير محدد"}
-
-شكراً على ثقتكم في SOS SERVICES.`;
-
- sendWhatsApp(message);
-
-});
-
-/* تسجيل الحرفيين */
-
-document.getElementById("proForm")
-.addEventListener("submit",function(e){
-
- e.preventDefault();
-
- const name=document.getElementById("proName").value.trim();
- const phone=document.getElementById("proPhone").value.trim();
-
- const service=Array.from(
-  document.querySelectorAll('input[name="proService"]:checked')
- ).map(el=>el.value).join("، ");
-
- if(!service){
-  alert("المرجو اختيار تخصص مهني واحد على الأقل");
-  return;
+ btn.disabled=true;
+ btn.textContent="جارٍ إرسال الطلب...";
+ try{
+  const {error}=await supabaseClient.from("service_requests").insert([{
+   customer_name:name,
+   customer_phone:phone,
+   category:category,
+   region:region,
+   problem_type:problem,
+   address:address,
+   description:details || ("نوع الطلب: "+problem+" | الحي: "+address)
+  }]);
+  if(error) throw error;
+  showStatus("requestStatus","توصلنا بطلبك بنجاح. شكراً على ثقتك في SOS SERVICES.","success");
+  form.reset();
+ }catch(error){
+  console.error(error);
+  showStatus("requestStatus","ما قدرناش نصيفطو الطلب دابا. تأكد من الإنترنت وحاول مرة أخرى.","error");
+ }finally{
+  btn.disabled=false;
+  btn.textContent=original;
  }
-
- const zone=document.querySelector('input[name="proZone"]:checked').value;
-
- const message=
-`طلب تسجيل حرفي جديد - SOS SERVICES
-
-الاسم الكامل: ${name}
-رقم WhatsApp: ${phone}
-التخصصات المهنية: ${service}
-المنطقة: ${zone}
-
-شكراً على اهتمامكم بالانضمام إلى SOS SERVICES.`;
-
- sendWhatsApp(message);
-
 });
 
-/* إرسال الشكايات */
-
-document.getElementById("complaintForm")
-.addEventListener("submit",function(e){
-
+document.getElementById("proForm").addEventListener("submit",async function(e){
  e.preventDefault();
+ const form=this;
+ const btn=form.querySelector('button[type="submit"]');
+ const original=btn.textContent;
+ const full_name=document.getElementById("proName").value.trim();
+ const phone=document.getElementById("proPhone").value.trim();
+ const specialties=Array.from(document.querySelectorAll('input[name="proService"]:checked')).map(x=>x.value);
+ const region=document.querySelector('input[name="proZone"]:checked')?.value;
 
- const name=document.getElementById("complaintName").value.trim();
- const phone=document.getElementById("complaintPhone").value.trim();
- const pro=document.getElementById("complaintPro").value.trim();
- const details=document.getElementById("complaintDetails").value.trim();
+ if(!specialties.length){showStatus("proStatus","المرجو اختيار تخصص واحد على الأقل.","error");return;}
+ if(!region){showStatus("proStatus","المرجو اختيار المنطقة.","error");return;}
 
- const message=
-`شكاية جديدة - SOS SERVICES
-
-اسم الزبون: ${name}
-رقم الهاتف: ${phone}
-اسم الحرفي: ${pro}
-
-تفاصيل الشكاية:
-${details}
-
-المرجو مراجعة هذه الشكاية ومتابعتها.`;
-
- sendWhatsApp(message);
-
+ btn.disabled=true;
+ btn.textContent="جارٍ إرسال التسجيل...";
+ try{
+  const {error}=await supabaseClient.from("artisans").insert([{
+   full_name:full_name,
+   phone:phone,
+   specialties:specialties,
+   region:region,
+   status:"pending"
+  }]);
+  if(error) throw error;
+  showStatus("proStatus","توصلنا بطلب التسجيل ديالك. غادي يبقى قيد المراجعة حتى تتم الموافقة عليه.","success");
+  form.reset();
+ }catch(error){
+  console.error(error);
+  showStatus("proStatus","ما قدرناش نسجلو الطلب دابا. تأكد من الإنترنت وحاول مرة أخرى.","error");
+ }finally{
+  btn.disabled=false;
+  btn.textContent=original;
+ }
 });
 
-</script>
+document.getElementById("complaintForm").addEventListener("submit",async function(e){
+ e.preventDefault();
+ const form=this;
+ const btn=form.querySelector('button[type="submit"]');
+ const original=btn.textContent;
+ const customer_name=document.getElementById("complaintName").value.trim();
+ const customer_phone=document.getElementById("complaintPhone").value.trim();
+ const artisan_name=document.getElementById("complaintPro").value.trim();
+ const description=document.getElementById("complaintDetails").value.trim();
 
+ btn.disabled=true;
+ btn.textContent="جارٍ إرسال الشكاية...";
+ try{
+  const {error}=await supabaseClient.from("complaints").insert([{
+   customer_name:customer_name,
+   customer_phone:customer_phone,
+   artisan_name:artisan_name,
+   description:description,
+   status:"pending"
+  }]);
+  if(error) throw error;
+  showStatus("complaintStatus","توصلنا بالشكاية ديالك. غادي نراجعوها ونتابعوها، وشكراً على إخبارنا.","success");
+  form.reset();
+ }catch(error){
+  console.error(error);
+  showStatus("complaintStatus","ما قدرناش نصيفطو الشكاية دابا. تأكد من الإنترنت وحاول مرة أخرى.","error");
+ }finally{
+  btn.disabled=false;
+  btn.textContent=original;
+ }
+});
+</script>
 </body>
 </html>
