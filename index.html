@@ -156,107 +156,50 @@ textarea{height:110px;resize:vertical}
 .request-type:has(input:checked){background:#501419;border-color:var(--red);color:#fff}
 .request-type:active{transform:scale(.97)}
 
-/* =========================================
-   صفحة بروفايلات المهنيين فقط - ألوان زرقاء
-   باقي الموقع يحتفظ بالأسود والأحمر
-========================================= */
+/* صفحة بروفايلات المهنيين */
 #techniciansArea{
- display:none;
- margin-top:25px;
- padding:18px 13px;
- border-radius:22px;
- background:
-  radial-gradient(circle at top right,rgba(48,137,255,.25),transparent 45%),
-  linear-gradient(145deg,#062b55,#031a38 65%,#021329);
- border:1px solid #14569a;
- box-shadow:0 10px 30px rgba(0,55,120,.22);
+ display:none;margin-top:25px;padding:18px 13px;border-radius:22px;
+ background:radial-gradient(circle at top right,rgba(48,137,255,.25),transparent 45%),linear-gradient(145deg,#062b55,#031a38 65%,#021329);
+ border:1px solid #14569a;box-shadow:0 10px 30px rgba(0,55,120,.22);
 }
-#techniciansArea .page-title{
- color:#ffffff;
-}
-#techniciansArea .page-sub{
- color:#b8d9ff;
-}
-#techniciansArea .technicians-list{
- display:grid;
- gap:13px;
- margin-top:18px;
-}
+#techniciansArea .page-title{color:#fff}
+#techniciansArea .page-sub{color:#b8d9ff}
+#techniciansArea .technicians-list{display:grid;gap:13px;margin-top:18px}
 #techniciansArea .technician-card{
- display:flex;
- align-items:center;
- gap:13px;
- padding:14px;
+ display:flex;align-items:center;gap:13px;padding:14px;
  background:linear-gradient(145deg,#104477,#082b50);
- border:1px solid #2877bd;
- border-radius:17px;
- box-shadow:0 5px 15px rgba(0,0,0,.18);
- transition:.2s;
+ border:1px solid #2877bd;border-radius:17px;
+ box-shadow:0 5px 15px rgba(0,0,0,.18);transition:.2s;
 }
 #techniciansArea .technician-card.selected{
- border:2px solid #58b5ff;
- background:linear-gradient(145deg,#145b98,#0b3765);
+ border:2px solid #58b5ff;background:linear-gradient(145deg,#145b98,#0b3765);
  box-shadow:0 0 0 2px rgba(75,170,255,.12);
 }
 #techniciansArea .technician-photo{
- width:78px;
- height:78px;
- flex-shrink:0;
- border-radius:16px;
- object-fit:cover;
- background:#dceeff;
- border:2px solid #72c2ff;
+ width:78px;height:78px;flex-shrink:0;border-radius:16px;
+ object-fit:cover;background:#dceeff;border:2px solid #72c2ff;
 }
 #techniciansArea .technician-info{flex:1;min-width:0}
-#techniciansArea .technician-info h3{
- color:#fff;
- font-size:15px;
- margin-bottom:3px;
-}
-#techniciansArea .technician-info p{
- font-size:12px;
- color:#d1e8ff;
- line-height:1.8;
-}
-#techniciansArea .verified{
- color:#8dffc0;
- font-size:11px;
- font-weight:700;
-}
+#techniciansArea .technician-info h3{color:#fff;font-size:15px;margin-bottom:3px}
+#techniciansArea .technician-info p{font-size:12px;color:#d1e8ff;line-height:1.8}
+#techniciansArea .verified{color:#8dffc0;font-size:11px;font-weight:700}
 #techniciansArea .choose-btn{
- background:#0b2d50;
- border:1px solid #65baff;
- color:white;
- border-radius:10px;
- padding:8px 12px;
- font-family:inherit;
- font-weight:700;
- font-size:12px;
- cursor:pointer;
- margin-top:8px;
+ background:#0b2d50;border:1px solid #65baff;color:white;
+ border-radius:10px;padding:8px 12px;font-family:inherit;
+ font-weight:700;font-size:12px;cursor:pointer;margin-top:8px;
 }
 #techniciansArea .technician-card.selected .choose-btn{
- background:linear-gradient(135deg,#1689ed,#0755a0);
- border-color:#8bd0ff;
+ background:linear-gradient(135deg,#1689ed,#0755a0);border-color:#8bd0ff;
 }
 #techniciansArea .empty-technicians{
- padding:17px;
- border:1px dashed #63a9e5;
- border-radius:14px;
- color:#d1e8ff;
- background:#082747;
- font-size:13px;
- line-height:1.9;
+ padding:17px;border:1px dashed #63a9e5;border-radius:14px;
+ color:#d1e8ff;background:#082747;font-size:13px;line-height:1.9;
 }
 
-/* بطاقة الحرفي المختار تابعة لقسم البروفايلات */
 #selectedArea{
- display:none;
- margin-top:20px;
- padding:16px;
+ display:none;margin-top:20px;padding:16px;
  background:linear-gradient(145deg,#0d3c6b,#062747);
- border:1px solid #2877bd;
- border-radius:16px;
+ border:1px solid #2877bd;border-radius:16px;
 }
 #selectedArea h3{font-size:16px;margin-bottom:8px;color:#fff}
 #selectedArea p{font-size:13px;color:#d1e8ff;line-height:1.9}
@@ -274,6 +217,16 @@ textarea{height:110px;resize:vertical}
 .result-card h3{font-size:16px;margin-bottom:6px}
 .result-card p{font-size:13px;color:var(--muted);line-height:1.9}
 .result-card .action-btn{margin-top:10px}
+
+/* صور بروفايلات عمال المقاهي */
+.cafe-worker-head{
+ display:flex;align-items:center;gap:13px;margin-bottom:12px;
+}
+.cafe-worker-photo{
+ width:75px;height:75px;flex-shrink:0;object-fit:cover;
+ border-radius:14px;border:2px solid #e50914;background:#222;
+}
+.cafe-worker-info{flex:1;min-width:0}
 
 footer{
  background:#080808;border-top:1px solid var(--border);color:var(--muted);
@@ -294,13 +247,11 @@ footer strong{color:var(--red)}
 <body>
 <div class="overlay" id="overlay" onclick="closeMenu()"></div>
 
-<!-- القائمة الجانبية -->
 <nav class="drawer" id="drawer">
  <div class="drawer-head">
   <button class="close-btn" onclick="closeMenu()">×</button>
   <div class="drawer-logo">SOS <span style="color:#e50914">SERVICES</span></div>
  </div>
-
  <button class="nav-item" onclick="showPage('home')">الصفحة الرئيسية 🏠</button>
  <button class="nav-item" onclick="showPage('services')">خدماتنا 🛠️</button>
  <button class="nav-item" onclick="showPage('pro')">تسجيل الحرفيين 👷</button>
@@ -326,7 +277,6 @@ footer strong{color:var(--red)}
 
 <main class="container">
 
-<!-- الصفحة الرئيسية -->
 <section class="page active" id="home">
  <div class="welcome-card">
   <h2>مرحبا بكم في SOS SERVICES ❤️</h2>
@@ -336,14 +286,12 @@ footer strong{color:var(--red)}
  <div class="background-showcase"></div>
 </section>
 
-<!-- الخدمات -->
 <section class="page" id="services">
  <h2 class="section-title">خدماتنا المتوفرة 🛠️</h2>
  <div class="services-message">اختار الخدمة اللي محتاج وغادي نساعدوك تلقى الحرفي المختص.</div>
  <div class="services" id="servicesGrid"></div>
 </section>
 
-<!-- طلب الخدمة -->
 <section class="page sub-page" id="request">
  <button class="back-btn" onclick="showPage('services')">← الرجوع للخدمات</button>
  <h2 class="page-title">📝 طلب الخدمة</h2>
@@ -352,23 +300,18 @@ footer strong{color:var(--red)}
 
  <form id="requestForm">
   <input type="hidden" id="serviceSelect" value="">
-
   <label for="name">الاسم الكامل</label>
   <input id="name" required maxlength="100" placeholder="أدخل اسمك الكامل">
-
   <label for="phone">رقم الهاتف</label>
   <input id="phone" type="tel" required maxlength="25" placeholder="رقم هاتفك">
-
   <label>نوع الطلب</label>
   <div class="request-types">
    <label class="request-type"><input type="radio" name="problem" value="تركيب" required>تركيب</label>
    <label class="request-type"><input type="radio" name="problem" value="صيانة" required>صيانة</label>
    <label class="request-type"><input type="radio" name="problem" value="تبديل" required>تبديل</label>
   </div>
-
   <label for="address">الحي الذي تسكن فيه</label>
   <input id="address" required maxlength="150" placeholder="مثلاً: حي السلام">
-
   <button type="submit" class="submit-btn">ابحث عن تقني</button>
   <div id="requestStatus" class="form-status" role="status" aria-live="polite"></div>
  </form>
@@ -388,76 +331,58 @@ footer strong{color:var(--red)}
  </div>
 </section>
 
-<!-- تسجيل الحرفيين -->
 <section class="page sub-page" id="pro">
  <h2 class="page-title">👷 تسجيل الحرفيين</h2>
  <p class="page-sub">سجل معنا باش تقرب من الزبائن وتوصلك طلبات الخدمات حسب المنطقة والتخصص ديالك.</p>
  <div class="notice">التسجيل مجاني 100%. طلب الانضمام كيوصل مباشرة لإدارة SOS SERVICES.</div>
-
  <form id="proForm">
   <label for="proName">الاسم الكامل</label>
   <input id="proName" required maxlength="100" placeholder="أدخل اسمك الكامل">
-
   <label for="proPhone">رقم WhatsApp</label>
   <input id="proPhone" type="tel" required maxlength="25" placeholder="رقم هاتفك">
-
   <label>التخصصات المهنية</label>
   <div class="zones-grid" id="proServices"></div>
-
   <label>المنطقة في آسفي</label>
   <div class="zones-grid">
    <label class="zone-option"><input type="radio" name="proZone" value="شمال آسفي" required> شمال آسفي</label>
    <label class="zone-option"><input type="radio" name="proZone" value="وسط آسفي"> وسط آسفي</label>
    <label class="zone-option"><input type="radio" name="proZone" value="جنوب آسفي"> جنوب آسفي</label>
   </div>
-
   <button type="submit" class="submit-btn">إرسال طلب التسجيل</button>
   <div id="proStatus" class="form-status" role="status" aria-live="polite"></div>
  </form>
 </section>
 
-<!-- تسجيل السمسارة -->
 <section class="page sub-page" id="brokerRegister">
  <h2 class="page-title">🏠 تسجيل السمسارة</h2>
  <p class="page-sub">إلا كنتي سمسار عقارات أو سيارات، سجل معنا باش تقرب من الزبائن.</p>
  <div class="notice">التسجيل مجاني 100%. طلب التسجيل كيوصل مباشرة لإدارة SOS SERVICES.</div>
-
  <form id="brokerForm">
   <label for="brokerName">الاسم الكامل</label>
   <input id="brokerName" required maxlength="100" placeholder="الاسم الكامل">
-
   <label for="brokerPhone">رقم WhatsApp</label>
   <input id="brokerPhone" type="tel" required maxlength="25" placeholder="رقم الهاتف">
-
   <label>نوع النشاط</label>
   <div class="zones-grid">
    <label class="zone-option"><input type="checkbox" name="brokerType" value="سمسار عقارات"> 🏠 سمسار عقارات</label>
    <label class="zone-option"><input type="checkbox" name="brokerType" value="سمسار سيارات"> 🚗 سمسار سيارات</label>
    <label class="zone-option"><input type="checkbox" name="brokerType" value="أراضي ومحلات تجارية"> 🏢 أراضي ومحلات تجارية</label>
   </div>
-
   <label for="brokerZone">المنطقة</label>
   <select id="brokerZone" required>
    <option value="">اختار المنطقة</option>
-   <option>شمال آسفي</option>
-   <option>وسط آسفي</option>
-   <option>جنوب آسفي</option>
-   <option>آسفي والنواحي</option>
+   <option>شمال آسفي</option><option>وسط آسفي</option><option>جنوب آسفي</option><option>آسفي والنواحي</option>
   </select>
-
   <label for="brokerDescription">معلومات إضافية (اختياري)</label>
   <textarea id="brokerDescription" maxlength="1000" placeholder="شرح مختصر على الخدمات ديالك..."></textarea>
-
   <button type="submit" class="submit-btn">إرسال طلب التسجيل</button>
   <div id="brokerStatus" class="form-status" role="status" aria-live="polite"></div>
  </form>
 </section>
 
-<!-- البحث عن السمسارة -->
 <section class="page sub-page" id="brokerSearch">
  <h2 class="page-title">🔎 البحث عن سمسار</h2>
  <p class="page-sub">قلب على سمسار عقارات أو سيارات مسجل في SOS SERVICES.</p>
-
  <label for="brokerSearchType">نوع النشاط</label>
  <select id="brokerSearchType">
   <option value="">جميع الأنشطة</option>
@@ -465,34 +390,25 @@ footer strong{color:var(--red)}
   <option value="سمسار سيارات">سيارات</option>
   <option value="أراضي ومحلات تجارية">أراضي ومحلات تجارية</option>
  </select>
-
  <label for="brokerSearchZone">المنطقة</label>
  <select id="brokerSearchZone">
   <option value="">جميع المناطق</option>
-  <option>شمال آسفي</option>
-  <option>وسط آسفي</option>
-  <option>جنوب آسفي</option>
-  <option>آسفي والنواحي</option>
+  <option>شمال آسفي</option><option>وسط آسفي</option><option>جنوب آسفي</option><option>آسفي والنواحي</option>
  </select>
-
  <button class="submit-btn" onclick="searchBrokers()">بحث عن سمسار</button>
  <div id="brokerResults" class="result-list"></div>
  <button class="action-btn secondary" onclick="showPage('brokerRegister')">أنا سمسار وباغي نسجل</button>
 </section>
 
-<!-- تسجيل عمال المقاهي -->
 <section class="page sub-page" id="cafeRegister">
  <h2 class="page-title">☕ تسجيل عمال المقاهي</h2>
  <p class="page-sub">إلا كنتي كتقلب على خدمة فالمقاهي أو عندك تجربة فالمجال، سجل معنا.</p>
  <div class="notice">التسجيل مجاني 100%. طلب التسجيل كيوصل مباشرة لإدارة SOS SERVICES.</div>
-
  <form id="cafeForm">
   <label for="cafeName">الاسم الكامل</label>
   <input id="cafeName" required maxlength="100" placeholder="الاسم الكامل">
-
   <label for="cafePhone">رقم WhatsApp</label>
   <input id="cafePhone" type="tel" required maxlength="25" placeholder="رقم الهاتف">
-
   <label>نوع العمل المطلوب</label>
   <div class="zones-grid">
    <label class="zone-option"><input type="checkbox" name="cafeJob" value="سرباي"> ☕ سرباي</label>
@@ -500,77 +416,52 @@ footer strong{color:var(--red)}
    <label class="zone-option"><input type="checkbox" name="cafeJob" value="مساعد مقهى"> 🧑‍🍳 مساعد مقهى</label>
    <label class="zone-option"><input type="checkbox" name="cafeJob" value="عامل مقهى"> 👨‍🍳 عامل مقهى</label>
   </div>
-
   <label for="cafeZone">المنطقة</label>
   <select id="cafeZone" required>
    <option value="">اختار المنطقة</option>
-   <option>شمال آسفي</option>
-   <option>وسط آسفي</option>
-   <option>جنوب آسفي</option>
-   <option>آسفي والنواحي</option>
+   <option>شمال آسفي</option><option>وسط آسفي</option><option>جنوب آسفي</option><option>آسفي والنواحي</option>
   </select>
-
   <label for="cafeExperience">التجربة المهنية</label>
   <select id="cafeExperience" required>
    <option value="">اختار التجربة</option>
-   <option>بدون تجربة</option>
-   <option>أقل من سنة</option>
-   <option>من سنة إلى 3 سنوات</option>
-   <option>أكثر من 3 سنوات</option>
+   <option>بدون تجربة</option><option>أقل من سنة</option><option>من سنة إلى 3 سنوات</option><option>أكثر من 3 سنوات</option>
   </select>
-
   <button type="submit" class="submit-btn">إرسال طلب التسجيل</button>
   <div id="cafeStatus" class="form-status" role="status" aria-live="polite"></div>
  </form>
 </section>
 
-<!-- البحث عن عمال المقاهي -->
 <section class="page sub-page" id="cafeSearch">
  <h2 class="page-title">🔎 البحث عن عمال المقاهي</h2>
  <p class="page-sub">قلب على سرباي أو بارمان أو عامل مقهى مسجل في SOS SERVICES.</p>
-
  <label for="cafeSearchJob">نوع العامل</label>
  <select id="cafeSearchJob">
   <option value="">جميع التخصصات</option>
-  <option>سرباي</option>
-  <option>بارمان</option>
-  <option>مساعد مقهى</option>
-  <option>عامل مقهى</option>
+  <option>سرباي</option><option>بارمان</option><option>مساعد مقهى</option><option>عامل مقهى</option>
  </select>
-
  <label for="cafeSearchZone">المنطقة</label>
  <select id="cafeSearchZone">
   <option value="">جميع المناطق</option>
-  <option>شمال آسفي</option>
-  <option>وسط آسفي</option>
-  <option>جنوب آسفي</option>
-  <option>آسفي والنواحي</option>
+  <option>شمال آسفي</option><option>وسط آسفي</option><option>جنوب آسفي</option><option>آسفي والنواحي</option>
  </select>
-
  <button class="submit-btn" onclick="searchCafeWorkers()">بحث عن عامل</button>
  <div id="cafeResults" class="result-list"></div>
  <button class="action-btn secondary" onclick="showPage('cafeRegister')">باغي تسجل وتخدم؟</button>
 </section>
 
-<!-- الشكايات -->
 <section class="page sub-page" id="complaint">
  <h2 class="page-title">⚠️ قسم الشكايات</h2>
  <p class="page-sub">نحن نهتم بآرائكم ونسعى دائماً لتحسين جودة خدماتنا.</p>
  <div class="notice warning">شرح لينا المشكل بالتفصيل. غادي تتم مراجعة الشكاية واتخاذ الإجراء المناسب.</div>
-
  <form id="complaintForm">
   <label for="complaintName">الاسم الكامل</label>
   <input id="complaintName" required maxlength="100" placeholder="اسمك الكامل">
-
   <label for="complaintPhone">رقم هاتفك</label>
   <input id="complaintPhone" type="tel" required maxlength="25" placeholder="رقم هاتفك">
-
   <label for="complaintPro">اسم الحرفي</label>
   <input id="complaintPro" required maxlength="100" placeholder="اسم الحرفي">
-
   <label for="complaintDetails">شرح تفاصيل الشكاية</label>
   <textarea id="complaintDetails" required maxlength="3000" placeholder="اشرح لنا ما وقع بالتفصيل..."></textarea>
-
   <button type="submit" class="submit-btn">إرسال الشكاية</button>
   <div id="complaintStatus" class="form-status" role="status" aria-live="polite"></div>
  </form>
@@ -585,49 +476,26 @@ footer strong{color:var(--red)}
 </footer>
 
 <script>
-// =====================================
-// الإعدادات الأساسية
-// =====================================
 const WHATSAPP_NUMBER = "212630992899";
-
 const APK_LINK = "https://github.com/ouldlabbaramine35-create/sos-services/releases/download/V4.0.0/sosservices-v1.0.0-25.apk";
 
-// =====================================
-// أسماء صور أيقونات الخدمات
-// ضع جميع الصور بجانب index.html
-// =====================================
 const SERVICE_IMAGES = {
- plumbing:"plumbing.jpg",
- electricity:"electricity.jpg",
- painting:"painting.jpg",
- cameras:"cameras.jpg",
- wifi:"wifi.jpg",
- tv:"tv.jpg",
- intercom:"intercom.jpg",
- shutters:"shutters.jpg",
- transport:"transport.jpg",
- gypsum:"gypsum.jpg",
- construction:"construction.jpg",
- marbleZellige:"marble-zellige.jpg",
- carpentry:"carpentry.jpg",
- blacksmith:"blacksmith.jpg",
- broker:"broker.jpg",
- cafe:"cafe.jpg"
+ plumbing:"plumbing.jpg",electricity:"electricity.jpg",painting:"painting.jpg",
+ cameras:"cameras.jpg",wifi:"wifi.jpg",tv:"tv.jpg",intercom:"intercom.jpg",
+ shutters:"shutters.jpg",transport:"transport.jpg",gypsum:"gypsum.jpg",
+ construction:"construction.jpg",marbleZellige:"marble-zellige.jpg",
+ carpentry:"carpentry.jpg",blacksmith:"blacksmith.jpg",
+ broker:"broker.jpg",cafe:"cafe.jpg"
 };
 
-// صور الملفات الشخصية
 const PROFILE_IMAGES = {
  technician:"amine-profile.jpg",
  broker:"broker-profile.jpg",
  cafeWorker:"worker-profile.jpg"
 };
 
-// صورة خلفية الصفحة الرئيسية
 const BACKGROUND_IMAGE = "back-round.jpg";
 
-// =====================================
-// الخدمات الأساسية
-// =====================================
 const CORE_SERVICES = [
  {name:"الترصيص الصحي",description:"إصلاح وتركيب أنابيب الماء والتجهيزات الصحية.",photo:SERVICE_IMAGES.plumbing,icon:"🚿"},
  {name:"الكهرباء المنزلية",description:"تركيب وإصلاح الأعطال الكهربائية.",photo:SERVICE_IMAGES.electricity,icon:"💡"},
@@ -645,9 +513,6 @@ const CORE_SERVICES = [
  {name:"الحدادة",description:"أعمال الحدادة والأبواب والنوافذ الحديدية.",photo:SERVICE_IMAGES.blacksmith,icon:"🔨"}
 ];
 
-// =====================================
-// الخدمات الخاصة
-// =====================================
 const SPECIAL_SERVICES = [
  {name:"السمسارة والعقارات والسيارات",description:"تواصل مع السمسارة المسجلين في SOS SERVICES.",photo:SERVICE_IMAGES.broker,icon:"🏠",page:"brokerSearch"},
  {name:"عمال المقاهي",description:"البحث عن سرباي وبارمان وعمال المقاهي.",photo:SERVICE_IMAGES.cafe,icon:"☕",page:"cafeSearch"}
@@ -655,7 +520,6 @@ const SPECIAL_SERVICES = [
 
 const ALL_HOME_SERVICES = [...CORE_SERVICES,...SPECIAL_SERVICES];
 
-// تخصصات الحرفيين
 const PRO_SERVICE_OPTIONS = [
  "الترصيص الصحي","الكهرباء المنزلية","الصباغة","كاميرات المراقبة",
  "نقاط الولوج Wi-Fi","التلفاز وملحقاته","الإنترفون والجرس",
@@ -663,126 +527,101 @@ const PRO_SERVICE_OPTIONS = [
  "الرخام والزليج","النجارة","الحدادة","تخصص آخر"
 ];
 
-// =====================================
-// لائحة الحرفيين
-// =====================================
+// الحرفيون المسجلون
 const TECHNICIANS = [
- {name:"أمين ولدالعبار",phone:"212773780599",service:"الكهرباء المنزلية",zone:"جنوب آسفي",photo:PROFILE_IMAGES.technician},
- {name:"أمين ولدالعبار",phone:"212773780599",service:"كاميرات المراقبة",zone:"جنوب آسفي",photo:PROFILE_IMAGES.technician},
- {name:"أمين ولدالعبار",phone:"212773780599",service:"نقاط الولوج Wi-Fi",zone:"جنوب آسفي",photo:PROFILE_IMAGES.technician},
- {name:"أمين ولدالعبار",phone:"212773780599",service:"التلفاز وملحقاته",zone:"جنوب آسفي",photo:PROFILE_IMAGES.technician},
- {name:"أمين ولدالعبار",phone:"212773780599",service:"الإنترفون والجرس",zone:"جنوب آسفي",photo:PROFILE_IMAGES.technician},
- {name:"أمين ولدالعبار",phone:"212773780599",service:"النوافذ الكهربائية",zone:"جنوب آسفي",photo:PROFILE_IMAGES.technician}
+ {name:"أمين ولدالعبار",phone:"212773780599",service:"الكهرباء المنزلية",zone:"جنوب آسفي",photo:"amine-profile.jpg"},
+ {name:"عادل العوادي",phone:"212643263827",service:"الكهرباء المنزلية",zone:"حي البيار",age:41,photo:"adil-profile.jpg"},
+ {name:"أمين ولدالعبار",phone:"212773780599",service:"كاميرات المراقبة",zone:"جنوب آسفي",photo:"amine-profile.jpg"},
+ {name:"أمين ولدالعبار",phone:"212773780599",service:"نقاط الولوج Wi-Fi",zone:"جنوب آسفي",photo:"amine-profile.jpg"},
+ {name:"أمين ولدالعبار",phone:"212773780599",service:"التلفاز وملحقاته",zone:"جنوب آسفي",photo:"amine-profile.jpg"},
+ {name:"أمين ولدالعبار",phone:"212773780599",service:"الإنترفون والجرس",zone:"جنوب آسفي",photo:"amine-profile.jpg"},
+ {name:"أمين ولدالعبار",phone:"212773780599",service:"النوافذ الكهربائية",zone:"جنوب آسفي",photo:"amine-profile.jpg"}
 ];
 
-// الحسابات المقبولة تضاف يدوياً هنا
 const BROKERS = [];
-const CAFE_WORKERS = [];
+
+const CAFE_WORKERS = [
+ {
+  name:"Sara",
+  phone:"212656021026",
+  jobs:["سرباي"],
+  zone:"وسط آسفي",
+  experience:"من سنة إلى 3 سنوات",
+  photo:"sara-profile.jpg"
+ }
+];
 
 let currentRequest = null;
 let selectedTechnician = null;
 let technicianMessage = "";
 
-// =====================================
-// بناء بطاقات الخدمات
-// =====================================
 function buildServiceCards(){
  const grid=document.getElementById("servicesGrid");
  grid.innerHTML="";
-
  ALL_HOME_SERVICES.forEach(service=>{
   const card=document.createElement("div");
   card.className="service";
-
   const image=document.createElement("div");
   image.className="ico";
-
   const img=document.createElement("img");
   img.src=service.photo;
   img.alt=service.name;
-
   img.onerror=function(){
    this.style.display="none";
    image.textContent=service.icon;
    image.style.fontSize="55px";
   };
-
   image.appendChild(img);
-
   const title=document.createElement("h3");
   title.textContent=service.name;
-
   const description=document.createElement("p");
   description.textContent=service.description;
-
   const button=document.createElement("button");
   button.className="service-btn";
   button.textContent=service.page?"ابحث الآن":"اطلب الآن";
-
   button.onclick=()=>{
-   if(service.page){
-    showPage(service.page);
-   }else{
-    openServiceRequest(service.name);
-   }
+   if(service.page)showPage(service.page);
+   else openServiceRequest(service.name);
   };
-
   card.append(image,title,description,button);
   grid.appendChild(card);
  });
 }
 
-// =====================================
-// بناء تخصصات استمارة الحرفيين
-// =====================================
 function buildProServices(){
  const area=document.getElementById("proServices");
  area.innerHTML="";
-
  PRO_SERVICE_OPTIONS.forEach(service=>{
   const label=document.createElement("label");
   label.className="zone-option";
-
   const input=document.createElement("input");
   input.type="checkbox";
   input.name="proService";
   input.value=service;
-
   const span=document.createElement("span");
   span.textContent=service;
-
   label.append(input,span);
   area.appendChild(label);
  });
 }
 
-// =====================================
-// القائمة والتنقل
-// =====================================
 function openMenu(){
  document.getElementById("drawer").classList.add("active");
  document.getElementById("overlay").classList.add("active");
 }
-
 function closeMenu(){
  document.getElementById("drawer").classList.remove("active");
  document.getElementById("overlay").classList.remove("active");
 }
-
 function showPage(id){
  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
-
  const page=document.getElementById(id);
  if(!page)return;
-
  page.classList.add("active");
  closeMenu();
  window.scrollTo({top:0,behavior:"smooth"});
 }
 
-// =====================================
-// رسائل الحالة وواتساب
-// =====================================
 function showStatus(id,message,type){
  const el=document.getElementById(id);
  el.textContent=message;
@@ -791,32 +630,24 @@ function showStatus(id,message,type){
 
 function openWhatsApp(number,message){
  const cleanNumber=String(number||"").replace(/[^\d]/g,"");
-
  if(!cleanNumber){
   alert("رقم WhatsApp غير متوفر.");
   return;
  }
-
  const url="https://wa.me/"+cleanNumber+"?text="+encodeURIComponent(message);
  window.open(url,"_blank");
 }
 
-// =====================================
-// طلب الخدمة
-// =====================================
 function openServiceRequest(service){
  document.getElementById("requestForm").reset();
-
  document.getElementById("serviceSelect").value=service;
  document.getElementById("techniciansArea").style.display="none";
  document.getElementById("selectedArea").style.display="none";
  document.getElementById("requestStatus").className="form-status";
  document.getElementById("techniciansList").innerHTML="";
-
  currentRequest=null;
  selectedTechnician=null;
  technicianMessage="";
-
  showPage("request");
 }
 
@@ -842,13 +673,10 @@ SOS SERVICES`;
 function displayTechnicians(service){
  const area=document.getElementById("techniciansArea");
  const list=document.getElementById("techniciansList");
-
  list.innerHTML="";
  selectedTechnician=null;
  document.getElementById("selectedArea").style.display="none";
-
  const matching=TECHNICIANS.filter(t=>t.service===service);
-
  area.style.display="block";
 
  if(!matching.length){
@@ -866,7 +694,6 @@ function displayTechnicians(service){
   photo.className="technician-photo";
   photo.src=tech.photo||PROFILE_IMAGES.technician;
   photo.alt=tech.name;
-
   photo.onerror=function(){
    this.onerror=null;
    this.src=PROFILE_IMAGES.technician;
@@ -881,6 +708,9 @@ function displayTechnicians(service){
   const zone=document.createElement("p");
   zone.textContent="📍 "+tech.zone;
 
+  const age=document.createElement("p");
+  if(tech.age)age.textContent="🎂 السن: "+tech.age+" سنة";
+
   const specialty=document.createElement("p");
   specialty.textContent="🔧 "+tech.service;
 
@@ -894,66 +724,43 @@ function displayTechnicians(service){
   choose.textContent="اختيار الحرفي";
   choose.onclick=()=>chooseTechnician(tech,index);
 
-  info.append(name,zone,specialty,verified,choose);
+  if(tech.age)info.append(name,zone,age,specialty,verified,choose);
+  else info.append(name,zone,specialty,verified,choose);
+
   card.append(photo,info);
   list.appendChild(card);
  });
-
  area.scrollIntoView({behavior:"smooth",block:"start"});
 }
 
 function chooseTechnician(tech,index){
  selectedTechnician=tech;
-
- document.querySelectorAll(".technician-card").forEach(c=>{
-  c.classList.remove("selected");
- });
-
+ document.querySelectorAll(".technician-card").forEach(c=>c.classList.remove("selected"));
  document.getElementById("technician-card-"+index).classList.add("selected");
-
  document.getElementById("selectedTechnicianInfo").textContent=
   tech.name+" - "+tech.service+" - "+tech.zone;
-
  technicianMessage=createRequestMessage();
-
  document.getElementById("selectedArea").style.display="block";
  document.getElementById("sendAdminBtn").disabled=true;
-
- document.getElementById("selectedArea").scrollIntoView({
-  behavior:"smooth",block:"start"
- });
+ document.getElementById("selectedArea").scrollIntoView({behavior:"smooth",block:"start"});
 }
 
 function sendToTechnician(){
  if(!selectedTechnician||!currentRequest)return;
-
  technicianMessage=createRequestMessage();
  openWhatsApp(selectedTechnician.phone,technicianMessage);
-
  document.getElementById("sendAdminBtn").disabled=false;
-
- showStatus(
-  "requestStatus",
-  "تحل واتساب برسالة الحرفي. ضغط على إرسال داخل واتساب، ومن بعد رجع للموقع واضغط على إرسال نسخة للإدارة.",
-  "success"
- );
+ showStatus("requestStatus","تحل واتساب برسالة الحرفي. ضغط على إرسال داخل واتساب، ومن بعد رجع للموقع واضغط على إرسال نسخة للإدارة.","success");
 }
 
 function sendToAdmin(){
  if(!selectedTechnician||!currentRequest)return;
-
  openWhatsApp(WHATSAPP_NUMBER,technicianMessage);
-
- showStatus(
-  "requestStatus",
-  "تحلات رسالة الإدارة. ضغط على إرسال داخل واتساب باش توصل نسخة الطلب.",
-  "success"
- );
+ showStatus("requestStatus","تحلات رسالة الإدارة. ضغط على إرسال داخل واتساب باش توصل نسخة الطلب.","success");
 }
 
 document.getElementById("requestForm").addEventListener("submit",function(e){
  e.preventDefault();
-
  const name=document.getElementById("name").value.trim();
  const phone=document.getElementById("phone").value.trim();
  const service=document.getElementById("serviceSelect").value;
@@ -964,45 +771,33 @@ document.getElementById("requestForm").addEventListener("submit",function(e){
   showStatus("requestStatus","المرجو الرجوع واختيار الخدمة من بطاقات الخدمات.","error");
   return;
  }
-
  if(!problem){
   showStatus("requestStatus","المرجو اختيار نوع الطلب.","error");
   return;
  }
-
  if(!address){
   showStatus("requestStatus","المرجو كتابة الحي الذي تسكن فيه.","error");
   return;
  }
-
  currentRequest={name,phone,service,problem,address};
  selectedTechnician=null;
  technicianMessage="";
-
  showStatus("requestStatus","تم تسجيل المعلومات. اختار التقني المناسب من اللائحة.","success");
  displayTechnicians(service);
 });
 
-// =====================================
 // تسجيل الحرفيين
-// =====================================
 document.getElementById("proForm").addEventListener("submit",function(e){
  e.preventDefault();
-
  const name=document.getElementById("proName").value.trim();
  const phone=document.getElementById("proPhone").value.trim();
-
- const specialties=Array.from(
-  document.querySelectorAll('input[name="proService"]:checked')
- ).map(x=>x.value);
-
+ const specialties=Array.from(document.querySelectorAll('input[name="proService"]:checked')).map(x=>x.value);
  const region=document.querySelector('input[name="proZone"]:checked')?.value;
 
  if(!specialties.length){
   showStatus("proStatus","المرجو اختيار تخصص واحد على الأقل.","error");
   return;
  }
-
  if(!region){
   showStatus("proStatus","المرجو اختيار المنطقة.","error");
   return;
@@ -1023,27 +818,15 @@ ${specialties.map(x=>"• "+x).join("\n")}
 طلب انضمام إلى شبكة SOS SERVICES.`;
 
  openWhatsApp(WHATSAPP_NUMBER,message);
-
- showStatus(
-  "proStatus",
-  "تحلات رسالة التسجيل في واتساب. ضغط على إرسال باش يوصل طلبك للإدارة، ومرجو انتظار قبول طلب الانضمام.",
-  "success"
- );
+ showStatus("proStatus","تحلات رسالة التسجيل في واتساب. ضغط على إرسال باش يوصل طلبك للإدارة، ومرجو انتظار قبول طلب الانضمام.","success");
 });
 
-// =====================================
 // تسجيل السمسارة
-// =====================================
 document.getElementById("brokerForm").addEventListener("submit",function(e){
  e.preventDefault();
-
  const name=document.getElementById("brokerName").value.trim();
  const phone=document.getElementById("brokerPhone").value.trim();
-
- const types=Array.from(
-  document.querySelectorAll('input[name="brokerType"]:checked')
- ).map(x=>x.value);
-
+ const types=Array.from(document.querySelectorAll('input[name="brokerType"]:checked')).map(x=>x.value);
  const zone=document.getElementById("brokerZone").value;
  const description=document.getElementById("brokerDescription").value.trim();
 
@@ -1068,22 +851,14 @@ ${types.map(x=>"• "+x).join("\n")}
 ✅ التسجيل مجاني 100%.`;
 
  openWhatsApp(WHATSAPP_NUMBER,message);
-
- showStatus(
-  "brokerStatus",
-  "تحلات رسالة التسجيل في واتساب. ضغط على إرسال باش يوصل طلبك للإدارة. من بعد مراجعة الطلب يمكن إضافة حسابك للائحة السمسارة.",
-  "success"
- );
+ showStatus("brokerStatus","تحلات رسالة التسجيل في واتساب. ضغط على إرسال باش يوصل طلبك للإدارة. من بعد مراجعة الطلب يمكن إضافة حسابك للائحة السمسارة.","success");
 });
 
-// =====================================
 // البحث عن السمسارة
-// =====================================
 function searchBrokers(){
  const type=document.getElementById("brokerSearchType").value;
  const zone=document.getElementById("brokerSearchZone").value;
  const results=document.getElementById("brokerResults");
-
  results.innerHTML="";
 
  const found=BROKERS.filter(b=>
@@ -1099,36 +874,25 @@ function searchBrokers(){
  found.forEach(b=>{
   const card=document.createElement("div");
   card.className="result-card";
-
   const title=document.createElement("h3");
   title.textContent=b.name;
-
   const details=document.createElement("p");
   details.textContent="النشاط: "+(b.types||[]).join("، ")+" | المنطقة: "+b.zone;
-
   const btn=document.createElement("button");
   btn.className="action-btn";
   btn.textContent="تواصل عبر WhatsApp";
   btn.onclick=()=>openWhatsApp(b.phone,"السلام عليكم، تواصلت معك عبر SOS SERVICES بخصوص خدماتك.");
-
   card.append(title,details,btn);
   results.appendChild(card);
  });
 }
 
-// =====================================
 // تسجيل عمال المقاهي
-// =====================================
 document.getElementById("cafeForm").addEventListener("submit",function(e){
  e.preventDefault();
-
  const name=document.getElementById("cafeName").value.trim();
  const phone=document.getElementById("cafePhone").value.trim();
-
- const jobs=Array.from(
-  document.querySelectorAll('input[name="cafeJob"]:checked')
- ).map(x=>x.value);
-
+ const jobs=Array.from(document.querySelectorAll('input[name="cafeJob"]:checked')).map(x=>x.value);
  const zone=document.getElementById("cafeZone").value;
  const experience=document.getElementById("cafeExperience").value;
 
@@ -1153,22 +917,14 @@ ${jobs.map(x=>"• "+x).join("\n")}
 ✅ التسجيل مجاني 100%.`;
 
  openWhatsApp(WHATSAPP_NUMBER,message);
-
- showStatus(
-  "cafeStatus",
-  "تحلات رسالة التسجيل في واتساب. ضغط على إرسال باش يوصل طلبك للإدارة. من بعد مراجعة الطلب يمكن إضافة حسابك للائحة العمال.",
-  "success"
- );
+ showStatus("cafeStatus","تحلات رسالة التسجيل في واتساب. ضغط على إرسال باش يوصل طلبك للإدارة. من بعد مراجعة الطلب يمكن إضافة حسابك للائحة العمال.","success");
 });
 
-// =====================================
-// البحث عن عمال المقاهي
-// =====================================
+// البحث عن عمال المقاهي مع الصور
 function searchCafeWorkers(){
  const job=document.getElementById("cafeSearchJob").value;
  const zone=document.getElementById("cafeSearchZone").value;
  const results=document.getElementById("cafeResults");
-
  results.innerHTML="";
 
  const found=CAFE_WORKERS.filter(w=>
@@ -1185,28 +941,49 @@ function searchCafeWorkers(){
   const card=document.createElement("div");
   card.className="result-card";
 
+  const head=document.createElement("div");
+  head.className="cafe-worker-head";
+
+  const photo=document.createElement("img");
+  photo.className="cafe-worker-photo";
+  photo.src=w.photo||PROFILE_IMAGES.cafeWorker;
+  photo.alt=w.name;
+  photo.onerror=function(){
+   this.onerror=null;
+   this.src=PROFILE_IMAGES.cafeWorker;
+  };
+
+  const info=document.createElement("div");
+  info.className="cafe-worker-info";
+
   const title=document.createElement("h3");
   title.textContent=w.name;
 
-  const details=document.createElement("p");
-  details.textContent="العمل: "+(w.jobs||[]).join("، ")+" | المنطقة: "+w.zone+" | التجربة: "+(w.experience||"غير محددة");
+  const specialty=document.createElement("p");
+  specialty.textContent="💼 العمل: "+(w.jobs||[]).join("، ");
+
+  const zoneInfo=document.createElement("p");
+  zoneInfo.textContent="📍 المنطقة: "+w.zone;
+
+  const experience=document.createElement("p");
+  experience.textContent="🧰 التجربة: "+(w.experience||"غير محددة");
+
+  info.append(title,specialty,zoneInfo,experience);
+  head.append(photo,info);
 
   const btn=document.createElement("button");
   btn.className="action-btn";
   btn.textContent="تواصل عبر WhatsApp";
   btn.onclick=()=>openWhatsApp(w.phone,"السلام عليكم، تواصلت معك عبر SOS SERVICES بخصوص فرصة عمل.");
 
-  card.append(title,details,btn);
+  card.append(head,btn);
   results.appendChild(card);
  });
 }
 
-// =====================================
 // الشكايات
-// =====================================
 document.getElementById("complaintForm").addEventListener("submit",function(e){
  e.preventDefault();
-
  const name=document.getElementById("complaintName").value.trim();
  const phone=document.getElementById("complaintPhone").value.trim();
  const artisan=document.getElementById("complaintPro").value.trim();
@@ -1228,17 +1005,10 @@ ${details}
 SOS SERVICES`;
 
  openWhatsApp(WHATSAPP_NUMBER,message);
-
- showStatus(
-  "complaintStatus",
-  "تحلات رسالة الشكاية في واتساب. ضغط على إرسال باش توصل للإدارة.",
-  "success"
- );
+ showStatus("complaintStatus","تحلات رسالة الشكاية في واتساب. ضغط على إرسال باش توصل للإدارة.","success");
 });
 
-// =====================================
 // تشغيل الموقع
-// =====================================
 buildServiceCards();
 buildProServices();
 </script>
