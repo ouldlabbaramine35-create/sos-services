@@ -11,236 +11,84 @@
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 
 <style>
-:root{
- --bg:#0d0d0d;
- --surface:#161616;
- --surface2:#1f1f1f;
- --border:#2a2a2a;
- --red:#e50914;
- --text:#f5f5f5;
- --muted:#a3a3a3;
-}
+:root{--bg:#0d0d0d;--surface:#161616;--surface2:#1f1f1f;--border:#2a2a2a;--red:#e50914;--text:#f5f5f5;--muted:#a3a3a3}
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:'Cairo',sans-serif;background:var(--bg);color:var(--text)}
 button,input,select,textarea{font-family:inherit}
-
-header{
- background:radial-gradient(circle at top left,rgba(229,9,20,.22),transparent 55%),linear-gradient(160deg,#1a1a1a,#0a0a0a);
- padding:24px 18px 38px;
- border-radius:0 0 32px 32px;
- border-bottom:1px solid var(--border)
-}
+header{background:radial-gradient(circle at top left,rgba(229,9,20,.22),transparent 55%),linear-gradient(160deg,#1a1a1a,#0a0a0a);padding:24px 18px 38px;border-radius:0 0 32px 32px;border-bottom:1px solid var(--border)}
 .top{display:flex;justify-content:space-between;align-items:center}
-.logo{font-size:24px;font-weight:900;letter-spacing:1px}
-.logo span{color:var(--red)}
-.menu-btn,.close-btn{
- width:48px;height:48px;border:1px solid var(--border);
- border-radius:14px;background:#222;color:white;font-size:24px;cursor:pointer
-}
-.hero{margin-top:30px}
-.hero h1{font-size:26px;line-height:1.5}
-.hero p{color:var(--muted);margin-top:10px;line-height:1.9;font-size:14px}
-.online{
- display:inline-block;background:#301316;border:1px solid #702027;
- color:#ff626a;padding:8px 16px;border-radius:30px;font-size:13px;margin-top:18px
-}
-
-.drawer{
- position:fixed;top:0;right:-100%;width:84%;max-width:360px;height:100%;
- background:#121212;z-index:1000;padding:24px 18px;
- border-left:1px solid var(--border);transition:.35s;overflow:auto
-}
-.drawer.active{right:0}
-.drawer-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:30px}
-.drawer-logo{font-size:22px;font-weight:900}
-.overlay{position:fixed;inset:0;background:#000b;z-index:999;display:none}
-.overlay.active{display:block}
-.nav-item{
- width:100%;display:flex;justify-content:space-between;align-items:center;
- padding:15px;margin-bottom:12px;border:1px solid var(--border);
- border-radius:15px;background:var(--surface);color:white;
- font-family:inherit;font-size:15px;font-weight:700;cursor:pointer;text-decoration:none
-}
-
+.logo{font-size:24px;font-weight:900;letter-spacing:1px}.logo span{color:var(--red)}
+.menu-btn,.close-btn{width:48px;height:48px;border:1px solid var(--border);border-radius:14px;background:#222;color:white;font-size:24px;cursor:pointer}
+.hero{margin-top:30px}.hero h1{font-size:26px;line-height:1.5}.hero p{color:var(--muted);margin-top:10px;line-height:1.9;font-size:14px}
+.online{display:inline-block;background:#301316;border:1px solid #702027;color:#ff626a;padding:8px 16px;border-radius:30px;font-size:13px;margin-top:18px}
+.drawer{position:fixed;top:0;right:-100%;width:84%;max-width:360px;height:100%;background:#121212;z-index:1000;padding:24px 18px;border-left:1px solid var(--border);transition:.35s;overflow:auto}
+.drawer.active{right:0}.drawer-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:30px}.drawer-logo{font-size:22px;font-weight:900}
+.overlay{position:fixed;inset:0;background:#000b;z-index:999;display:none}.overlay.active{display:block}
+.nav-item{width:100%;display:flex;justify-content:space-between;align-items:center;padding:15px;margin-bottom:12px;border:1px solid var(--border);border-radius:15px;background:var(--surface);color:white;font-family:inherit;font-size:15px;font-weight:700;cursor:pointer;text-decoration:none}
 .container{padding:24px 16px;max-width:680px;margin:auto;min-height:350px}
-.page{display:none;animation:fade .3s}
-.page.active{display:block}
+.page{display:none;animation:fade .3s}.page.active{display:block}
 @keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
-
-.welcome-card{
- background:linear-gradient(145deg,#1b1b1b,#121212);
- border:1px solid var(--border);border-right:4px solid var(--red);
- border-radius:22px;padding:24px 20px;line-height:2
-}
-.welcome-card h2{font-size:21px;margin-bottom:10px}
-.welcome-card p{color:var(--muted);font-size:14px}
-.welcome-highlight{color:#ff4d57!important;font-weight:700;margin-top:8px}
-.background-showcase{
- margin-top:22px;width:100%;min-height:300px;border-radius:22px;
- background:linear-gradient(#0005,#0008),url("back-round.jpg") center/cover no-repeat;
- border:1px solid var(--border)
-}
-
-.section-title{font-size:21px;margin:10px 0 18px}
-.services{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.service{
- background:var(--surface);padding:16px 12px;border-radius:20px;
- border:1px solid var(--border);text-align:center
-}
-.service .ico{
- height:122px;background:#031b3b;border-radius:16px;padding:10px;overflow:hidden;
- display:flex;align-items:center;justify-content:center
-}
+.welcome-card{background:linear-gradient(145deg,#1b1b1b,#121212);border:1px solid var(--border);border-right:4px solid var(--red);border-radius:22px;padding:24px 20px;line-height:2}
+.welcome-card h2{font-size:21px;margin-bottom:10px}.welcome-card p{color:var(--muted);font-size:14px}.welcome-highlight{color:#ff4d57!important;font-weight:700;margin-top:8px}
+.background-showcase{margin-top:22px;width:100%;min-height:300px;border-radius:22px;background:linear-gradient(#0005,#0008),url("back-round.jpg") center/cover no-repeat;border:1px solid var(--border)}
+.section-title{font-size:21px;margin:10px 0 18px}.services{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.service{background:var(--surface);padding:16px 12px;border-radius:20px;border:1px solid var(--border);text-align:center}
+.service .ico{height:122px;background:#031b3b;border-radius:16px;padding:10px;overflow:hidden;display:flex;align-items:center;justify-content:center}
 .service .ico img{width:100%;height:100%;object-fit:contain}
-.service h3{font-size:15px;margin:12px 0 6px}
-.service p{font-size:12px;color:var(--muted);line-height:1.8}
-
-.service-btn,.submit-btn{
- width:100%;padding:13px;border:0;border-radius:12px;
- background:linear-gradient(135deg,#e50914,#b80710);
- color:white;font-family:inherit;font-weight:800;cursor:pointer;margin-top:14px
-}
-.services-message,.notice{
- background:#241315;border:1px solid #612027;
- padding:15px;border-radius:14px;line-height:1.9;margin-bottom:18px;font-size:13px
-}
-.sub-page{
- background:var(--surface);border-radius:22px;padding:22px 17px;
- border:1px solid var(--border)
-}
-.back-btn{
- background:var(--surface2);color:white;border:1px solid var(--border);
- padding:10px 16px;border-radius:12px;font-family:inherit;margin-bottom:20px;cursor:pointer
-}
-.page-title{font-size:21px;margin-bottom:10px;line-height:1.6}
-.page-sub{font-size:13px;color:var(--muted);margin-bottom:18px;line-height:1.9}
+.service h3{font-size:15px;margin:12px 0 6px}.service p{font-size:12px;color:var(--muted);line-height:1.8}
+.service-btn,.submit-btn{width:100%;padding:13px;border:0;border-radius:12px;background:linear-gradient(135deg,#e50914,#b80710);color:white;font-family:inherit;font-weight:800;cursor:pointer;margin-top:14px}
+.services-message,.notice{background:#241315;border:1px solid #612027;padding:15px;border-radius:14px;line-height:1.9;margin-bottom:18px;font-size:13px}
+.sub-page{background:var(--surface);border-radius:22px;padding:22px 17px;border:1px solid var(--border)}
+.back-btn{background:var(--surface2);color:white;border:1px solid var(--border);padding:10px 16px;border-radius:12px;font-family:inherit;margin-bottom:20px;cursor:pointer}
+.page-title{font-size:21px;margin-bottom:10px;line-height:1.6}.page-sub{font-size:13px;color:var(--muted);margin-bottom:18px;line-height:1.9}
 .notice.warning{color:#ff9ba0}
-
 label{display:block;font-size:14px;font-weight:700;margin:16px 0 8px}
-input,select,textarea{
- width:100%;padding:13px 14px;border:1px solid var(--border);
- border-radius:12px;background:#0f0f0f;color:white;font-size:14px;
- font-family:inherit;outline:none
-}
+input,select,textarea{width:100%;padding:13px 14px;border:1px solid var(--border);border-radius:12px;background:#0f0f0f;color:white;font-size:14px;font-family:inherit;outline:none}
 input:focus,select:focus,textarea:focus{border-color:var(--red)}
-input::placeholder,textarea::placeholder{color:#888}
-textarea{height:110px;resize:vertical}
-
+input::placeholder,textarea::placeholder{color:#888}textarea{height:110px;resize:vertical}
 .zones-grid{display:grid;gap:10px;margin-top:8px}
-.zone-option{
- display:flex;align-items:center;gap:12px;padding:13px 15px;
- border:1px solid var(--border);border-radius:13px;background:#0f0f0f;margin:0
-}
+.zone-option{display:flex;align-items:center;gap:12px;padding:13px 15px;border:1px solid var(--border);border-radius:13px;background:#0f0f0f;margin:0}
 .zone-option input{width:auto;accent-color:var(--red)}
 .zone-option:has(input:checked){background:#301316;border-color:var(--red)}
 #proServices input{width:18px;height:18px}
-.submit-btn{padding:15px;font-size:16px;margin-top:24px}
-.submit-btn:disabled{opacity:.6}
-
-.form-status{
- display:none;margin-top:14px;padding:12px;border-radius:12px;
- font-size:13px;line-height:1.8
-}
-.form-status.show{display:block}
-.form-status.success{background:#123021;border:1px solid #28734b;color:#a4edc3}
-.form-status.error{background:#301316;border:1px solid #8b252c;color:#ff9ba0}
-
+.submit-btn{padding:15px;font-size:16px;margin-top:24px}.submit-btn:disabled{opacity:.6}
+.form-status{display:none;margin-top:14px;padding:12px;border-radius:12px;font-size:13px;line-height:1.8}
+.form-status.show{display:block}.form-status.success{background:#123021;border:1px solid #28734b;color:#a4edc3}.form-status.error{background:#301316;border:1px solid #8b252c;color:#ff9ba0}
 .request-types{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:8px}
-.request-type{
- display:flex;align-items:center;justify-content:center;
- min-height:48px;padding:10px 5px;margin:0;
- background:#0f0f0f;border:1px solid #444;border-radius:12px;
- color:white;font-size:14px;font-weight:800;cursor:pointer
-}
+.request-type{display:flex;align-items:center;justify-content:center;min-height:48px;padding:10px 5px;margin:0;background:#0f0f0f;border:1px solid #444;border-radius:12px;color:white;font-size:14px;font-weight:800;cursor:pointer}
 .request-type input{position:absolute;opacity:0;width:1px;height:1px}
 .request-type:has(input:checked){background:#501419;border-color:var(--red);color:#fff}
-.request-type:active{transform:scale(.97)}
-
-/* صفحة بروفايلات المهنيين */
-#techniciansArea{
- display:none;margin-top:25px;padding:18px 13px;border-radius:22px;
- background:radial-gradient(circle at top right,rgba(48,137,255,.25),transparent 45%),linear-gradient(145deg,#062b55,#031a38 65%,#021329);
- border:1px solid #14569a;box-shadow:0 10px 30px rgba(0,55,120,.22);
-}
-#techniciansArea .page-title{color:#fff}
-#techniciansArea .page-sub{color:#b8d9ff}
+#techniciansArea{display:none;margin-top:25px;padding:18px 13px;border-radius:22px;background:radial-gradient(circle at top right,rgba(48,137,255,.25),transparent 45%),linear-gradient(145deg,#062b55,#031a38 65%,#021329);border:1px solid #14569a;box-shadow:0 10px 30px rgba(0,55,120,.22)}
+#techniciansArea .page-title{color:#fff}#techniciansArea .page-sub{color:#b8d9ff}
 #techniciansArea .technicians-list{display:grid;gap:13px;margin-top:18px}
-#techniciansArea .technician-card{
- display:flex;align-items:center;gap:13px;padding:14px;
- background:linear-gradient(145deg,#104477,#082b50);
- border:1px solid #2877bd;border-radius:17px;
- box-shadow:0 5px 15px rgba(0,0,0,.18);transition:.2s;
-}
-#techniciansArea .technician-card.selected{
- border:2px solid #58b5ff;background:linear-gradient(145deg,#145b98,#0b3765);
- box-shadow:0 0 0 2px rgba(75,170,255,.12);
-}
-#techniciansArea .technician-photo{
- width:78px;height:78px;flex-shrink:0;border-radius:16px;
- object-fit:cover;background:#dceeff;border:2px solid #72c2ff;
-}
-#techniciansArea .technician-info{flex:1;min-width:0}
-#techniciansArea .technician-info h3{color:#fff;font-size:15px;margin-bottom:3px}
+#techniciansArea .technician-card{display:flex;align-items:center;gap:13px;padding:14px;background:linear-gradient(145deg,#104477,#082b50);border:1px solid #2877bd;border-radius:17px;box-shadow:0 5px 15px rgba(0,0,0,.18);transition:.2s}
+#techniciansArea .technician-card.selected{border:2px solid #58b5ff;background:linear-gradient(145deg,#145b98,#0b3765);box-shadow:0 0 0 2px rgba(75,170,255,.12)}
+#techniciansArea .technician-photo{width:78px;height:78px;flex-shrink:0;border-radius:16px;object-fit:cover;background:#dceeff;border:2px solid #72c2ff}
+#techniciansArea .technician-info{flex:1;min-width:0}#techniciansArea .technician-info h3{color:#fff;font-size:15px;margin-bottom:3px}
 #techniciansArea .technician-info p{font-size:12px;color:#d1e8ff;line-height:1.8}
 #techniciansArea .verified{color:#8dffc0;font-size:11px;font-weight:700}
-#techniciansArea .choose-btn{
- background:#0b2d50;border:1px solid #65baff;color:white;
- border-radius:10px;padding:8px 12px;font-family:inherit;
- font-weight:700;font-size:12px;cursor:pointer;margin-top:8px;
-}
-#techniciansArea .technician-card.selected .choose-btn{
- background:linear-gradient(135deg,#1689ed,#0755a0);border-color:#8bd0ff;
-}
-#techniciansArea .empty-technicians{
- padding:17px;border:1px dashed #63a9e5;border-radius:14px;
- color:#d1e8ff;background:#082747;font-size:13px;line-height:1.9;
-}
-
-#selectedArea{
- display:none;margin-top:20px;padding:16px;
- background:linear-gradient(145deg,#0d3c6b,#062747);
- border:1px solid #2877bd;border-radius:16px;
-}
-#selectedArea h3{font-size:16px;margin-bottom:8px;color:#fff}
-#selectedArea p{font-size:13px;color:#d1e8ff;line-height:1.9}
-
-.action-btn{
- width:100%;padding:13px;border:0;border-radius:12px;
- background:linear-gradient(135deg,#e50914,#b80710);
- color:white;font-family:inherit;font-weight:800;cursor:pointer;margin-top:12px
-}
-.action-btn.secondary{background:#242424;border:1px solid #555}
-.action-btn:disabled{opacity:.45;cursor:not-allowed}
-
-.result-list{display:grid;gap:12px;margin-top:18px}
-.result-card{background:#101010;border:1px solid var(--border);border-radius:16px;padding:15px}
-.result-card h3{font-size:16px;margin-bottom:6px}
-.result-card p{font-size:13px;color:var(--muted);line-height:1.9}
-.result-card .action-btn{margin-top:10px}
-
-/* صور بروفايلات عمال المقاهي */
-.cafe-worker-head{
- display:flex;align-items:center;gap:13px;margin-bottom:12px;
-}
-.cafe-worker-photo{
- width:75px;height:75px;flex-shrink:0;object-fit:cover;
- border-radius:14px;border:2px solid #e50914;background:#222;
-}
+#techniciansArea .choose-btn{background:#0b2d50;border:1px solid #65baff;color:white;border-radius:10px;padding:8px 12px;font-family:inherit;font-weight:700;font-size:12px;cursor:pointer;margin-top:8px}
+#techniciansArea .technician-card.selected .choose-btn{background:linear-gradient(135deg,#1689ed,#0755a0);border-color:#8bd0ff}
+#techniciansArea .empty-technicians{padding:17px;border:1px dashed #63a9e5;border-radius:14px;color:#d1e8ff;background:#082747;font-size:13px;line-height:1.9}
+#selectedArea{display:none;margin-top:20px;padding:16px;background:linear-gradient(145deg,#0d3c6b,#062747);border:1px solid #2877bd;border-radius:16px}
+#selectedArea h3{font-size:16px;margin-bottom:8px;color:#fff}#selectedArea p{font-size:13px;color:#d1e8ff;line-height:1.9}
+.action-btn{width:100%;padding:13px;border:0;border-radius:12px;background:linear-gradient(135deg,#e50914,#b80710);color:white;font-family:inherit;font-weight:800;cursor:pointer;margin-top:12px}
+.action-btn.secondary{background:#242424;border:1px solid #555}.action-btn:disabled{opacity:.45;cursor:not-allowed}
+.result-list{display:grid;gap:12px;margin-top:18px}.result-card{background:#101010;border:1px solid var(--border);border-radius:16px;padding:15px}
+.result-card h3{font-size:16px;margin-bottom:6px}.result-card p{font-size:13px;color:var(--muted);line-height:1.9}.result-card .action-btn{margin-top:10px}
+.cafe-worker-head{display:flex;align-items:center;gap:13px;margin-bottom:12px}
+.cafe-worker-photo{width:75px;height:75px;flex-shrink:0;object-fit:cover;border-radius:14px;border:2px solid #e50914;background:#222}
 .cafe-worker-info{flex:1;min-width:0}
-
-footer{
- background:#080808;border-top:1px solid var(--border);color:var(--muted);
- text-align:center;padding:26px 12px;margin-top:34px;font-size:12px;line-height:2.2
-}
+.photo-preview{width:115px;height:115px;object-fit:cover;border-radius:18px;border:2px solid #2877bd;background:#111;display:none;margin-top:12px}
+.upload-label{display:block;padding:14px;text-align:center;background:#102d49;border:1px dashed #65baff;border-radius:13px;color:#d1e8ff;cursor:pointer}
+.upload-label input{display:none}
+.transport-choice{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:10px}
+.transport-option{margin:0;padding:14px 5px;text-align:center;border:1px solid #444;border-radius:13px;background:#0f0f0f;cursor:pointer}
+.transport-option input{width:auto;margin-left:5px;accent-color:var(--red)}
+.transport-option:has(input:checked){background:#501419;border-color:var(--red)}
+footer{background:#080808;border-top:1px solid var(--border);color:var(--muted);text-align:center;padding:26px 12px;margin-top:34px;font-size:12px;line-height:2.2}
 footer strong{color:var(--red)}
-
-@media(max-width:360px){
- .services{gap:9px}
- .service{padding:12px 8px}
- #techniciansArea .technician-photo{width:65px;height:65px}
- .request-types{gap:6px}
- .request-type{font-size:12px}
-}
+@media(max-width:360px){.services{gap:9px}.service{padding:12px 8px}#techniciansArea .technician-photo{width:65px;height:65px}.request-types{gap:6px}.request-type{font-size:12px}.transport-choice{gap:5px}}
 </style>
 </head>
 
@@ -255,6 +103,7 @@ footer strong{color:var(--red)}
  <button class="nav-item" onclick="showPage('home')">الصفحة الرئيسية 🏠</button>
  <button class="nav-item" onclick="showPage('services')">خدماتنا 🛠️</button>
  <button class="nav-item" onclick="showPage('pro')">تسجيل الحرفيين 👷</button>
+ <button class="nav-item" onclick="showPage('transportRegister')">تسجيل سائقي نقل البضائع 🚚</button>
  <button class="nav-item" onclick="showPage('brokerRegister')">تسجيل السمسارة 🏠</button>
  <button class="nav-item" onclick="showPage('brokerSearch')">البحث عن سمسار 🔎</button>
  <button class="nav-item" onclick="showPage('cafeRegister')">تسجيل عمال المقاهي ☕</button>
@@ -292,12 +141,12 @@ footer strong{color:var(--red)}
  <div class="services" id="servicesGrid"></div>
 </section>
 
+<!-- طلب الخدمات العادية -->
 <section class="page sub-page" id="request">
  <button class="back-btn" onclick="showPage('services')">← الرجوع للخدمات</button>
  <h2 class="page-title">📝 طلب الخدمة</h2>
  <p class="page-sub">عمر المعلومات التالية باش نعرضو عليك الحرفيين المختصين فهاد الخدمة.</p>
  <div class="notice">من بعد الضغط على «ابحث عن تقني»، غادي يبانوا ليك الحرفيين المختصين. اختار الحرفي المناسب باش تكمل الطلب.</div>
-
  <form id="requestForm">
   <input type="hidden" id="serviceSelect" value="">
   <label for="name">الاسم الكامل</label>
@@ -315,13 +164,11 @@ footer strong{color:var(--red)}
   <button type="submit" class="submit-btn">ابحث عن تقني</button>
   <div id="requestStatus" class="form-status" role="status" aria-live="polite"></div>
  </form>
-
  <div id="techniciansArea">
   <h2 class="page-title">👷 بروفايلات المهنيين</h2>
   <p class="page-sub">اختار الحرفي اللي بغيتي تتواصل معاه.</p>
   <div id="techniciansList" class="technicians-list"></div>
  </div>
-
  <div id="selectedArea">
   <h3>✅ الحرفي المختار</h3>
   <p id="selectedTechnicianInfo"></p>
@@ -331,6 +178,69 @@ footer strong{color:var(--red)}
  </div>
 </section>
 
+<!-- طلب نقل البضائع الجديد -->
+<section class="page sub-page" id="transportRequest">
+ <button class="back-btn" onclick="showPage('services')">← الرجوع للخدمات</button>
+ <h2 class="page-title">🚚 طلب نقل البضائع</h2>
+ <p class="page-sub">عمر المعلومات واختار نوع وسيلة النقل باش نعرضو عليك السائقين المختصين فقط.</p>
+ <form id="transportRequestForm">
+  <label for="transportCustomerName">اسم الزبون</label>
+  <input id="transportCustomerName" required maxlength="100" placeholder="الاسم الكامل">
+  <label for="transportCustomerPhone">رقم هاتف الزبون</label>
+  <input id="transportCustomerPhone" type="tel" required maxlength="25" placeholder="رقم الهاتف">
+  <label for="transportCustomerZone">منطقة الزبون</label>
+  <input id="transportCustomerZone" required maxlength="150" placeholder="مثلاً: وسط آسفي">
+  <label>نوع الطلب</label>
+  <div class="transport-choice">
+   <label class="transport-option"><input type="radio" name="vehicleType" value="هوندا" required> هوندا</label>
+   <label class="transport-option"><input type="radio" name="vehicleType" value="تريبورتور" required> تريبورتور</label>
+   <label class="transport-option"><input type="radio" name="vehicleType" value="كاميو" required> كاميو</label>
+  </div>
+  <button type="submit" class="submit-btn">البحث عن سائق</button>
+  <div id="transportRequestStatus" class="form-status" role="status"></div>
+ </form>
+ <div id="transportDriversArea" style="display:none;margin-top:24px">
+  <h2 class="page-title">🚚 السائقون المتوفرون</h2>
+  <p class="page-sub">هادو هما السائقين المسجلين فهاد النوع ديال النقل.</p>
+  <div id="transportDriversList" class="result-list"></div>
+ </div>
+</section>
+
+<!-- تسجيل سائقي نقل البضائع -->
+<section class="page sub-page" id="transportRegister">
+ <button class="back-btn" onclick="showPage('services')">← الرجوع للخدمات</button>
+ <h2 class="page-title">🚚 تسجيل سائقي نقل البضائع</h2>
+ <p class="page-sub">إلا كنتي سائق هوندا أو تريبورتور أو كاميو، سجل معنا باش توصلك طلبات الزبائن.</p>
+ <div class="notice">التسجيل مجاني 100%. المعلومات وصورة السيلفي غادي توصل لإدارة SOS SERVICES للمراجعة.</div>
+ <form id="transportDriverForm">
+  <label for="driverName">الاسم الكامل</label>
+  <input id="driverName" required maxlength="100" placeholder="الاسم الكامل">
+  <label for="driverPhone">رقم الهاتف / WhatsApp</label>
+  <input id="driverPhone" type="tel" required maxlength="25" placeholder="رقم الهاتف">
+  <label>التخصص</label>
+  <div class="transport-choice">
+   <label class="transport-option"><input type="radio" name="driverVehicle" value="هوندا" required> هوندا</label>
+   <label class="transport-option"><input type="radio" name="driverVehicle" value="تريبورتور" required> تريبورتور</label>
+   <label class="transport-option"><input type="radio" name="driverVehicle" value="كاميو" required> كاميو</label>
+  </div>
+  <label for="driverZone">المنطقة</label>
+  <select id="driverZone" required>
+   <option value="">اختار المنطقة</option>
+   <option>شمال آسفي</option>
+   <option>وسط آسفي</option>
+   <option>جنوب آسفي</option>
+   <option>آسفي والنواحي</option>
+  </select>
+  <label>صورة سيلفي ديال الوجه</label>
+  <label class="upload-label" for="driverSelfie">📷 اضغط هنا لاختيار صورة السيلفي</label>
+  <input id="driverSelfie" type="file" accept="image/*" capture="user" required style="display:none">
+  <img id="driverPhotoPreview" class="photo-preview" alt="معاينة صورة السائق">
+  <button type="submit" class="submit-btn" id="driverRegisterButton">إرسال طلب التسجيل للإدارة</button>
+  <div id="driverRegisterStatus" class="form-status" role="status" aria-live="polite"></div>
+ </form>
+</section>
+
+<!-- تسجيل الحرفيين العاديين -->
 <section class="page sub-page" id="pro">
  <h2 class="page-title">👷 تسجيل الحرفيين</h2>
  <p class="page-sub">سجل معنا باش تقرب من الزبائن وتوصلك طلبات الخدمات حسب المنطقة والتخصص ديالك.</p>
@@ -349,7 +259,7 @@ footer strong{color:var(--red)}
    <label class="zone-option"><input type="radio" name="proZone" value="جنوب آسفي"> جنوب آسفي</label>
   </div>
   <button type="submit" class="submit-btn">إرسال طلب التسجيل</button>
-  <div id="proStatus" class="form-status" role="status" aria-live="polite"></div>
+  <div id="proStatus" class="form-status" role="status"></div>
  </form>
 </section>
 
@@ -376,7 +286,7 @@ footer strong{color:var(--red)}
   <label for="brokerDescription">معلومات إضافية (اختياري)</label>
   <textarea id="brokerDescription" maxlength="1000" placeholder="شرح مختصر على الخدمات ديالك..."></textarea>
   <button type="submit" class="submit-btn">إرسال طلب التسجيل</button>
-  <div id="brokerStatus" class="form-status" role="status" aria-live="polite"></div>
+  <div id="brokerStatus" class="form-status" role="status"></div>
  </form>
 </section>
 
@@ -385,15 +295,11 @@ footer strong{color:var(--red)}
  <p class="page-sub">قلب على سمسار عقارات أو سيارات مسجل في SOS SERVICES.</p>
  <label for="brokerSearchType">نوع النشاط</label>
  <select id="brokerSearchType">
-  <option value="">جميع الأنشطة</option>
-  <option value="سمسار عقارات">عقارات</option>
-  <option value="سمسار سيارات">سيارات</option>
-  <option value="أراضي ومحلات تجارية">أراضي ومحلات تجارية</option>
+  <option value="">جميع الأنشطة</option><option value="سمسار عقارات">عقارات</option><option value="سمسار سيارات">سيارات</option><option value="أراضي ومحلات تجارية">أراضي ومحلات تجارية</option>
  </select>
  <label for="brokerSearchZone">المنطقة</label>
  <select id="brokerSearchZone">
-  <option value="">جميع المناطق</option>
-  <option>شمال آسفي</option><option>وسط آسفي</option><option>جنوب آسفي</option><option>آسفي والنواحي</option>
+  <option value="">جميع المناطق</option><option>شمال آسفي</option><option>وسط آسفي</option><option>جنوب آسفي</option><option>آسفي والنواحي</option>
  </select>
  <button class="submit-btn" onclick="searchBrokers()">بحث عن سمسار</button>
  <div id="brokerResults" class="result-list"></div>
@@ -418,16 +324,14 @@ footer strong{color:var(--red)}
   </div>
   <label for="cafeZone">المنطقة</label>
   <select id="cafeZone" required>
-   <option value="">اختار المنطقة</option>
-   <option>شمال آسفي</option><option>وسط آسفي</option><option>جنوب آسفي</option><option>آسفي والنواحي</option>
+   <option value="">اختار المنطقة</option><option>شمال آسفي</option><option>وسط آسفي</option><option>جنوب آسفي</option><option>آسفي والنواحي</option>
   </select>
   <label for="cafeExperience">التجربة المهنية</label>
   <select id="cafeExperience" required>
-   <option value="">اختار التجربة</option>
-   <option>بدون تجربة</option><option>أقل من سنة</option><option>من سنة إلى 3 سنوات</option><option>أكثر من 3 سنوات</option>
+   <option value="">اختار التجربة</option><option>بدون تجربة</option><option>أقل من سنة</option><option>من سنة إلى 3 سنوات</option><option>أكثر من 3 سنوات</option>
   </select>
   <button type="submit" class="submit-btn">إرسال طلب التسجيل</button>
-  <div id="cafeStatus" class="form-status" role="status" aria-live="polite"></div>
+  <div id="cafeStatus" class="form-status" role="status"></div>
  </form>
 </section>
 
@@ -436,13 +340,11 @@ footer strong{color:var(--red)}
  <p class="page-sub">قلب على سرباي أو بارمان أو عامل مقهى مسجل في SOS SERVICES.</p>
  <label for="cafeSearchJob">نوع العامل</label>
  <select id="cafeSearchJob">
-  <option value="">جميع التخصصات</option>
-  <option>سرباي</option><option>بارمان</option><option>مساعد مقهى</option><option>عامل مقهى</option>
+  <option value="">جميع التخصصات</option><option>سرباي</option><option>بارمان</option><option>مساعد مقهى</option><option>عامل مقهى</option>
  </select>
  <label for="cafeSearchZone">المنطقة</label>
  <select id="cafeSearchZone">
-  <option value="">جميع المناطق</option>
-  <option>شمال آسفي</option><option>وسط آسفي</option><option>جنوب آسفي</option><option>آسفي والنواحي</option>
+  <option value="">جميع المناطق</option><option>شمال آسفي</option><option>وسط آسفي</option><option>جنوب آسفي</option><option>آسفي والنواحي</option>
  </select>
  <button class="submit-btn" onclick="searchCafeWorkers()">بحث عن عامل</button>
  <div id="cafeResults" class="result-list"></div>
@@ -463,7 +365,7 @@ footer strong{color:var(--red)}
   <label for="complaintDetails">شرح تفاصيل الشكاية</label>
   <textarea id="complaintDetails" required maxlength="3000" placeholder="اشرح لنا ما وقع بالتفصيل..."></textarea>
   <button type="submit" class="submit-btn">إرسال الشكاية</button>
-  <div id="complaintStatus" class="form-status" role="status" aria-live="polite"></div>
+  <div id="complaintStatus" class="form-status" role="status"></div>
  </form>
 </section>
 
@@ -493,8 +395,6 @@ const PROFILE_IMAGES = {
  broker:"broker-profile.jpg",
  cafeWorker:"worker-profile.jpg"
 };
-
-const BACKGROUND_IMAGE = "back-round.jpg";
 
 const CORE_SERVICES = [
  {name:"الترصيص الصحي",description:"إصلاح وتركيب أنابيب الماء والتجهيزات الصحية.",photo:SERVICE_IMAGES.plumbing,icon:"🚿"},
@@ -527,7 +427,6 @@ const PRO_SERVICE_OPTIONS = [
  "الرخام والزليج","النجارة","الحدادة","تخصص آخر"
 ];
 
-// الحرفيون المسجلون
 const TECHNICIANS = [
  {name:"أمين ولدالعبار",phone:"212773780599",service:"الكهرباء المنزلية",zone:"جنوب آسفي",photo:"amine-profile.jpg"},
  {name:"عادل العوادي",phone:"212643263827",service:"الكهرباء المنزلية",zone:"حي البيار",age:41,photo:"adil-profile.jpg"},
@@ -536,31 +435,28 @@ const TECHNICIANS = [
  {name:"أمين ولدالعبار",phone:"212773780599",service:"التلفاز وملحقاته",zone:"جنوب آسفي",photo:"amine-profile.jpg"},
  {name:"أمين ولدالعبار",phone:"212773780599",service:"الإنترفون والجرس",zone:"جنوب آسفي",photo:"amine-profile.jpg"},
  {name:"أمين ولدالعبار",phone:"212773780599",service:"النوافذ الكهربائية",zone:"جنوب آسفي",photo:"amine-profile.jpg"},
-
  {name:"مصطفى المودن",phone:"212716701270",service:"البناء",zone:"جنوب آسفي",photo:"mostapha-profile.jpg"},
  {name:"مصطفى المودن",phone:"212716701270",service:"الرخام والزليج",zone:"جنوب آسفي",photo:"mostapha-profile.jpg"},
+ {name:"توفيق باسبوس",phone:"212623325669",service:"الحدادة",zone:"وسط آسفي",photo:"toufik-profile.jpg"}
+];
 
- {name:"توفيق باسبوس",phone:"212623325669",service:"الحدادة",zone:"وسط آسفي",photo:"toufik-profile.jpg"},
-
- {name:"يانيس ياسين",phone:"212655377522",service:"نقل البضائع",zone:"وسط آسفي",photo:"yanis-profile.jpg"}
+/* سائقي نقل البضائع
+   يانيس ياسين يبقى في التريبورتور */
+const TRANSPORT_DRIVERS = [
+ {name:"يانيس ياسين",phone:"212655377522",vehicle:"تريبورتور",zone:"وسط آسفي",photo:"yanis-profile.jpg"}
 ];
 
 const BROKERS = [];
 
 const CAFE_WORKERS = [
- {
-  name:"Sara",
-  phone:"212656021026",
-  jobs:["سرباي"],
-  zone:"وسط آسفي",
-  experience:"من سنة إلى 3 سنوات",
-  photo:"sara-profile.jpg"
- }
+ {name:"Sara",phone:"212656021026",jobs:["سرباي"],zone:"وسط آسفي",experience:"من سنة إلى 3 سنوات",photo:"sara-profile.jpg"}
 ];
 
-let currentRequest = null;
-let selectedTechnician = null;
-let technicianMessage = "";
+let currentRequest=null;
+let selectedTechnician=null;
+let technicianMessage="";
+let currentTransportRequest=null;
+let selectedTransportDriver=null;
 
 function buildServiceCards(){
  const grid=document.getElementById("servicesGrid");
@@ -573,11 +469,7 @@ function buildServiceCards(){
   const img=document.createElement("img");
   img.src=service.photo;
   img.alt=service.name;
-  img.onerror=function(){
-   this.style.display="none";
-   image.textContent=service.icon;
-   image.style.fontSize="55px";
-  };
+  img.onerror=function(){this.style.display="none";image.textContent=service.icon;image.style.fontSize="55px"};
   image.appendChild(img);
   const title=document.createElement("h3");
   title.textContent=service.name;
@@ -588,6 +480,7 @@ function buildServiceCards(){
   button.textContent=service.page?"ابحث الآن":"اطلب الآن";
   button.onclick=()=>{
    if(service.page)showPage(service.page);
+   else if(service.name==="نقل البضائع")openTransportRequest();
    else openServiceRequest(service.name);
   };
   card.append(image,title,description,button);
@@ -602,13 +495,9 @@ function buildProServices(){
   const label=document.createElement("label");
   label.className="zone-option";
   const input=document.createElement("input");
-  input.type="checkbox";
-  input.name="proService";
-  input.value=service;
-  const span=document.createElement("span");
-  span.textContent=service;
-  label.append(input,span);
-  area.appendChild(label);
+  input.type="checkbox";input.name="proService";input.value=service;
+  const span=document.createElement("span");span.textContent=service;
+  label.append(input,span);area.appendChild(label);
  });
 }
 
@@ -628,23 +517,18 @@ function showPage(id){
  closeMenu();
  window.scrollTo({top:0,behavior:"smooth"});
 }
-
 function showStatus(id,message,type){
  const el=document.getElementById(id);
  el.textContent=message;
  el.className="form-status show "+type;
 }
-
 function openWhatsApp(number,message){
  const cleanNumber=String(number||"").replace(/[^\d]/g,"");
- if(!cleanNumber){
-  alert("رقم WhatsApp غير متوفر.");
-  return;
- }
- const url="https://wa.me/"+cleanNumber+"?text="+encodeURIComponent(message);
- window.open(url,"_blank");
+ if(!cleanNumber){alert("رقم WhatsApp غير متوفر.");return}
+ window.open("https://wa.me/"+cleanNumber+"?text="+encodeURIComponent(message),"_blank");
 }
 
+/* طلبات الخدمات العادية */
 function openServiceRequest(service){
  document.getElementById("requestForm").reset();
  document.getElementById("serviceSelect").value=service;
@@ -652,12 +536,9 @@ function openServiceRequest(service){
  document.getElementById("selectedArea").style.display="none";
  document.getElementById("requestStatus").className="form-status";
  document.getElementById("techniciansList").innerHTML="";
- currentRequest=null;
- selectedTechnician=null;
- technicianMessage="";
+ currentRequest=null;selectedTechnician=null;technicianMessage="";
  showPage("request");
 }
-
 function createRequestMessage(){
  return `🛠️ *طلب خدمة جديد - SOS SERVICES*
 
@@ -676,82 +557,44 @@ function createRequestMessage(){
 شكراً لكم.
 SOS SERVICES`;
 }
-
 function displayTechnicians(service){
  const area=document.getElementById("techniciansArea");
  const list=document.getElementById("techniciansList");
- list.innerHTML="";
- selectedTechnician=null;
+ list.innerHTML="";selectedTechnician=null;
  document.getElementById("selectedArea").style.display="none";
  const matching=TECHNICIANS.filter(t=>t.service===service);
  area.style.display="block";
-
  if(!matching.length){
   list.innerHTML='<div class="empty-technicians">مازال ما تسجل حتى حرفي فهاد التخصص. تقدر تعاود المحاولة من بعد أو تتواصل مع إدارة SOS SERVICES.</div>';
-  area.scrollIntoView({behavior:"smooth",block:"start"});
-  return;
+  area.scrollIntoView({behavior:"smooth",block:"start"});return;
  }
-
  matching.forEach((tech,index)=>{
-  const card=document.createElement("div");
-  card.className="technician-card";
-  card.id="technician-card-"+index;
-
-  const photo=document.createElement("img");
-  photo.className="technician-photo";
-  photo.src=tech.photo||PROFILE_IMAGES.technician;
-  photo.alt=tech.name;
-  photo.onerror=function(){
-   this.onerror=null;
-   this.src=PROFILE_IMAGES.technician;
-  };
-
-  const info=document.createElement("div");
-  info.className="technician-info";
-
-  const name=document.createElement("h3");
-  name.textContent=tech.name;
-
-  const zone=document.createElement("p");
-  zone.textContent="📍 "+tech.zone;
-
-  const age=document.createElement("p");
-  if(tech.age)age.textContent="🎂 السن: "+tech.age+" سنة";
-
-  const specialty=document.createElement("p");
-  specialty.textContent="🔧 "+tech.service;
-
-  const verified=document.createElement("p");
-  verified.className="verified";
-  verified.textContent="✓ حرفي مسجل في SOS SERVICES";
-
-  const choose=document.createElement("button");
-  choose.type="button";
-  choose.className="choose-btn";
-  choose.textContent="اختيار الحرفي";
+  const card=document.createElement("div");card.className="technician-card";card.id="technician-card-"+index;
+  const photo=document.createElement("img");photo.className="technician-photo";photo.src=tech.photo||PROFILE_IMAGES.technician;photo.alt=tech.name;
+  photo.onerror=function(){this.onerror=null;this.src=PROFILE_IMAGES.technician};
+  const info=document.createElement("div");info.className="technician-info";
+  const name=document.createElement("h3");name.textContent=tech.name;
+  const zone=document.createElement("p");zone.textContent="📍 "+tech.zone;
+  const specialty=document.createElement("p");specialty.textContent="🔧 "+tech.service;
+  const verified=document.createElement("p");verified.className="verified";verified.textContent="✓ حرفي مسجل في SOS SERVICES";
+  const choose=document.createElement("button");choose.type="button";choose.className="choose-btn";choose.textContent="اختيار الحرفي";
   choose.onclick=()=>chooseTechnician(tech,index);
-
-  if(tech.age)info.append(name,zone,age,specialty,verified,choose);
+  if(tech.age){const age=document.createElement("p");age.textContent="🎂 السن: "+tech.age+" سنة";info.append(name,zone,age,specialty,verified,choose)}
   else info.append(name,zone,specialty,verified,choose);
-
-  card.append(photo,info);
-  list.appendChild(card);
+  card.append(photo,info);list.appendChild(card);
  });
  area.scrollIntoView({behavior:"smooth",block:"start"});
 }
-
 function chooseTechnician(tech,index){
  selectedTechnician=tech;
- document.querySelectorAll(".technician-card").forEach(c=>c.classList.remove("selected"));
+ document.querySelectorAll("#techniciansArea .technician-card").forEach(c=>c.classList.remove("selected"));
  document.getElementById("technician-card-"+index).classList.add("selected");
- document.getElementById("selectedTechnicianInfo").textContent=
-  tech.name+" - "+tech.service+" - "+tech.zone;
+ document.getElementById("selectedTechnicianInfo").textContent=tech.name+" - "+tech.service+" - "+tech.zone;
  technicianMessage=createRequestMessage();
  document.getElementById("selectedArea").style.display="block";
  document.getElementById("sendAdminBtn").disabled=true;
  document.getElementById("selectedArea").scrollIntoView({behavior:"smooth",block:"start"});
 }
-
 function sendToTechnician(){
  if(!selectedTechnician||!currentRequest)return;
  technicianMessage=createRequestMessage();
@@ -759,13 +602,11 @@ function sendToTechnician(){
  document.getElementById("sendAdminBtn").disabled=false;
  showStatus("requestStatus","تحل واتساب برسالة الحرفي. ضغط على إرسال داخل واتساب، ومن بعد رجع للموقع واضغط على إرسال نسخة للإدارة.","success");
 }
-
 function sendToAdmin(){
  if(!selectedTechnician||!currentRequest)return;
  openWhatsApp(WHATSAPP_NUMBER,technicianMessage);
  showStatus("requestStatus","تحلات رسالة الإدارة. ضغط على إرسال داخل واتساب باش توصل نسخة الطلب.","success");
 }
-
 document.getElementById("requestForm").addEventListener("submit",function(e){
  e.preventDefault();
  const name=document.getElementById("name").value.trim();
@@ -773,43 +614,146 @@ document.getElementById("requestForm").addEventListener("submit",function(e){
  const service=document.getElementById("serviceSelect").value;
  const problem=document.querySelector('input[name="problem"]:checked')?.value;
  const address=document.getElementById("address").value.trim();
-
- if(!service){
-  showStatus("requestStatus","المرجو الرجوع واختيار الخدمة من بطاقات الخدمات.","error");
-  return;
- }
- if(!problem){
-  showStatus("requestStatus","المرجو اختيار نوع الطلب.","error");
-  return;
- }
- if(!address){
-  showStatus("requestStatus","المرجو كتابة الحي الذي تسكن فيه.","error");
-  return;
- }
+ if(!service){showStatus("requestStatus","المرجو الرجوع واختيار الخدمة من بطاقات الخدمات.","error");return}
+ if(!problem){showStatus("requestStatus","المرجو اختيار نوع الطلب.","error");return}
+ if(!address){showStatus("requestStatus","المرجو كتابة الحي الذي تسكن فيه.","error");return}
  currentRequest={name,phone,service,problem,address};
- selectedTechnician=null;
- technicianMessage="";
+ selectedTechnician=null;technicianMessage="";
  showStatus("requestStatus","تم تسجيل المعلومات. اختار التقني المناسب من اللائحة.","success");
  displayTechnicians(service);
 });
 
-// تسجيل الحرفيين
+/* طلب نقل البضائع */
+function openTransportRequest(){
+ document.getElementById("transportRequestForm").reset();
+ document.getElementById("transportDriversArea").style.display="none";
+ document.getElementById("transportDriversList").innerHTML="";
+ document.getElementById("transportRequestStatus").className="form-status";
+ currentTransportRequest=null;selectedTransportDriver=null;
+ showPage("transportRequest");
+}
+function transportRequestMessage(){
+ return `🚚 *طلب نقل بضائع جديد - SOS SERVICES*
+
+👤 اسم الزبون: ${currentTransportRequest.name}
+
+📞 رقم الهاتف: ${currentTransportRequest.phone}
+
+📍 منطقة الزبون: ${currentTransportRequest.zone}
+
+🚛 نوع وسيلة النقل: ${currentTransportRequest.vehicle}
+
+🧑‍✈️ السائق المختار: ${selectedTransportDriver.name}
+
+SOS SERVICES`;
+}
+document.getElementById("transportRequestForm").addEventListener("submit",function(e){
+ e.preventDefault();
+ const name=document.getElementById("transportCustomerName").value.trim();
+ const phone=document.getElementById("transportCustomerPhone").value.trim();
+ const zone=document.getElementById("transportCustomerZone").value.trim();
+ const vehicle=document.querySelector('input[name="vehicleType"]:checked')?.value;
+ if(!vehicle){showStatus("transportRequestStatus","اختار نوع وسيلة النقل.","error");return}
+ currentTransportRequest={name,phone,zone,vehicle};
+ selectedTransportDriver=null;
+ const area=document.getElementById("transportDriversArea");
+ const list=document.getElementById("transportDriversList");
+ list.innerHTML="";
+ const matching=TRANSPORT_DRIVERS.filter(d=>d.vehicle===vehicle);
+ area.style.display="block";
+ if(!matching.length){
+  list.innerHTML='<div class="empty-technicians">ما كاين حتى سائق مسجل حالياً فهاد النوع. تقدر ترجع من بعد أو تسجل معنا كسائق.</div>';
+  showStatus("transportRequestStatus","ما لقيناش سائق مسجل بهاد النوع حالياً.","error");
+  area.scrollIntoView({behavior:"smooth"});return;
+ }
+ matching.forEach(driver=>{
+  const card=document.createElement("div");card.className="result-card";
+  const head=document.createElement("div");head.className="cafe-worker-head";
+  const photo=document.createElement("img");photo.className="cafe-worker-photo";photo.src=driver.photo||PROFILE_IMAGES.technician;photo.alt=driver.name;
+  photo.onerror=function(){this.onerror=null;this.src=PROFILE_IMAGES.technician};
+  const info=document.createElement("div");info.className="cafe-worker-info";
+  const title=document.createElement("h3");title.textContent=driver.name;
+  const type=document.createElement("p");type.textContent="🚛 التخصص: "+driver.vehicle;
+  const place=document.createElement("p");place.textContent="📍 المنطقة: "+driver.zone;
+  info.append(title,type,place);head.append(photo,info);
+  const btn=document.createElement("button");btn.className="action-btn";btn.textContent="إرسال طلب النقل للسائق";
+  btn.onclick=()=>{
+   selectedTransportDriver=driver;
+   openWhatsApp(driver.phone,transportRequestMessage());
+   showStatus("transportRequestStatus","تحل واتساب برسالة الطلب للسائق. ضغط على إرسال داخل واتساب باش يوصل الطلب.","success");
+  };
+  card.append(head,btn);list.appendChild(card);
+ });
+ showStatus("transportRequestStatus","اختار السائق المناسب من اللائحة.","success");
+ area.scrollIntoView({behavior:"smooth",block:"start"});
+});
+
+/* معاينة صورة السيلفي */
+document.getElementById("driverSelfie").addEventListener("change",function(){
+ const file=this.files&&this.files[0];
+ const preview=document.getElementById("driverPhotoPreview");
+ if(!file){preview.style.display="none";return}
+ if(!file.type.startsWith("image/")){alert("اختار صورة صالحة.");this.value="";preview.style.display="none";return}
+ if(file.size>8*1024*1024){alert("الصورة كبيرة بزاف. اختار صورة أقل من 8 ميغابايت.");this.value="";preview.style.display="none";return}
+ preview.src=URL.createObjectURL(file);preview.style.display="block";
+});
+
+/* تسجيل سائق نقل البضائع مع مشاركة السيلفي */
+document.getElementById("transportDriverForm").addEventListener("submit",async function(e){
+ e.preventDefault();
+ const name=document.getElementById("driverName").value.trim();
+ const phone=document.getElementById("driverPhone").value.trim();
+ const vehicle=document.querySelector('input[name="driverVehicle"]:checked')?.value;
+ const zone=document.getElementById("driverZone").value;
+ const photo=document.getElementById("driverSelfie").files[0];
+ if(!vehicle){showStatus("driverRegisterStatus","اختار التخصص ديالك.","error");return}
+ if(!photo){showStatus("driverRegisterStatus","المرجو اختيار صورة سيلفي ديال الوجه.","error");return}
+ const message=`🚚 *طلب تسجيل سائق نقل بضائع جديد - SOS SERVICES*
+
+👤 الاسم الكامل: ${name}
+
+📞 رقم الهاتف: ${phone}
+
+🚛 التخصص: ${vehicle}
+
+📍 المنطقة: ${zone}
+
+📸 صورة السيلفي مرفقة مع طلب التسجيل.
+
+✅ التسجيل مجاني 100%.
+المرجو مراجعة الطلب وإضافته بعد الموافقة.`;
+
+ const button=document.getElementById("driverRegisterButton");
+ button.disabled=true;
+ try{
+  const shareFile=new File([photo],photo.name||"driver-selfie.jpg",{type:photo.type||"image/jpeg"});
+  if(navigator.share && navigator.canShare && navigator.canShare({files:[shareFile]})){
+   await navigator.share({title:"طلب تسجيل سائق - SOS SERVICES",text:message,files:[shareFile]});
+   showStatus("driverRegisterStatus","تفتحات نافذة المشاركة. اختار WhatsApp ثم محادثة إدارة SOS SERVICES واضغط إرسال. التسجيل ما كيوصلش حتى تأكد الإرسال.","success");
+  }else{
+   openWhatsApp(WHATSAPP_NUMBER,message+"\n\n⚠️ خاصك ترجع للموقع وترسل صورة السيلفي للإدارة فواتساب كمرفق.");
+   showStatus("driverRegisterStatus","المتصفح ما كيدعمش إرسال الصورة مباشرة. تحل واتساب بالرسالة؛ أرفق صورة السيلفي يدوياً ثم أرسلها للإدارة.","success");
+  }
+ }catch(error){
+  if(error.name!=="AbortError"){
+   openWhatsApp(WHATSAPP_NUMBER,message+"\n\n⚠️ المرجو إرفاق صورة السيلفي يدوياً في واتساب.");
+   showStatus("driverRegisterStatus","ما قدرناش نشارك الصورة تلقائياً. أرفق صورة السيلفي يدوياً في محادثة الإدارة بواتساب.","error");
+  }else{
+   showStatus("driverRegisterStatus","تم إلغاء المشاركة. ما توصل حتى طلب للإدارة.","error");
+  }
+ }
+ button.disabled=false;
+});
+
+/* تسجيل الحرفيين */
 document.getElementById("proForm").addEventListener("submit",function(e){
  e.preventDefault();
  const name=document.getElementById("proName").value.trim();
  const phone=document.getElementById("proPhone").value.trim();
  const specialties=Array.from(document.querySelectorAll('input[name="proService"]:checked')).map(x=>x.value);
  const region=document.querySelector('input[name="proZone"]:checked')?.value;
-
- if(!specialties.length){
-  showStatus("proStatus","المرجو اختيار تخصص واحد على الأقل.","error");
-  return;
- }
- if(!region){
-  showStatus("proStatus","المرجو اختيار المنطقة.","error");
-  return;
- }
-
+ if(!specialties.length){showStatus("proStatus","المرجو اختيار تخصص واحد على الأقل.","error");return}
+ if(!region){showStatus("proStatus","المرجو اختيار المنطقة.","error");return}
  const message=`👷 *طلب تسجيل حرفي جديد - SOS SERVICES*
 
 👤 الاسم الكامل: ${name}
@@ -823,12 +767,11 @@ ${specialties.map(x=>"• "+x).join("\n")}
 
 ✅ التسجيل مجاني 100%.
 طلب انضمام إلى شبكة SOS SERVICES.`;
-
  openWhatsApp(WHATSAPP_NUMBER,message);
  showStatus("proStatus","تحلات رسالة التسجيل في واتساب. ضغط على إرسال باش يوصل طلبك للإدارة، ومرجو انتظار قبول طلب الانضمام.","success");
 });
 
-// تسجيل السمسارة
+/* تسجيل السمسارة */
 document.getElementById("brokerForm").addEventListener("submit",function(e){
  e.preventDefault();
  const name=document.getElementById("brokerName").value.trim();
@@ -836,12 +779,7 @@ document.getElementById("brokerForm").addEventListener("submit",function(e){
  const types=Array.from(document.querySelectorAll('input[name="brokerType"]:checked')).map(x=>x.value);
  const zone=document.getElementById("brokerZone").value;
  const description=document.getElementById("brokerDescription").value.trim();
-
- if(!types.length){
-  showStatus("brokerStatus","المرجو اختيار نوع نشاط واحد على الأقل.","error");
-  return;
- }
-
+ if(!types.length){showStatus("brokerStatus","المرجو اختيار نوع نشاط واحد على الأقل.","error");return}
  const message=`🏠 *طلب تسجيل سمسار جديد - SOS SERVICES*
 
 👤 الاسم الكامل: ${name}
@@ -856,45 +794,28 @@ ${types.map(x=>"• "+x).join("\n")}
 📝 معلومات إضافية: ${description||"لا توجد"}
 
 ✅ التسجيل مجاني 100%.`;
-
  openWhatsApp(WHATSAPP_NUMBER,message);
  showStatus("brokerStatus","تحلات رسالة التسجيل في واتساب. ضغط على إرسال باش يوصل طلبك للإدارة. من بعد مراجعة الطلب يمكن إضافة حسابك للائحة السمسارة.","success");
 });
 
-// البحث عن السمسارة
+/* البحث عن السمسارة */
 function searchBrokers(){
  const type=document.getElementById("brokerSearchType").value;
  const zone=document.getElementById("brokerSearchZone").value;
- const results=document.getElementById("brokerResults");
- results.innerHTML="";
-
- const found=BROKERS.filter(b=>
-  (!type||(b.types||[]).includes(type))&&
-  (!zone||b.zone===zone||b.zone==="آسفي والنواحي")
- );
-
- if(!found.length){
-  results.innerHTML='<div class="empty-technicians">ما كاين حتى سمسار مسجل حالياً بهاد المواصفات. تقدر ترجع من بعد أو تسجل معنا.</div>';
-  return;
- }
-
+ const results=document.getElementById("brokerResults");results.innerHTML="";
+ const found=BROKERS.filter(b=>(!type||(b.types||[]).includes(type))&&(!zone||b.zone===zone||b.zone==="آسفي والنواحي"));
+ if(!found.length){results.innerHTML='<div class="empty-technicians">ما كاين حتى سمسار مسجل حالياً بهاد المواصفات. تقدر ترجع من بعد أو تسجل معنا.</div>';return}
  found.forEach(b=>{
-  const card=document.createElement("div");
-  card.className="result-card";
-  const title=document.createElement("h3");
-  title.textContent=b.name;
-  const details=document.createElement("p");
-  details.textContent="النشاط: "+(b.types||[]).join("، ")+" | المنطقة: "+b.zone;
-  const btn=document.createElement("button");
-  btn.className="action-btn";
-  btn.textContent="تواصل عبر WhatsApp";
+  const card=document.createElement("div");card.className="result-card";
+  const title=document.createElement("h3");title.textContent=b.name;
+  const details=document.createElement("p");details.textContent="النشاط: "+(b.types||[]).join("، ")+" | المنطقة: "+b.zone;
+  const btn=document.createElement("button");btn.className="action-btn";btn.textContent="تواصل عبر WhatsApp";
   btn.onclick=()=>openWhatsApp(b.phone,"السلام عليكم، تواصلت معك عبر SOS SERVICES بخصوص خدماتك.");
-  card.append(title,details,btn);
-  results.appendChild(card);
+  card.append(title,details,btn);results.appendChild(card);
  });
 }
 
-// تسجيل عمال المقاهي
+/* تسجيل عمال المقاهي */
 document.getElementById("cafeForm").addEventListener("submit",function(e){
  e.preventDefault();
  const name=document.getElementById("cafeName").value.trim();
@@ -902,12 +823,7 @@ document.getElementById("cafeForm").addEventListener("submit",function(e){
  const jobs=Array.from(document.querySelectorAll('input[name="cafeJob"]:checked')).map(x=>x.value);
  const zone=document.getElementById("cafeZone").value;
  const experience=document.getElementById("cafeExperience").value;
-
- if(!jobs.length){
-  showStatus("cafeStatus","المرجو اختيار نوع عمل واحد على الأقل.","error");
-  return;
- }
-
+ if(!jobs.length){showStatus("cafeStatus","المرجو اختيار نوع عمل واحد على الأقل.","error");return}
  const message=`☕ *طلب تسجيل عامل مقهى جديد - SOS SERVICES*
 
 👤 الاسم الكامل: ${name}
@@ -922,80 +838,41 @@ ${jobs.map(x=>"• "+x).join("\n")}
 🧰 التجربة المهنية: ${experience}
 
 ✅ التسجيل مجاني 100%.`;
-
  openWhatsApp(WHATSAPP_NUMBER,message);
  showStatus("cafeStatus","تحلات رسالة التسجيل في واتساب. ضغط على إرسال باش يوصل طلبك للإدارة. من بعد مراجعة الطلب يمكن إضافة حسابك للائحة العمال.","success");
 });
 
-// البحث عن عمال المقاهي مع الصور
+/* البحث عن عمال المقاهي مع الصور */
 function searchCafeWorkers(){
  const job=document.getElementById("cafeSearchJob").value;
  const zone=document.getElementById("cafeSearchZone").value;
- const results=document.getElementById("cafeResults");
- results.innerHTML="";
-
- const found=CAFE_WORKERS.filter(w=>
-  (!job||(w.jobs||[]).includes(job))&&
-  (!zone||w.zone===zone||w.zone==="آسفي والنواحي")
- );
-
- if(!found.length){
-  results.innerHTML='<div class="empty-technicians">ما كاين حتى عامل مقهى مسجل حالياً بهاد المواصفات. تقدر ترجع من بعد أو تسجل معنا.</div>';
-  return;
- }
-
+ const results=document.getElementById("cafeResults");results.innerHTML="";
+ const found=CAFE_WORKERS.filter(w=>(!job||(w.jobs||[]).includes(job))&&(!zone||w.zone===zone||w.zone==="آسفي والنواحي"));
+ if(!found.length){results.innerHTML='<div class="empty-technicians">ما كاين حتى عامل مقهى مسجل حالياً بهاد المواصفات. تقدر ترجع من بعد أو تسجل معنا.</div>';return}
  found.forEach(w=>{
-  const card=document.createElement("div");
-  card.className="result-card";
-
-  const head=document.createElement("div");
-  head.className="cafe-worker-head";
-
-  const photo=document.createElement("img");
-  photo.className="cafe-worker-photo";
-  photo.src=w.photo||PROFILE_IMAGES.cafeWorker;
-  photo.alt=w.name;
-  photo.onerror=function(){
-   this.onerror=null;
-   this.src=PROFILE_IMAGES.cafeWorker;
-  };
-
-  const info=document.createElement("div");
-  info.className="cafe-worker-info";
-
-  const title=document.createElement("h3");
-  title.textContent=w.name;
-
-  const specialty=document.createElement("p");
-  specialty.textContent="💼 العمل: "+(w.jobs||[]).join("، ");
-
-  const zoneInfo=document.createElement("p");
-  zoneInfo.textContent="📍 المنطقة: "+w.zone;
-
-  const experience=document.createElement("p");
-  experience.textContent="🧰 التجربة: "+(w.experience||"غير محددة");
-
-  info.append(title,specialty,zoneInfo,experience);
-  head.append(photo,info);
-
-  const btn=document.createElement("button");
-  btn.className="action-btn";
-  btn.textContent="تواصل عبر WhatsApp";
+  const card=document.createElement("div");card.className="result-card";
+  const head=document.createElement("div");head.className="cafe-worker-head";
+  const photo=document.createElement("img");photo.className="cafe-worker-photo";photo.src=w.photo||PROFILE_IMAGES.cafeWorker;photo.alt=w.name;
+  photo.onerror=function(){this.onerror=null;this.src=PROFILE_IMAGES.cafeWorker};
+  const info=document.createElement("div");info.className="cafe-worker-info";
+  const title=document.createElement("h3");title.textContent=w.name;
+  const specialty=document.createElement("p");specialty.textContent="💼 العمل: "+(w.jobs||[]).join("، ");
+  const zoneInfo=document.createElement("p");zoneInfo.textContent="📍 المنطقة: "+w.zone;
+  const experience=document.createElement("p");experience.textContent="🧰 التجربة: "+(w.experience||"غير محددة");
+  info.append(title,specialty,zoneInfo,experience);head.append(photo,info);
+  const btn=document.createElement("button");btn.className="action-btn";btn.textContent="تواصل عبر WhatsApp";
   btn.onclick=()=>openWhatsApp(w.phone,"السلام عليكم، تواصلت معك عبر SOS SERVICES بخصوص فرصة عمل.");
-
-  card.append(head,btn);
-  results.appendChild(card);
+  card.append(head,btn);results.appendChild(card);
  });
 }
 
-// الشكايات
+/* الشكايات */
 document.getElementById("complaintForm").addEventListener("submit",function(e){
  e.preventDefault();
  const name=document.getElementById("complaintName").value.trim();
  const phone=document.getElementById("complaintPhone").value.trim();
  const artisan=document.getElementById("complaintPro").value.trim();
  const details=document.getElementById("complaintDetails").value.trim();
-
  const message=`⚠️ *شكاية جديدة - SOS SERVICES*
 
 👤 اسم الزبون: ${name}
@@ -1010,12 +887,10 @@ ${details}
 المرجو مراجعة هذه الشكاية واتخاذ الإجراء المناسب.
 
 SOS SERVICES`;
-
  openWhatsApp(WHATSAPP_NUMBER,message);
  showStatus("complaintStatus","تحلات رسالة الشكاية في واتساب. ضغط على إرسال باش توصل للإدارة.","success");
 });
 
-// تشغيل الموقع
 buildServiceCards();
 buildProServices();
 </script>
