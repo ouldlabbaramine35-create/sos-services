@@ -72,7 +72,24 @@ header{background:radial-gradient(circle at top left,rgba(229,9,20,.22),transpar
 .welcome-card h2{font-size:21px;margin-bottom:10px}
 .welcome-card p{color:var(--muted);font-size:14px}
 .welcome-highlight{color:#ff4d57!important;font-weight:700;margin-top:8px}
-.background-showcase{margin-top:22px;width:100%;min-height:300px;border-radius:22px;background:linear-gradient(#0005,#0008),url("back-round.jpg") center/cover no-repeat;border:1px solid var(--border)}
+
+/* فيديو الواجهة الرئيسية */
+.background-showcase{
+ margin-top:22px;
+ width:100%;
+ aspect-ratio:1 / 1;
+ border-radius:22px;
+ overflow:hidden;
+ border:1px solid var(--border);
+ background:#000;
+}
+.background-showcase video{
+ width:100%;
+ height:100%;
+ display:block;
+ object-fit:cover;
+ border-radius:22px;
+}
 
 .section-title{font-size:21px;margin:10px 0 18px}
 .services{display:grid;grid-template-columns:1fr 1fr;gap:14px}
@@ -195,7 +212,12 @@ footer strong{color:var(--red)}
   <p>هدفنا هو تقريب الخدمات المهنية منكم وتسهيل العثور على المعلم المناسب دون عناء البحث.</p>
   <p class="welcome-highlight">نحن رهن إشارتكم 24 ساعة على 24 و7 أيام على 7.</p>
  </div>
- <div class="background-showcase"></div>
+
+ <div class="background-showcase">
+  <video autoplay muted loop playsinline preload="metadata">
+   <source src="80018454_1798232679241952.mp4" type="video/mp4">
+  </video>
+ </div>
 </section>
 
 <section class="page" id="services">
