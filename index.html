@@ -1,7 +1,7 @@
 <!DOCTYPE html>  <html lang="ar" dir="rtl">  
 <head>  
 <meta charset="UTF-8">  
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">  
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">  
 <meta name="theme-color" content="#090b10">  
 <title>SOS SERVICES</title>  
 <link rel="preconnect" href="https://fonts.googleapis.com">  
@@ -19,15 +19,30 @@
  --text:#f5f7fb;  
  --muted:#9aa4b8;  
 }  
-*{box-sizing:border-box;margin:0;padding:0}  
+*{
+ box-sizing:border-box;margin:0;padding:0;
+ -webkit-user-select:none;
+ -moz-user-select:none;
+ -ms-user-select:none;
+ user-select:none;
+ -webkit-touch-callout:none;
+}  
 body{  
  font-family:'Cairo',sans-serif;  
  background:radial-gradient(circle at 50% -5%,rgba(229,9,20,.24),transparent 48%),radial-gradient(circle at 12% 20%,rgba(29,140,248,.12),transparent 40%),var(--bg);  
  color:var(--text);  
  padding-bottom:98px;  
  min-height:100vh;  
+ touch-action:pan-y;  
 }  
-button,input,select,textarea{font-family:inherit}  
+button,input,select,textarea{font-family:inherit}
+input,textarea{
+ -webkit-user-select:text;
+ -moz-user-select:text;
+ -ms-user-select:text;
+ user-select:text;
+ -webkit-touch-callout:default;
+}  
   
 header{  
  position:relative;  
@@ -544,8 +559,8 @@ footer strong{color:var(--red2)}
   <input id="complaintName" required maxlength="100" placeholder="اسمك الكامل">  
   <label for="complaintPhone">رقم هاتفك</label>
   <input id="complaintPhone" type="tel" required maxlength="25" placeholder="رقم هاتفك">
-  <label for="complaintPhone">رقم هاتف الحرفي المتسبب في المشكل</label>
-  <input id="complaintPhone" type="tel" required maxlength="25" placeholder="رقم هاتف الحرفي">  
+  <label for="complaintProPhone">رقم هاتف الحرفي المتسبب في المشكل</label>
+  <input id="complaintProPhone" type="tel" required maxlength="25" placeholder="رقم هاتف الحرفي">  
   <label for="complaintPro">اسم الحرفي</label>  
   <input id="complaintPro" required maxlength="100" placeholder="اسم الحرفي">  
   <label for="complaintDetails">شرح تفاصيل الشكاية</label>  
@@ -1100,6 +1115,25 @@ document.getElementById("complaintForm").addEventListener("submit",function(e){
  openWhatsApp(ADMIN_CHANNEL,message);  
  showStatus("complaintStatus","تحلات رسالة الشكاية في واتساب. ضغط على إرسال باش توصل للإدارة.","success");  
 });  
+  
+(function blockZoomAndCopy(){
+ const isEditable=el=>el&&el.closest&&(el.closest("input,textarea"));
+ document.addEventListener("copy",e=>{if(!isEditable(e.target))e.preventDefault();});
+ document.addEventListener("cut",e=>{if(!isEditable(e.target))e.preventDefault();});
+ document.addEventListener("contextmenu",e=>{if(!isEditable(e.target))e.preventDefault();});
+ document.addEventListener("selectstart",e=>{if(!isEditable(e.target))e.preventDefault();});
+ document.addEventListener("gesturestart",e=>e.preventDefault(),{passive:false});
+ document.addEventListener("gesturechange",e=>e.preventDefault(),{passive:false});
+ document.addEventListener("gestureend",e=>e.preventDefault(),{passive:false});
+ document.addEventListener("touchmove",e=>{if(e.touches&&e.touches.length>1)e.preventDefault();},{passive:false});
+ let lastTouchEnd=0;
+ document.addEventListener("touchend",e=>{
+  const now=Date.now();
+  if(now-lastTouchEnd<=300&&!isEditable(e.target))e.preventDefault();
+  lastTouchEnd=now;
+ },{passive:false});
+ document.addEventListener("wheel",e=>{if(e.ctrlKey)e.preventDefault();},{passive:false});
+})();
   
 (function initManifest(){  
  try{  
