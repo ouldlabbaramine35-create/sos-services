@@ -344,7 +344,7 @@ footer strong{color:var(--red2)}
  </div>  
 </section>  <section class="page" id="services">  
  <button class="back-btn" onclick="goBack()">← الرجوع للقائمة السابقة</button>  
- <h2 class="section-title">خدماتنا المتوفرة </h2>  
+ <h2 class="section-title">خدماتنا المتوفرة 🛠️</h2>  
  <div class="search-box">  
   <input id="serviceSearchInput" type="search" placeholder="ابحث عن خدمة... مثلاً: كهرباء، صباغة، نقل، سمسار">  
  </div>  
@@ -353,7 +353,7 @@ footer strong{color:var(--red2)}
 </section>  <section class="page sub-page" id="request">  
  <button class="back-btn" onclick="goBack()">← الرجوع للقائمة السابقة</button>  
  <div class="badge-pill" id="requestServiceBadge">استمارة مخصصة</div>  
- <h2 class="page-title" id="requestPageTitle"> طلب الخدمة</h2>  
+ <h2 class="page-title" id="requestPageTitle">📝 طلب الخدمة</h2>  
  <p class="page-sub" id="requestPageSub">عمر المعلومات التالية باش نعرضو عليك الحرفيين المختصين فهاد الخدمة.</p>  
  <div class="notice">من بعد الضغط على «ابحث عن تقني»، غادي يبانوا ليك الحرفيين المختصين. اختار الحرفي المناسب باش تكمل الطلب.</div>  
  <form id="requestForm">  
@@ -447,7 +447,7 @@ footer strong{color:var(--red2)}
 </section>  <section class="page sub-page" id="pro">  
  <button class="back-btn" onclick="goBack()">← الرجوع للقائمة السابقة</button>  
  <div class="badge-pill" id="proBadge">تسجيل مهني — حرفة</div>  
- <h2 class="page-title" id="proTitle"> تسجيل الحرفيين</h2>  
+ <h2 class="page-title" id="proTitle">👷 تسجيل الحرفيين</h2>  
  <p class="page-sub" id="proSub">سجل معنا باش تقرب من الزبائن وتوصلك طلبات الخدمات حسب المنطقة والتخصص ديالك.</p>  
  <div class="notice">التسجيل مجاني 100%. طلب الانضمام كيوصل مباشرة لإدارة SOS SERVICES.</div>  
  <form id="proForm">  
@@ -480,9 +480,9 @@ footer strong{color:var(--red2)}
   <input id="brokerPhone" type="tel" required maxlength="25" placeholder="رقم الهاتف">  
   <label>نوع النشاط</label>  
   <div class="zones-grid">  
-   <label class="zone-option"><input type="checkbox" name="brokerType" value="سمسار عقارات">  سمسار عقارات</label>  
-   <label class="zone-option"><input type="checkbox" name="brokerType" value="سمسار سيارات">  سمسار سيارات</label>  
-   <label class="zone-option"><input type="checkbox" name="brokerType" value="أراضي ومحلات تجارية">  أراضي ومحلات تجارية</label>  
+   <label class="zone-option"><input type="checkbox" name="brokerType" value="سمسار عقارات"> 🏠 سمسار عقارات</label>  
+   <label class="zone-option"><input type="checkbox" name="brokerType" value="سمسار سيارات"> 🚗 سمسار سيارات</label>  
+   <label class="zone-option"><input type="checkbox" name="brokerType" value="أراضي ومحلات تجارية"> 🏢 أراضي ومحلات تجارية</label>  
   </div>  
   <label for="brokerZone">المنطقة</label>  
   <select id="brokerZone" required>  
@@ -521,10 +521,10 @@ footer strong{color:var(--red2)}
   <input id="cafePhone" type="tel" required maxlength="25" placeholder="رقم الهاتف">  
   <label>نوع العمل المطلوب</label>  
   <div class="zones-grid">  
-   <label class="zone-option"><input type="checkbox" name="cafeJob" value="سرباي">  سرباي</label>  
-   <label class="zone-option"><input type="checkbox" name="cafeJob" value="بارمان">  بارمان</label>  
-   <label class="zone-option"><input type="checkbox" name="cafeJob" value="مساعد مقهى">  مساعد مقهى</label>  
-   <label class="zone-option"><input type="checkbox" name="cafeJob" value="عامل مقهى">  عامل مقهى</label>  
+   <label class="zone-option"><input type="checkbox" name="cafeJob" value="سرباي"> ☕ سرباي</label>  
+   <label class="zone-option"><input type="checkbox" name="cafeJob" value="بارمان"> 🍹 بارمان</label>  
+   <label class="zone-option"><input type="checkbox" name="cafeJob" value="مساعد مقهى"> 🧑‍🍳 مساعد مقهى</label>  
+   <label class="zone-option"><input type="checkbox" name="cafeJob" value="عامل مقهى"> 👨‍🍳 عامل مقهى</label>  
   </div>  
   <label for="cafeZone">المنطقة</label>  
   <select id="cafeZone" required>  
@@ -642,25 +642,25 @@ const SERVICE_FORMS_CONFIG = {
 };  
   
 const CORE_SERVICES = [  
- {name:"الترصيص الصحي",description:"إصلاح وتركيب أنابيب الماء والتجهيزات الصحية.",key:"plumbing" 
- {name:"الكهرباء المنزلية",description:"تركيب وإصلاح الأعطال الكهربائية.",key:"electricity"
- {name:"الصباغة",description:"صباغة المنازل وتجديد الجدران.",key:"painting"
- {name:"كاميرات المراقبة",description:"تركيب وصيانة أنظمة المراقبة.",key:"cameras"
- {name:"نقاط الولوج Wi-Fi",description:"تركيب وتقوية أجهزة الإنترنت والويفي.",key:"wifi"
- {name:"التلفاز وملحقاته",description:"تركيب التلفاز واللاقط وملحقاته.",key:"tv",icon:
- {name:"الإنترفون والجرس",description:"تركيب وإصلاح أجهزة الاتصال والجرس.",key:"intercom"
- {name:"النوافذ الكهربائية",description:"تركيب وصيانة النوافذ والريدوات الكهربائية.",key:"shutters" 
- {name:"نقل البضائع",description:"خدمات نقل الأثاث والبضائع.",key:"transport"
- {name:"الجبص",description:"أعمال الجبص والديكور الداخلي.",key:"gypsum"
- {name:"البناء",description:"أعمال البناء والإصلاحات.",key:"construction"
- {name:"الرخام والزليج",description:"تركيب الرخام والزليج والتبليط.",key:"marbleZellige"
- {name:"النجارة",description:"أعمال النجارة وتركيب الأبواب والأثاث.",key:"carpentry"
- {name:"الحدادة",description:"أعمال الحدادة والأبواب والنوافذ الحديدية.",key:"blacksmith"
+ {name:"الترصيص الصحي",description:"إصلاح وتركيب أنابيب الماء والتجهيزات الصحية.",key:"plumbing",icon:"🚿"},  
+ {name:"الكهرباء المنزلية",description:"تركيب وإصلاح الأعطال الكهربائية.",key:"electricity",icon:"💡"},  
+ {name:"الصباغة",description:"صباغة المنازل وتجديد الجدران.",key:"painting",icon:"🎨"},  
+ {name:"كاميرات المراقبة",description:"تركيب وصيانة أنظمة المراقبة.",key:"cameras",icon:"📹"},  
+ {name:"نقاط الولوج Wi-Fi",description:"تركيب وتقوية أجهزة الإنترنت والويفي.",key:"wifi",icon:"📡"},  
+ {name:"التلفاز وملحقاته",description:"تركيب التلفاز واللاقط وملحقاته.",key:"tv",icon:"📺"},  
+ {name:"الإنترفون والجرس",description:"تركيب وإصلاح أجهزة الاتصال والجرس.",key:"intercom",icon:"🔔"},  
+ {name:"النوافذ الكهربائية",description:"تركيب وصيانة النوافذ والريدوات الكهربائية.",key:"shutters",icon:"🪟"},  
+ {name:"نقل البضائع",description:"خدمات نقل الأثاث والبضائع.",key:"transport",icon:"🚚"},  
+ {name:"الجبص",description:"أعمال الجبص والديكور الداخلي.",key:"gypsum",icon:"🏠"},  
+ {name:"البناء",description:"أعمال البناء والإصلاحات.",key:"construction",icon:"🧱"},  
+ {name:"الرخام والزليج",description:"تركيب الرخام والزليج والتبليط.",key:"marbleZellige",icon:"🪨"},  
+ {name:"النجارة",description:"أعمال النجارة وتركيب الأبواب والأثاث.",key:"carpentry",icon:"🪚"},  
+ {name:"الحدادة",description:"أعمال الحدادة والأبواب والنوافذ الحديدية.",key:"blacksmith",icon:"🔨"}  
 ];  
   
 const SPECIAL_SERVICES = [  
- {name:"السمسارة والعقارات والسيارات",description:"تواصل مع السمسارة المسجلين في SOS SERVICES.",key:"broker",page:"brokerSearch"},  
- {name:"عمال المقاهي",description:"البحث عن سرباي وبارمان وعمال المقاهي.",key:"cafe",page:"cafeSearch"}  
+ {name:"السمسارة والعقارات والسيارات",description:"تواصل مع السمسارة المسجلين في SOS SERVICES.",key:"broker",icon:"🏠",page:"brokerSearch"},  
+ {name:"عمال المقاهي",description:"البحث عن سرباي وبارمان وعمال المقاهي.",key:"cafe",icon:"☕",page:"cafeSearch"}  
 ];  
   
 const ALL_HOME_SERVICES = [...CORE_SERVICES,...SPECIAL_SERVICES];  
@@ -673,21 +673,21 @@ const PRO_SERVICE_OPTIONS = [
 ];  
   
 const TECHNICIANS = [  
- {name:"أمين ",phone:"212773780599",service:"الكهرباء المنزلية",zone:"جنوب آسفي",photo:"amine-profile.jpg"},  
- {name:"عادل ",phone:"212643263827",service:"الكهرباء المنزلية",zone:"جنوب آسفي",photo:"adil-profile.jpg"},  
- {name:"أمين ",phone:"212773780599",service:"كاميرات المراقبة",zone:"جنوب آسفي",photo:"amine-profile.jpg"},  
- {name:"أمين ",phone:"212773780599",service:"نقاط الولوج Wi-Fi",zone:"جنوب آسفي",photo:"amine-profile.jpg"},  
- {name:"أمين ",phone:"212773780599",service:"التلفاز وملحقاته",zone:"جنوب آسفي",photo:"amine-profile.jpg"},  
- {name:"أمين ",phone:"212773780599",service:"الإنترفون والجرس",zone:"جنوب آسفي",photo:"amine-profile.jpg"},  
- {name:"أمين ",phone:"212773780599",service:"النوافذ الكهربائية",zone:"جنوب آسفي",photo:"amine-profile.jpg"},  
- {name:"مصطفى ",phone:"212716701270",service:"البناء",zone:"جنوب آسفي",photo:"mostapha-profile.jpg"},  
- {name:"مصطفى ",phone:"212716701270",service:"الرخام والزليج",zone:"جنوب آسفي",photo:"mostapha-profile.jpg"},  
- {name:"توفيق ",phone:"212623325669",service:"الحدادة",zone:"وسط آسفي",photo:"toufik-profile.jpg"},  
+ {name:"أمين ولدالعبار",phone:"212773780599",service:"الكهرباء المنزلية",zone:"جنوب آسفي",photo:"amine-profile.jpg"},  
+ {name:"عادل العوادي",phone:"212643263827",service:"الكهرباء المنزلية",zone:"جنوب آسفي",photo:"adil-profile.jpg"},  
+ {name:"أمين ولدالعبار",phone:"212773780599",service:"كاميرات المراقبة",zone:"جنوب آسفي",photo:"amine-profile.jpg"},  
+ {name:"أمين ولدالعبار",phone:"212773780599",service:"نقاط الولوج Wi-Fi",zone:"جنوب آسفي",photo:"amine-profile.jpg"},  
+ {name:"أمين ولدالعبار",phone:"212773780599",service:"التلفاز وملحقاته",zone:"جنوب آسفي",photo:"amine-profile.jpg"},  
+ {name:"أمين ولدالعبار",phone:"212773780599",service:"الإنترفون والجرس",zone:"جنوب آسفي",photo:"amine-profile.jpg"},  
+ {name:"أمين ولدالعبار",phone:"212773780599",service:"النوافذ الكهربائية",zone:"جنوب آسفي",photo:"amine-profile.jpg"},  
+ {name:"مصطفى المودن",phone:"212716701270",service:"البناء",zone:"جنوب آسفي",photo:"mostapha-profile.jpg"},  
+ {name:"مصطفى المودن",phone:"212716701270",service:"الرخام والزليج",zone:"جنوب آسفي",photo:"mostapha-profile.jpg"},  
+ {name:"توفيق باسبوس",phone:"212623325669",service:"الحدادة",zone:"وسط آسفي",photo:"toufik-profile.jpg"},  
  {name:"عبدالله",phone:"212649919740",service:"الصباغة",zone:"جنوب آسفي",photo:"abdelah-profile.jpg"}  
 ];  
   
 const TRANSPORT_DRIVERS = [  
- {name:"ياسين ",phone:"212655377522",vehicle:"تريبورتور",zone:"وسط آسفي",photo:"yanis-profile.jpg"}  
+ {name:"يانيس ياسين",phone:"212655377522",vehicle:"تريبورتور",zone:"وسط آسفي",photo:"yanis-profile.jpg"}  
 ];  
   
 const BROKERS = [];  
@@ -808,7 +808,7 @@ function openProRegisterPage(){
  form.reset();  
  document.getElementById("proStatus").className="form-status";  
  document.getElementById("proBadge").textContent="تسجيل مهني — حرفة";  
- document.getElementById("proTitle").textContent=" تسجيل الحرفيين";  
+ document.getElementById("proTitle").textContent="👷 تسجيل الحرفيين";  
  renderProTradeFields([]);  
  showPage("pro");  
 }  
@@ -818,7 +818,7 @@ function openProRegisterForService(serviceName){
  form.reset();  
  document.getElementById("proStatus").className="form-status";  
  document.getElementById("proBadge").textContent="تسجيل مهني — "+serviceName;  
- document.getElementById("proTitle").textContent=" تسجيل حرفي: "+serviceName;  
+ document.getElementById("proTitle").textContent="👷 تسجيل حرفي: "+serviceName;  
  document.querySelectorAll('input[name="proService"]').forEach(input=>{input.checked=(input.value===serviceName);});  
  renderProTradeFields([serviceName]);  
  showPage("pro");  
@@ -892,7 +892,7 @@ function openServiceRequest(service){
  document.getElementById("requestForm").reset();  
  document.getElementById("serviceSelect").value=service;  
  document.getElementById("requestServiceBadge").textContent="استمارة "+service;  
- document.getElementById("requestPageTitle").textContent=" طلب خدمة: "+service;  
+ document.getElementById("requestPageTitle").textContent="📝 طلب خدمة: "+service;  
  document.getElementById("requestPageSub").textContent="عمر المعلومات التالية باش نعرضو عليك الحرفيين المختصين فـ "+service+".";  
  renderServiceCustomFields(service);  
  document.getElementById("techniciansArea").style.display="none";  
@@ -904,8 +904,8 @@ function openServiceRequest(service){
 }  
   
 function createRequestMessage(){  
- const extraLine=currentRequest.extraDetail?`\n تفاصيل إضافية: ${currentRequest.extraDetail}\n`:`\n`;  
- return ` *طلب خدمة جديد - SOS SERVICES*\n\n الاسم الكامل: ${currentRequest.name}\n\n رقم الزبون: ${currentRequest.phone}\n\n الخدمة المطلوبة: ${currentRequest.service}\n\n نوع الطلب: ${currentRequest.problem}\n\n الحي: ${currentRequest.address}${extraLine}\n الحرفي المختار: ${selectedTechnician.name}\n\nشكراً لكم.\nSOS SERVICES`;  
+ const extraLine=currentRequest.extraDetail?`\n📌 تفاصيل إضافية: ${currentRequest.extraDetail}\n`:`\n`;  
+ return `🛠️ *طلب خدمة جديد - SOS SERVICES*\n\n👤 الاسم الكامل: ${currentRequest.name}\n\n📞 رقم الزبون: ${currentRequest.phone}\n\n🔧 الخدمة المطلوبة: ${currentRequest.service}\n\n📋 نوع الطلب: ${currentRequest.problem}\n\n📍 الحي: ${currentRequest.address}${extraLine}\n👷 الحرفي المختار: ${selectedTechnician.name}\n\nشكراً لكم.\nSOS SERVICES`;  
 }  
   
 function displayTechnicians(service){  
@@ -926,8 +926,8 @@ function displayTechnicians(service){
   photo.onerror=function(){this.onerror=null;this.src=PROFILE_IMAGES.technician;};  
   const info=document.createElement("div");info.className="technician-info";  
   const name=document.createElement("h3");name.textContent=tech.name;  
-  const zone=document.createElement("p");zone.textContent="+tech.zone;  
-  const specialty=document.createElement("p");specialty.textContent="+tech.service;  
+  const zone=document.createElement("p");zone.textContent="📍 "+tech.zone;  
+  const specialty=document.createElement("p");specialty.textContent="🔧 "+tech.service;  
   const verified=document.createElement("p");verified.className="verified";verified.textContent="✓ حرفي مسجل في SOS SERVICES";  
   const choose=document.createElement("button");choose.type="button";choose.className="choose-btn";choose.textContent="اختيار الحرفي";choose.onclick=()=>chooseTechnician(tech,index);  
   info.append(name,zone,specialty,verified,choose);card.append(photo,info);list.appendChild(card);  
@@ -979,8 +979,8 @@ function openTransportRequest(){
 }  
   
 function transportRequestMessage(){  
- const cargoLine=currentTransportRequest.cargo?`\n نوع البضاعة: ${currentTransportRequest.cargo}\n`:`\n`;  
- return ` *طلب نقل بضائع جديد - SOS SERVICES*\n\n اسم الزبون: ${currentTransportRequest.name}\n\n رقم الهاتف: ${currentTransportRequest.phone}\n\n منطقة الزبون: ${currentTransportRequest.zone}${cargoLine}\n نوع وسيلة النقل: ${currentTransportRequest.vehicle}\n\n السائق المختار: ${selectedTransportDriver.name}\n\nSOS SERVICES`;  
+ const cargoLine=currentTransportRequest.cargo?`\n📦 نوع البضاعة: ${currentTransportRequest.cargo}\n`:`\n`;  
+ return `🚚 *طلب نقل بضائع جديد - SOS SERVICES*\n\n👤 اسم الزبون: ${currentTransportRequest.name}\n\n📞 رقم الهاتف: ${currentTransportRequest.phone}\n\n📍 منطقة الزبون: ${currentTransportRequest.zone}${cargoLine}\n🚛 نوع وسيلة النقل: ${currentTransportRequest.vehicle}\n\n🧑‍✈️ السائق المختار: ${selectedTransportDriver.name}\n\nSOS SERVICES`;  
 }  
   
 document.getElementById("transportRequestForm").addEventListener("submit",function(e){  
@@ -1009,8 +1009,8 @@ document.getElementById("transportRequestForm").addEventListener("submit",functi
   photo.onerror=function(){this.onerror=null;this.src=PROFILE_IMAGES.technician;};  
   const info=document.createElement("div");info.className="cafe-worker-info";  
   const title=document.createElement("h3");title.textContent=driver.name;  
-  const type=document.createElement("p");type.textContent=" التخصص: "+driver.vehicle;  
-  const place=document.createElement("p");place.textContent=" المنطقة: "+driver.zone;  
+  const type=document.createElement("p");type.textContent="🚛 التخصص: "+driver.vehicle;  
+  const place=document.createElement("p");place.textContent="📍 المنطقة: "+driver.zone;  
   info.append(title,type,place);head.append(photo,info);  
   const btn=document.createElement("button");btn.className="action-btn";btn.textContent="تواصل عبر WhatsApp";  
   btn.onclick=()=>{selectedTransportDriver=driver;openWhatsApp(driver.phone,transportRequestMessage());showStatus("transportRequestStatus","تحل واتساب برسالة الطلب للسائق. ضغط على إرسال داخل واتساب باش يوصل الطلب.","success");};  
@@ -1037,7 +1037,7 @@ document.getElementById("transportDriverForm").addEventListener("submit",async f
  const photo=document.getElementById("driverSelfie").files[0];  
  if(!vehicle){showStatus("driverRegisterStatus","اختار التخصص ديالك.","error");return;}  
  if(!photo){showStatus("driverRegisterStatus","المرجو اختيار صورة سيلفي ديال الوجه.","error");return;}  
- const message=` *طلب تسجيل سائق نقل بضائع جديد - SOS SERVICES*\n\n الاسم الكامل: ${name}\n\n رقم الهاتف: ${phone}\n\n التخصص: ${vehicle}\n\n المنطقة: ${zone}\n\n📸 صورة السيلفي مرفقة مع طلب التسجيل.\n\n✅ التسجيل مجاني 100%.\nالمرجو مراجعة الطلب وإضافته بعد الموافقة.`;  
+ const message=`🚚 *طلب تسجيل سائق نقل بضائع جديد - SOS SERVICES*\n\n👤 الاسم الكامل: ${name}\n\n📞 رقم الهاتف: ${phone}\n\n🚛 التخصص: ${vehicle}\n\n📍 المنطقة: ${zone}\n\n📸 صورة السيلفي مرفقة مع طلب التسجيل.\n\n✅ التسجيل مجاني 100%.\nالمرجو مراجعة الطلب وإضافته بعد الموافقة.`;  
  const button=document.getElementById("driverRegisterButton");button.disabled=true;  
  try{  
   const shareFile=new File([photo],photo.name||"driver-selfie.jpg",{type:photo.type||"image/jpeg"});  
@@ -1050,7 +1050,7 @@ document.getElementById("transportDriverForm").addEventListener("submit",async f
   }  
  }catch(error){  
   if(error.name!=="AbortError"){  
-   openWhatsApp(ADMIN_CHANNEL,message+"\n\n المرجو إرفاق صورة السيلفي يدوياً في واتساب.");  
+   openWhatsApp(ADMIN_CHANNEL,message+"\n\n⚠️ المرجو إرفاق صورة السيلفي يدوياً في واتساب.");  
    showStatus("driverRegisterStatus","أرفق صورة السيلفي يدوياً في محادثة الإدارة بواتساب.","error");  
   }else{showStatus("driverRegisterStatus","تم إلغاء المشاركة.","error");}  
  }  
@@ -1066,7 +1066,7 @@ document.getElementById("proForm").addEventListener("submit",function(e){
  const expNote=document.getElementById("proExperienceNote")?.value.trim()||"";  
  if(!specialties.length){showStatus("proStatus","المرجو اختيار تخصص واحد على الأقل.","error");return;}  
  if(!region){showStatus("proStatus","المرجو اختيار المنطقة.","error");return;}  
- const message=` *طلب تسجيل حرفي جديد - SOS SERVICES*\n\n الاسم الكامل: ${name}\n\n رقم WhatsApp: ${phone}\n\n التخصصات المهنية:\n${specialties.map(x=>"• "+x).join("\n")}\n\n الخبرة والمعدات: ${expNote||"غير مذكور"}\n\n المنطقة: ${region}\n\n✅ التسجيل مجاني 100%.\nطلب انضمام إلى شبكة SOS SERVICES.`;  
+ const message=`👷 *طلب تسجيل حرفي جديد - SOS SERVICES*\n\n👤 الاسم الكامل: ${name}\n\n📞 رقم WhatsApp: ${phone}\n\n🔧 التخصصات المهنية:\n${specialties.map(x=>"• "+x).join("\n")}\n\n🧰 الخبرة والمعدات: ${expNote||"غير مذكور"}\n\n📍 المنطقة: ${region}\n\n✅ التسجيل مجاني 100%.\nطلب انضمام إلى شبكة SOS SERVICES.`;  
  openWhatsApp(ADMIN_CHANNEL,message);  
  showStatus("proStatus","تحلات رسالة التسجيل في واتساب. ضغط على إرسال باش يوصل طلبك للإدارة.","success");  
 });  
@@ -1079,7 +1079,7 @@ document.getElementById("brokerForm").addEventListener("submit",function(e){
  const zone=document.getElementById("brokerZone").value;  
  const description=document.getElementById("brokerDescription").value.trim();  
  if(!types.length){showStatus("brokerStatus","المرجو اختيار نوع نشاط واحد على الأقل.","error");return;}  
- const message=` *طلب تسجيل سمسار جديد - SOS SERVICES*\n\n الاسم الكامل: ${name}\n\n رقم WhatsApp: ${phone}\n\n نوع النشاط:\n${types.map(x=>"• "+x).join("\n")}\n\n المنطقة: ${zone}\n\n معلومات إضافية: ${description||"لا توجد"}\n\n✅ التسجيل مجاني 100%.`;  
+ const message=`🏠 *طلب تسجيل سمسار جديد - SOS SERVICES*\n\n👤 الاسم الكامل: ${name}\n\n📞 رقم WhatsApp: ${phone}\n\n🔎 نوع النشاط:\n${types.map(x=>"• "+x).join("\n")}\n\n📍 المنطقة: ${zone}\n\n📝 معلومات إضافية: ${description||"لا توجد"}\n\n✅ التسجيل مجاني 100%.`;  
  openWhatsApp(ADMIN_CHANNEL,message);  
  showStatus("brokerStatus","تحلات رسالة التسجيل في واتساب. ضغط على إرسال باش يوصل طلبك للإدارة.","success");  
 });  
@@ -1109,7 +1109,7 @@ document.getElementById("cafeForm").addEventListener("submit",function(e){
  const zone=document.getElementById("cafeZone").value;  
  const experience=document.getElementById("cafeExperience").value;  
  if(!jobs.length){showStatus("cafeStatus","المرجو اختيار نوع عمل واحد على الأقل.","error");return;}  
- const message=`☕ *طلب تسجيل عامل مقهى جديد - SOS SERVICES*\n\n الاسم الكامل: ${name}\n\n رقم WhatsApp: ${phone}\n\n نوع العمل:\n${jobs.map(x=>"• "+x).join("\n")}\n\n المنطقة: ${zone}\n\n التجربة المهنية: ${experience}\n\n✅ التسجيل مجاني 100%.`;  
+ const message=`☕ *طلب تسجيل عامل مقهى جديد - SOS SERVICES*\n\n👤 الاسم الكامل: ${name}\n\n📞 رقم WhatsApp: ${phone}\n\n💼 نوع العمل:\n${jobs.map(x=>"• "+x).join("\n")}\n\n📍 المنطقة: ${zone}\n\n🧰 التجربة المهنية: ${experience}\n\n✅ التسجيل مجاني 100%.`;  
  openWhatsApp(ADMIN_CHANNEL,message);  
  showStatus("cafeStatus","تحلات رسالة التسجيل في واتساب. ضغط على إرسال باش يوصل طلبك للإدارة.","success");  
 });  
@@ -1128,9 +1128,9 @@ function searchCafeWorkers(){
   photo.onerror=function(){this.onerror=null;this.src=PROFILE_IMAGES.cafeWorker;};  
   const info=document.createElement("div");info.className="cafe-worker-info";  
   const title=document.createElement("h3");title.textContent=w.name;  
-  const specialty=document.createElement("p");specialty.textContent=" العمل: "+(w.jobs||[]).join("، ");  
-  const zoneInfo=document.createElement("p");zoneInfo.textContent=" المنطقة: "+w.zone;  
-  const experience=document.createElement("p");experience.textContent=" التجربة: "+(w.experience||"غير محددة");  
+  const specialty=document.createElement("p");specialty.textContent="💼 العمل: "+(w.jobs||[]).join("، ");  
+  const zoneInfo=document.createElement("p");zoneInfo.textContent="📍 المنطقة: "+w.zone;  
+  const experience=document.createElement("p");experience.textContent="🧰 التجربة: "+(w.experience||"غير محددة");  
   info.append(title,specialty,zoneInfo,experience);head.append(photo,info);  
   const btn=document.createElement("button");btn.className="action-btn";btn.textContent="تواصل عبر WhatsApp";  
   btn.onclick=()=>openWhatsApp(w.phone,"السلام عليكم، تواصلت معك عبر SOS SERVICES بخصوص فرصة عمل.");  
@@ -1144,7 +1144,7 @@ document.getElementById("complaintForm").addEventListener("submit",function(e){
  const phone=document.getElementById("complaintPhone").value.trim();  
  const artisan=document.getElementById("complaintPro").value.trim();  
  const details=document.getElementById("complaintDetails").value.trim();  
- const message=` *شكاية جديدة - SOS SERVICES*\n\n اسم الزبون: ${name}\n\n رقم الهاتف: ${phone}\n\n اسم الحرفي: ${artisan}\n\n تفاصيل الشكاية:\n${details}\n\nالمرجو مراجعة هذه الشكاية واتخاذ الإجراء المناسب.\n\nSOS SERVICES`;  
+ const message=`⚠️ *شكاية جديدة - SOS SERVICES*\n\n👤 اسم الزبون: ${name}\n\n📞 رقم الهاتف: ${phone}\n\n👷 اسم الحرفي: ${artisan}\n\n📝 تفاصيل الشكاية:\n${details}\n\nالمرجو مراجعة هذه الشكاية واتخاذ الإجراء المناسب.\n\nSOS SERVICES`;  
  openWhatsApp(ADMIN_CHANNEL,message);  
  showStatus("complaintStatus","تحلات رسالة الشكاية في واتساب. ضغط على إرسال باش توصل للإدارة.","success");  
 });  
