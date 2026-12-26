@@ -327,19 +327,23 @@ footer strong{color:var(--red2)}
   <h1>خدمات الصيانة والتركيب في منزلك</h1>  
   <p>مرحبا بكم في SOS SERVICES. نسعى دائماً لتسهيل وصولكم إلى الحرفيين المتخصصين، بخدمة احترافية وسرعة في التدخل وجودة في العمل.</p>  
   <div class="online">● متاحون 24/24 - 7/7</div>  
+ </div>  
+</header>  <main class="container">  <section class="page active" id="home">   
+  <p class="welcome-highlight">نحن رهن إشارتكم 24 ساعة على 24 و7 أيام على 7.</p>  
  </div>   <div class="app-pill-row">  
   <div class="app-kpi"><strong>16</strong><span>خدمة متوفرة</span></div>  
   <div class="app-kpi"><strong>24/7</strong><span>تغطية فورية</span></div>  
   <div class="app-kpi"><strong>100%</strong><span>بدون وسيط</span></div>  
  </div>   <div class="quick-actions">  
   <button class="quick-btn primary" onclick="showPage('services')">طلب خدمة الآن</button>  
-  <button class="quick-btn" onclick="showPage('pro')">تسجيل مهني</button>  
+  <button class="quick-btn" onclick="openProRegisterPage()">تسجيل مهني</button>  
  </div>   <div class="background-showcase">  
   <video autoplay muted loop playsinline preload="metadata">  
    <source src="80018454_1798232679241952.mp4" type="video/mp4">  
   </video>  
  </div>  
 </section>  <section class="page" id="services">  
+ <button class="back-btn" onclick="goBack()">← الرجوع للقائمة السابقة</button>  
  <h2 class="section-title">خدماتنا المتوفرة 🛠️</h2>  
  <div class="search-box">  
   <input id="serviceSearchInput" type="search" placeholder="ابحث عن خدمة... مثلاً: كهرباء، صباغة، نقل، سمسار">  
@@ -347,7 +351,7 @@ footer strong{color:var(--red2)}
  <div class="services-message">اختار الخدمة اللي محتاج وغادي نساعدوك تلقى الحرفي المختص.</div>  
  <div class="services" id="servicesGrid"></div>  
 </section>  <section class="page sub-page" id="request">  
- <button class="back-btn" onclick="showPage('services')">← الرجوع للخدمات</button>  
+ <button class="back-btn" onclick="goBack()">← الرجوع للقائمة السابقة</button>  
  <div class="badge-pill" id="requestServiceBadge">استمارة مخصصة</div>  
  <h2 class="page-title" id="requestPageTitle">📝 طلب الخدمة</h2>  
  <p class="page-sub" id="requestPageSub">عمر المعلومات التالية باش نعرضو عليك الحرفيين المختصين فهاد الخدمة.</p>  
@@ -381,7 +385,7 @@ footer strong{color:var(--red2)}
   <p style="margin-top:10px;font-size:11.5px;color:#d1e8ff">غادي يتحل واتساب، خاصك تضغط على زر الإرسال داخل واتساب باش توصل الرسالة.</p>  
  </div>  
 </section>  <section class="page sub-page" id="transportRequest">  
- <button class="back-btn" onclick="showPage('services')">← الرجوع للخدمات</button>  
+ <button class="back-btn" onclick="goBack()">← الرجوع للقائمة السابقة</button>  
  <div class="badge-pill">استمارة نقل البضائع</div>  
  <h2 class="page-title"> طلب نقل البضائع</h2>  
  <p class="page-sub">عمر المعلومات واختار نوع وسيلة النقل باش نعرضو عليك السائقين المختصين فقط.</p>  
@@ -409,7 +413,7 @@ footer strong{color:var(--red2)}
   <div id="transportDriversList" class="result-list"></div>  
  </div>  
 </section>  <section class="page sub-page" id="transportRegister">  
- <button class="back-btn" onclick="showPage('services')">← الرجوع للخدمات</button>  
+ <button class="back-btn" onclick="goBack()">← الرجوع للقائمة السابقة</button>  
  <div class="badge-pill">تسجيل مهني — نقل البضائع</div>  
  <h2 class="page-title"> تسجيل سائقي نقل البضائع</h2>  
  <p class="page-sub">إلا كنتي سائق هوندا أو تريبورتور أو كاميو، سجل معنا باش توصلك طلبات الزبائن.</p>  
@@ -441,7 +445,7 @@ footer strong{color:var(--red2)}
   <div id="driverRegisterStatus" class="form-status" role="status" aria-live="polite"></div>  
  </form>  
 </section>  <section class="page sub-page" id="pro">  
- <button class="back-btn" onclick="showPage('services')">← الرجوع للخدمات</button>  
+ <button class="back-btn" onclick="goBack()">← الرجوع للقائمة السابقة</button>  
  <div class="badge-pill" id="proBadge">تسجيل مهني — حرفة</div>  
  <h2 class="page-title" id="proTitle">👷 تسجيل الحرفيين</h2>  
  <p class="page-sub" id="proSub">سجل معنا باش تقرب من الزبائن وتوصلك طلبات الخدمات حسب المنطقة والتخصص ديالك.</p>  
@@ -464,7 +468,7 @@ footer strong{color:var(--red2)}
   <div id="proStatus" class="form-status" role="status"></div>  
  </form>  
 </section>  <section class="page sub-page" id="brokerRegister">  
- <button class="back-btn" onclick="showPage('services')">← الرجوع للخدمات</button>  
+ <button class="back-btn" onclick="goBack()">← الرجوع للقائمة السابقة</button>  
  <div class="badge-pill">تسجيل مهني — سمسارة</div>  
  <h2 class="page-title"> تسجيل السمسارة</h2>  
  <p class="page-sub">إلا كنتي سمسار عقارات أو سيارات، سجل معنا باش تقرب من الزبائن.</p>  
@@ -491,7 +495,7 @@ footer strong{color:var(--red2)}
   <div id="brokerStatus" class="form-status" role="status"></div>  
  </form>  
 </section>  <section class="page sub-page" id="brokerSearch">  
- <button class="back-btn" onclick="showPage('services')">← الرجوع للخدمات</button>  
+ <button class="back-btn" onclick="goBack()">← الرجوع للقائمة السابقة</button>  
  <h2 class="page-title"> البحث عن سمسار</h2>  
  <p class="page-sub">قلب على سمسار عقارات أو سيارات مسجل في SOS SERVICES.</p>  
  <label for="brokerSearchType">نوع النشاط</label>  
@@ -505,7 +509,7 @@ footer strong{color:var(--red2)}
  <button class="submit-btn" onclick="searchBrokers()">بحث عن سمسار</button>  
  <div id="brokerResults" class="result-list"></div>  
 </section>  <section class="page sub-page" id="cafeRegister">  
- <button class="back-btn" onclick="showPage('services')">← الرجوع للخدمات</button>  
+ <button class="back-btn" onclick="goBack()">← الرجوع للقائمة السابقة</button>  
  <div class="badge-pill">تسجيل مهني — المقاهي</div>  
  <h2 class="page-title">☕ تسجيل عمال المقاهي</h2>  
  <p class="page-sub">إلا كنتي كتقلب على خدمة فالمقاهي أو عندك تجربة فالمجال، سجل معنا.</p>  
@@ -534,7 +538,7 @@ footer strong{color:var(--red2)}
   <div id="cafeStatus" class="form-status" role="status"></div>  
  </form>  
 </section>  <section class="page sub-page" id="cafeSearch">  
- <button class="back-btn" onclick="showPage('services')">← الرجوع للخدمات</button>  
+ <button class="back-btn" onclick="goBack()">← الرجوع للقائمة السابقة</button>  
  <h2 class="page-title"> البحث عن عمال المقاهي</h2>  
  <p class="page-sub">قلب على سرباي أو بارمان أو عامل مقهى مسجل في SOS SERVICES.</p>  
  <label for="cafeSearchJob">نوع العامل</label>  
@@ -548,6 +552,7 @@ footer strong{color:var(--red2)}
  <button class="submit-btn" onclick="searchCafeWorkers()">بحث عن عامل</button>  
  <div id="cafeResults" class="result-list"></div>  
 </section>  <section class="page sub-page" id="complaint">  
+ <button class="back-btn" onclick="goBack()">← الرجوع للقائمة السابقة</button>  
  <h2 class="page-title"> قسم الشكايات</h2>  
  <p class="page-sub">نحن نهتم بآرائكم ونسعى دائماً لتحسين جودة خدماتنا.</p>  
  <div class="notice warning">شرح لينا المشكل بالتفصيل. غادي تتم مراجعة الشكاية واتخاذ الإجراء المناسب.</div>  
@@ -696,6 +701,8 @@ let selectedTechnician=null;
 let technicianMessage="";  
 let currentTransportRequest=null;  
 let selectedTransportDriver=null;  
+const pageHistory=["home"];
+let currentPageId="home";
   
 function buildServiceCards(filterText=""){  
  const grid=document.getElementById("servicesGrid");  
@@ -796,6 +803,16 @@ function renderProTradeFields(selectedList){
  `;  
 }  
   
+function openProRegisterPage(){  
+ const form=document.getElementById("proForm");  
+ form.reset();  
+ document.getElementById("proStatus").className="form-status";  
+ document.getElementById("proBadge").textContent="تسجيل مهني — حرفة";  
+ document.getElementById("proTitle").textContent="👷 تسجيل الحرفيين";  
+ renderProTradeFields([]);  
+ showPage("pro");  
+}  
+  
 function openProRegisterForService(serviceName){  
  const form=document.getElementById("proForm");  
  form.reset();  
@@ -826,18 +843,37 @@ function buildProServices(){
  renderProTradeFields([]);  
 }  
   
-function showPage(id){  
+function applyPageView(id){  
  const page=document.getElementById(id);  
  if(!page)return;  
  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));  
  page.classList.add("active");  
+ currentPageId=id;  
  const mainPages=["home","complaint"];  
+ document.querySelectorAll(".bottom-nav button").forEach(btn=>btn.classList.remove("active"));  
  if(mainPages.includes(id)){  
-  document.querySelectorAll(".bottom-nav button").forEach(btn=>btn.classList.remove("active"));  
   const navButton=document.getElementById("nav-"+id);  
   if(navButton)navButton.classList.add("active");  
  }  
  window.scrollTo({top:0,behavior:"smooth"});  
+}  
+  
+function showPage(id,{recordHistory=true}={}){  
+ if(!document.getElementById(id))return;  
+ if(recordHistory&&id!==currentPageId){  
+  pageHistory.push(id);  
+ }  
+ applyPageView(id);  
+}  
+  
+function goBack(){  
+ if(pageHistory.length>1){  
+  pageHistory.pop();  
+  const prevPage=pageHistory[pageHistory.length-1]||"home";  
+  applyPageView(prevPage);  
+ }else{  
+  applyPageView("home");  
+ }  
 }  
   
 function showStatus(id,message,type){  
