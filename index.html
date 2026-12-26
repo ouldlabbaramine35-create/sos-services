@@ -3,23 +3,25 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<meta name="theme-color" content="#090b10">
-<title>SOS SERVICES</title>
+<meta name="theme-color" content="#FFFFFF">
+<title>SER DÉP</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <style>
 :root{
- --bg:#090b10;
- --surface:#121620;
- --surface2:#1a202e;
- --border:rgba(255,255,255,.09);
- --red:#e50914;
- --red2:#ff3b47;
- --blue:#1d8cf8;
- --green:#22c55e;
- --text:#f5f7fb;
- --muted:#9aa4b8;
+ --bg:#f4f6f8;
+ --surface:#ffffff;
+ --surface2:#eef1f4;
+ --border:#e2e8f0;
+ --lime:#c1f11d;
+ --lime-hover:#b0df10;
+ --dark:#111827;
+ --blue:#0066ff;
+ --green:#16a34a;
+ --text:#111827;
+ --muted:#64748b;
+ --danger:#ef4444;
 }
 *{
  box-sizing:border-box;margin:0;padding:0;
@@ -31,7 +33,7 @@
 }
 body{
  font-family:'Cairo',sans-serif;
- background:radial-gradient(circle at 50% -5%,rgba(229,9,20,.24),transparent 48%),radial-gradient(circle at 12% 20%,rgba(29,140,248,.12),transparent 40%),var(--bg);
+ background:var(--bg);
  color:var(--text);
  padding-bottom:98px;
  min-height:100vh;
@@ -46,274 +48,333 @@ input,textarea{
  -webkit-touch-callout:default;
 }
 
+/* شاشة البداية SER DÉP */
+.splash-screen{
+ position:fixed;inset:0;z-index:5000;
+ background:#ffffff;
+ display:flex;flex-direction:column;align-items:center;justify-content:space-between;
+ padding:48px 20px 34px;
+ transition:opacity .45s ease,visibility .45s ease;
+}
+.splash-screen.hide{opacity:0;visibility:hidden;pointer-events:none}
+.splash-brand{text-align:center}
+.splash-logo-img{
+ width:148px;height:148px;object-fit:contain;border-radius:28px;
+ display:block;margin:0 auto 10px;
+}
+.splash-title{font-size:28px;font-weight:900;color:var(--dark);letter-spacing:.5px}
+.splash-title span{background:var(--lime);padding:1px 10px;border-radius:10px}
+.splash-sub{font-size:13px;font-weight:700;color:var(--muted);margin-top:4px}
+.splash-bottom{display:flex;flex-direction:column;align-items:center;gap:14px}
+.splash-dots-ring{
+ position:relative;width:54px;height:54px;
+ animation:splashSpin 1.15s linear infinite;
+}
+.splash-dots-ring span{
+ position:absolute;left:50%;top:50%;
+ width:8px;height:8px;margin:-4px 0 0 -4px;
+ border-radius:50%;background:#c1f11d;
+ box-shadow:0 0 0 1px rgba(132,204,22,.35);
+}
+.splash-dots-ring span:nth-child(1){transform:rotate(0deg) translateY(-22px);opacity:1}
+.splash-dots-ring span:nth-child(2){transform:rotate(30deg) translateY(-22px);opacity:.92}
+.splash-dots-ring span:nth-child(3){transform:rotate(60deg) translateY(-22px);opacity:.84}
+.splash-dots-ring span:nth-child(4){transform:rotate(90deg) translateY(-22px);opacity:.76}
+.splash-dots-ring span:nth-child(5){transform:rotate(120deg) translateY(-22px);opacity:.68}
+.splash-dots-ring span:nth-child(6){transform:rotate(150deg) translateY(-22px);opacity:.6}
+.splash-dots-ring span:nth-child(7){transform:rotate(180deg) translateY(-22px);opacity:.52}
+.splash-dots-ring span:nth-child(8){transform:rotate(210deg) translateY(-22px);opacity:.44}
+.splash-dots-ring span:nth-child(9){transform:rotate(240deg) translateY(-22px);opacity:.38}
+.splash-dots-ring span:nth-child(10){transform:rotate(270deg) translateY(-22px);opacity:.32}
+.splash-dots-ring span:nth-child(11){transform:rotate(300deg) translateY(-22px);opacity:.26}
+.splash-dots-ring span:nth-child(12){transform:rotate(330deg) translateY(-22px);opacity:.22}
+@keyframes splashSpin{to{transform:rotate(360deg)}}
+.splash-meta{font-size:12px;font-weight:700;color:var(--muted)}
+
 header{
  position:relative;
- background:linear-gradient(160deg,#161b26 0%,#0b0e15 72%);
- padding:22px 20px 34px;
- border-radius:0 0 34px 34px;
+ background:var(--surface);
+ padding:14px 20px;
+ border-radius:0 0 28px 28px;
  border-bottom:1px solid var(--border);
- box-shadow:0 18px 42px rgba(0,0,0,.45);
+ box-shadow:0 4px 20px rgba(17,24,39,.05);
 }
 .top{display:flex;justify-content:center;align-items:center}
-.logo{font-size:26px;font-weight:900;letter-spacing:1px;display:inline-flex;align-items:center;gap:6px;cursor:pointer}
-.logo span{color:var(--red2)}
-.hero{margin-top:22px;max-width:700px;margin-inline:auto;text-align:center}
-.hero h1{font-size:26px;line-height:1.45;font-weight:900}
-.hero p{color:var(--muted);margin-top:9px;line-height:1.85;font-size:14px}
-.online{
- display:inline-flex;align-items:center;gap:8px;
- background:rgba(229,9,20,.18);border:1px solid rgba(255,77,87,.45);
- color:#ff838a;padding:7px 16px;border-radius:999px;font-size:13px;font-weight:800;margin-top:16px
+.logo{
+ font-size:22px;font-weight:900;letter-spacing:.5px;
+ display:inline-flex;align-items:center;gap:10px;cursor:pointer;
+ color:var(--dark);
+}
+.logo-img{
+ width:44px;height:44px;object-fit:contain;border-radius:12px;display:block;
+}
+.logo span{
+ background:var(--lime);
+ color:var(--dark);
+ padding:2px 10px;
+ border-radius:10px;
 }
 
 .bottom-nav{
  position:fixed;bottom:0;right:0;left:0;width:100%;
  display:grid;grid-template-columns:repeat(3,1fr);gap:8px;
- padding:10px 14px calc(10px + env(safe-area-inset-bottom));
- background:rgba(11,14,21,.92);border-top:1px solid var(--border);
- z-index:2000;backdrop-filter:blur(16px);box-shadow:0 -10px 30px rgba(0,0,0,.5);
+ padding:10px 14px calc(12px + env(safe-area-inset-bottom));
+ background:rgba(255,255,255,.96);
+ border-top:1px solid var(--border);
+ z-index:2000;backdrop-filter:blur(12px);
+ box-shadow:0 -8px 28px rgba(17,24,39,.06);
 }
 .bottom-nav button{
- border:1px solid rgba(255,255,255,.08);border-radius:14px;
- background:#161b26;color:#cbd5e1;padding:11px 6px;
- font-size:12.5px;font-weight:800;cursor:pointer;transition:.2s ease;
+ border:0;border-radius:16px;
+ background:transparent;color:var(--muted);padding:11px 6px;
+ font-size:13px;font-weight:800;cursor:pointer;transition:.2s ease;
 }
 .bottom-nav button.active{
- background:linear-gradient(135deg,var(--red),#a80710);
- border-color:rgba(255,95,104,.55);color:#fff;
- box-shadow:0 6px 18px rgba(229,9,20,.35);
+ background:var(--lime);
+ color:var(--dark);
+ box-shadow:0 4px 14px rgba(193,241,29,.45);
 }
-.bottom-nav button:active{transform:scale(.97)}
+.bottom-nav button:active{transform:scale(.96)}
 
-.container{padding:22px 16px;max-width:720px;margin:auto;min-height:360px}
-.page{display:none;animation:pageSlide .28s ease}
+.container{padding:20px 16px;max-width:720px;margin:auto;min-height:360px}
+.page{display:none;animation:pageSlide .25s ease}
 .page.active{display:block}
 @keyframes pageSlide{
- from{opacity:0;transform:translateX(-14px)}
- to{opacity:1;transform:translateX(0)}
+ from{opacity:0;transform:translateY(8px)}
+ to{opacity:1;transform:translateY(0)}
 }
 
-.app-pill-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+.app-pill-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:4px}
 .app-kpi{
- background:linear-gradient(160deg,#161b26,#10141c);
- border:1px solid var(--border);border-radius:18px;padding:13px 10px;text-align:center;
+ background:var(--surface);
+ border:1px solid var(--border);border-radius:20px;padding:14px 10px;text-align:center;
+ box-shadow:0 4px 12px rgba(17,24,39,.03);
 }
-.app-kpi strong{display:block;font-size:15px;font-weight:900;color:#fff}
-.app-kpi span{font-size:11.5px;color:var(--muted)}
-
-.welcome-card{
- background:linear-gradient(145deg,#171d2a,#10141c);
- border:1px solid var(--border);border-right:4px solid var(--red2);
- border-radius:24px;padding:22px 20px;line-height:2;box-shadow:0 12px 28px rgba(0,0,0,.28);
-}
-.welcome-card h2{font-size:20px;margin-bottom:8px;font-weight:900}
-.welcome-card p{color:var(--muted);font-size:14px}
-.welcome-highlight{color:#ff6b73!important;font-weight:800;margin-top:8px}
+.app-kpi strong{display:block;font-size:18px;font-weight:900;color:var(--dark)}
+.app-kpi span{font-size:11.5px;color:var(--muted);font-weight:700}
 
 .quick-actions{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:16px}
 .quick-btn{
  display:flex;align-items:center;justify-content:center;gap:10px;
- padding:14px;border-radius:18px;border:1px solid rgba(255,255,255,.12);
- background:linear-gradient(145deg,#1b2232,#121722);color:#fff;font-weight:800;font-size:14px;cursor:pointer;
+ padding:16px 14px;border-radius:20px;border:1.5px solid var(--border);
+ background:var(--surface);color:var(--dark);font-weight:800;font-size:14.5px;cursor:pointer;
+ box-shadow:0 4px 14px rgba(17,24,39,.04);transition:.2s ease;
 }
-.quick-btn.primary{background:linear-gradient(135deg,var(--red),#b30710);border-color:rgba(255,110,118,.45)}
+.quick-btn.primary{
+ background:var(--lime);
+ border-color:var(--lime);
+ color:var(--dark);
+ box-shadow:0 6px 20px rgba(193,241,29,.4);
+}
+.quick-btn:active{transform:scale(.97)}
 
 .background-showcase{
- margin-top:20px;width:100%;aspect-ratio:1/1;border-radius:24px;
- overflow:hidden;border:1px solid var(--border);background:#05070b;
- box-shadow:0 16px 36px rgba(0,0,0,.35);
+ margin-top:18px;width:100%;aspect-ratio:1/1;border-radius:26px;
+ overflow:hidden;border:1px solid var(--border);background:#000;
+ box-shadow:0 12px 30px rgba(17,24,39,.1);
 }
 .background-showcase video{width:100%;height:100%;display:block;object-fit:cover}
 
-.section-title{font-size:22px;margin:4px 0 12px;font-weight:900}
+.section-title{font-size:22px;margin:4px 0 12px;font-weight:900;color:var(--dark)}
 .search-box{position:relative;margin-bottom:14px}
 .search-box input{
- width:100%;padding:13px 16px;border-radius:16px;
- border:1px solid rgba(255,255,255,.12);background:#10141d;color:#fff;font-size:14px;
+ width:100%;padding:14px 16px;border-radius:18px;
+ border:1.5px solid var(--border);background:var(--surface);color:var(--text);font-size:14.5px;
+ box-shadow:0 2px 10px rgba(17,24,39,.03);
 }
 .services-message,.notice{
- background:rgba(229,9,20,.1);border:1px solid rgba(255,84,94,.28);
- padding:14px 16px;border-radius:16px;line-height:1.9;margin-bottom:16px;font-size:13.5px;color:#ffd6d9;
+ background:#ecfdf5;border:1px solid #bbf7d0;
+ padding:13px 16px;border-radius:16px;line-height:1.85;margin-bottom:16px;font-size:13.5px;color:#14532d;font-weight:600;
 }
-.notice.warning{color:#ffb3b8}
+.notice.warning{
+ background:#fef2f2;border-color:#fecaca;color:#991b1b;
+}
 
 .services{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .service{
- background:linear-gradient(165deg,#151b26,#0f131b);
- padding:15px 13px;border-radius:22px;border:1px solid var(--border);
- text-align:center;display:flex;flex-direction:column;transition:.22s ease;
+ background:var(--surface);
+ padding:14px 12px;border-radius:24px;border:1px solid var(--border);
+ text-align:center;display:flex;flex-direction:column;transition:.2s ease;
+ box-shadow:0 4px 14px rgba(17,24,39,.04);
 }
-.service:hover{transform:translateY(-3px);border-color:rgba(255,255,255,.2);box-shadow:0 14px 28px rgba(0,0,0,.35)}
+.service:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(17,24,39,.08)}
 .service .ico{
  position:relative;
  width:100%;
  aspect-ratio:1/1;
- background:#090e18;
+ background:#f1f5f9;
  border-radius:18px;padding:0;overflow:hidden;
  display:flex;align-items:center;justify-content:center;
- border:1.5px solid rgba(255,59,71,.38);
- box-shadow:0 8px 20px rgba(229,9,20,.18);
+ border:1px solid var(--border);
 }
-.service .ico img{width:100%;height:100%;display:block;object-fit:cover;border-radius:16px}
-.service .ico svg{width:64px;height:64px;filter:drop-shadow(0 8px 14px rgba(0,0,0,.45))}
-.service h3{font-size:15px;font-weight:800;margin:12px 0 6px}
-.service p{font-size:12.5px;color:var(--muted);line-height:1.8;flex:1}
+.service .ico img{width:100%;height:100%;display:block;object-fit:cover;border-radius:18px}
+.service .ico svg{width:64px;height:64px}
+.service h3{font-size:15px;font-weight:800;margin:12px 0 4px;color:var(--dark)}
+.service p{font-size:12px;color:var(--muted);line-height:1.7;flex:1}
 
 .service-btn,.submit-btn{
- width:100%;padding:12.5px;border:0;border-radius:13px;
- background:linear-gradient(135deg,var(--red),#b30710);
- color:#fff;font-weight:800;font-size:13.5px;cursor:pointer;margin-top:12px;
- box-shadow:0 6px 16px rgba(229,9,20,.26);transition:.2s ease;
+ width:100%;padding:12.5px;border:0;border-radius:16px;
+ background:var(--lime);
+ color:var(--dark);font-weight:800;font-size:13.5px;cursor:pointer;margin-top:12px;
+ box-shadow:0 4px 12px rgba(193,241,29,.35);transition:.2s ease;
 }
+.service-btn:hover,.submit-btn:hover{background:var(--lime-hover)}
 .service-register-btn{
- width:100%;padding:11px;border:1px solid rgba(88,181,255,.35);border-radius:13px;
- background:linear-gradient(135deg,#12497f,#082b52);
- color:#e6f2ff;font-weight:800;font-size:12.5px;cursor:pointer;margin-top:8px;transition:.2s ease;
+ width:100%;padding:10.5px;border:1.5px solid var(--border);border-radius:16px;
+ background:var(--surface2);
+ color:var(--dark);font-weight:800;font-size:12px;cursor:pointer;margin-top:8px;transition:.2s ease;
 }
-.service-btn:active,.service-register-btn:active,.submit-btn:active,.action-btn:active{transform:scale(.98)}
+.service-btn:active,.service-register-btn:active,.submit-btn:active,.action-btn:active{transform:scale(.97)}
 
 .sub-page{
- background:linear-gradient(165deg,#151924,#10131b);
- border-radius:24px;padding:22px 18px;border:1px solid var(--border);
- box-shadow:0 16px 36px rgba(0,0,0,.3);
+ background:var(--surface);
+ border-radius:28px;padding:22px 18px;border:1px solid var(--border);
+ box-shadow:0 8px 28px rgba(17,24,39,.05);
 }
 .back-btn{
- background:var(--surface2);color:#e2e8f0;border:1px solid var(--border);
- padding:10px 16px;border-radius:13px;font-weight:700;font-size:13px;
+ background:var(--surface2);color:var(--dark);border:0;
+ padding:10px 16px;border-radius:14px;font-weight:800;font-size:13px;
  margin-bottom:18px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;
 }
-.back-btn:active{transform:scale(.97)}
-.page-title{font-size:21px;font-weight:900;margin-bottom:8px;line-height:1.55}
-.page-sub{font-size:13.5px;color:var(--muted);margin-bottom:16px;line-height:1.9}
+.back-btn:active{transform:scale(.96)}
+.page-title{font-size:21px;font-weight:900;margin-bottom:6px;line-height:1.5;color:var(--dark)}
+.page-sub{font-size:13.5px;color:var(--muted);margin-bottom:16px;line-height:1.85}
 
 .badge-pill{
  display:inline-flex;align-items:center;gap:6px;
- background:rgba(29,140,248,.14);border:1px solid rgba(88,181,255,.32);
- color:#9ad0ff;padding:6px 13px;border-radius:999px;font-size:12.5px;font-weight:800;margin-bottom:10px;
+ background:#f0f9ff;border:1px solid #bae6fd;
+ color:#0369a1;padding:6px 14px;border-radius:999px;font-size:12.5px;font-weight:800;margin-bottom:10px;
 }
 .custom-fields-box{
- margin-top:14px;padding:14px;border-radius:16px;
- background:rgba(12,18,30,.75);border:1px dashed rgba(114,194,255,.32);
+ margin-top:14px;padding:14px;border-radius:18px;
+ background:var(--surface2);border:1px dashed #cbd5e1;
 }
-.custom-fields-title{font-size:12.5px;font-weight:800;color:#8bd0ff;margin-bottom:6px}
+.custom-fields-title{font-size:13px;font-weight:800;color:var(--dark);margin-bottom:6px}
 
-label{display:block;font-size:13.5px;font-weight:800;margin:15px 0 7px;color:#e8eef8}
+label{display:block;font-size:13.5px;font-weight:800;margin:15px 0 7px;color:var(--dark)}
 input,select,textarea{
- width:100%;padding:13px 14px;border:1px solid rgba(255,255,255,.11);border-radius:13px;
- background:#0c0f16;color:#fff;font-size:14px;outline:none;transition:.2s;
+ width:100%;padding:13px 15px;border:1.5px solid var(--border);border-radius:16px;
+ background:var(--bg);color:var(--text);font-size:14.5px;outline:none;transition:.2s;
 }
-input:focus,select:focus,textarea:focus{border-color:var(--red2);box-shadow:0 0 0 3px rgba(229,9,20,.16)}
-input::placeholder,textarea::placeholder{color:#778298}
+input:focus,select:focus,textarea:focus{
+ border-color:var(--dark);background:var(--surface);
+ box-shadow:0 0 0 3px rgba(193,241,29,.45);
+}
+input::placeholder,textarea::placeholder{color:#94a3b8}
 textarea{height:110px;resize:vertical}
 
 .zones-grid{display:grid;gap:10px;margin-top:8px}
 .zone-option{
  display:flex;align-items:center;gap:12px;padding:13px 15px;
- border:1px solid rgba(255,255,255,.1);border-radius:14px;background:#0c0f16;margin:0;cursor:pointer;
+ border:1.5px solid var(--border);border-radius:16px;background:var(--bg);margin:0;cursor:pointer;
+ font-weight:700;color:var(--dark);
 }
-.zone-option input{width:auto;accent-color:var(--red2)}
-.zone-option:has(input:checked){background:rgba(229,9,20,.16);border-color:var(--red2)}
+.zone-option input{width:auto;accent-color:var(--dark)}
+.zone-option:has(input:checked){background:#f7fee7;border-color:#84cc16}
 #proServices input{width:18px;height:18px}
 
-.submit-btn{padding:15px;font-size:15.5px;margin-top:22px;border-radius:15px}
-.submit-btn:disabled{opacity:.6}
-.form-status{display:none;margin-top:14px;padding:12px 14px;border-radius:14px;font-size:13px;line-height:1.85}
+.submit-btn{padding:15px;font-size:16px;margin-top:22px;border-radius:18px}
+.submit-btn:disabled{opacity:.55}
+.form-status{display:none;margin-top:14px;padding:13px 15px;border-radius:16px;font-size:13px;line-height:1.85;font-weight:700}
 .form-status.show{display:block}
-.form-status.success{background:rgba(18,48,33,.7);border:1px solid rgba(56,161,105,.5);color:#a7f3c8}
-.form-status.error{background:rgba(48,19,22,.75);border:1px solid rgba(229,9,20,.55);color:#ff9ba0}
+.form-status.success{background:#ecfdf5;border:1px solid #86efac;color:#14532d}
+.form-status.error{background:#fef2f2;border:1px solid #fca5a5;color:#991b1b}
 
 .request-types{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:8px}
 .request-type{
  position:relative;display:flex;align-items:center;justify-content:center;min-height:48px;
- padding:10px 6px;margin:0;background:#0c0f16;border:1px solid rgba(255,255,255,.14);
- border-radius:13px;color:#e2e8f0;font-size:13.5px;font-weight:800;cursor:pointer;
+ padding:10px 6px;margin:0;background:var(--bg);border:1.5px solid var(--border);
+ border-radius:16px;color:var(--dark);font-size:13.5px;font-weight:800;cursor:pointer;
 }
 .request-type input{position:absolute;opacity:0;width:1px;height:1px}
-.request-type:has(input:checked){background:linear-gradient(135deg,#661218,#3d0b10);border-color:var(--red2);color:#fff}
+.request-type:has(input:checked){background:var(--lime);border-color:var(--lime);color:var(--dark)}
 
 #techniciansArea{
- display:none;margin-top:24px;padding:18px 14px;border-radius:22px;
- background:radial-gradient(circle at top right,rgba(48,137,255,.25),transparent 48%),linear-gradient(145deg,#072f5c,#031936 70%,#021124);
- border:1px solid rgba(101,186,255,.35);
+ display:none;margin-top:24px;padding:18px 14px;border-radius:24px;
+ background:var(--surface2);
+ border:1px solid var(--border);
 }
-#techniciansArea .page-title{color:#fff}
-#techniciansArea .page-sub{color:#c2e0ff}
-#techniciansArea .technicians-list{display:grid;gap:13px;margin-top:16px}
+#techniciansArea .page-title{color:var(--dark)}
+#techniciansArea .page-sub{color:var(--muted)}
+#techniciansArea .technicians-list{display:grid;gap:12px;margin-top:16px}
 #techniciansArea .technician-card{
  display:flex;align-items:center;gap:13px;padding:14px;
- background:linear-gradient(145deg,#124980,#092c52);border:1px solid rgba(114,194,255,.36);
- border-radius:18px;
+ background:var(--surface);border:1.5px solid var(--border);
+ border-radius:20px;box-shadow:0 4px 12px rgba(17,24,39,.03);
 }
 #techniciansArea .technician-card.selected{
- border:2px solid #63bdff;background:linear-gradient(145deg,#1761a8,#0b3969);
+ border:2px solid var(--dark);background:#f7fee7;
 }
 #techniciansArea .technician-photo{
- width:78px;height:78px;flex-shrink:0;border-radius:16px;object-fit:cover;
- background:#dceeff;border:2px solid #72c2ff;
+ width:76px;height:76px;flex-shrink:0;border-radius:18px;object-fit:cover;
+ background:#e2e8f0;border:2px solid var(--surface2);
 }
 #techniciansArea .technician-info{flex:1;min-width:0}
-#techniciansArea .technician-info h3{color:#fff;font-size:15.5px;font-weight:800;margin-bottom:3px}
-#techniciansArea .technician-info p{font-size:12.5px;color:#d6ebff;line-height:1.8}
-#techniciansArea .verified{color:#8dffc0;font-size:11.5px;font-weight:700}
+#techniciansArea .technician-info h3{color:var(--dark);font-size:15.5px;font-weight:800;margin-bottom:2px}
+#techniciansArea .technician-info p{font-size:12.5px;color:var(--muted);line-height:1.75}
+#techniciansArea .verified{color:var(--green);font-size:11.5px;font-weight:800}
 #techniciansArea .choose-btn{
- background:#0a2a4c;border:1px solid #65baff;color:#fff;border-radius:11px;
+ background:var(--dark);border:0;color:#fff;border-radius:12px;
  padding:8px 14px;font-weight:800;font-size:12.5px;cursor:pointer;margin-top:8px;
 }
 #techniciansArea .technician-card.selected .choose-btn{
- background:linear-gradient(135deg,#1d8cf8,#0959a8);border-color:#9dd6ff;
+ background:var(--lime);color:var(--dark);
 }
 #techniciansArea .empty-technicians{
- padding:18px;border:1px dashed rgba(141,203,255,.55);border-radius:15px;
- color:#d7ecff;background:rgba(8,39,71,.75);font-size:13px;line-height:1.9;
+ padding:18px;border:1.5px dashed #cbd5e1;border-radius:18px;
+ color:var(--muted);background:var(--surface);font-size:13px;line-height:1.85;text-align:center;
 }
 
 #selectedArea{
  display:none;margin-top:20px;padding:18px;
- background:linear-gradient(145deg,#0d3e70,#07284a);border:1px solid rgba(114,194,255,.4);
- border-radius:18px;
+ background:var(--surface);border:2px solid var(--lime);
+ border-radius:22px;box-shadow:0 8px 24px rgba(193,241,29,.22);
 }
-#selectedArea h3{font-size:16.5px;font-weight:900;margin-bottom:8px;color:#fff}
-#selectedArea p{font-size:13.5px;color:#d6ebff;line-height:1.9}
+#selectedArea h3{font-size:16.5px;font-weight:900;margin-bottom:6px;color:var(--dark)}
+#selectedArea p{font-size:13.5px;color:var(--muted);line-height:1.85}
 
 .action-btn{
- width:100%;padding:13.5px;border:0;border-radius:14px;
- background:linear-gradient(135deg,var(--green),#15803d);
- color:#fff;font-weight:800;font-size:14px;cursor:pointer;margin-top:12px;
- box-shadow:0 6px 16px rgba(34,197,94,.24);
+ width:100%;padding:14px;border:0;border-radius:16px;
+ background:#25D366;
+ color:#fff;font-weight:800;font-size:14.5px;cursor:pointer;margin-top:12px;
+ box-shadow:0 6px 16px rgba(37,211,102,.28);
 }
 .action-btn:disabled{opacity:.45;cursor:not-allowed}
 
 .result-list{display:grid;gap:12px;margin-top:18px}
-.result-card{background:#0e121a;border:1px solid var(--border);border-radius:18px;padding:16px}
-.result-card h3{font-size:16px;font-weight:800;margin-bottom:6px}
-.result-card p{font-size:13px;color:var(--muted);line-height:1.9}
+.result-card{
+ background:var(--surface);border:1.5px solid var(--border);
+ border-radius:20px;padding:16px;box-shadow:0 4px 12px rgba(17,24,39,.03);
+}
+.result-card h3{font-size:16px;font-weight:800;margin-bottom:6px;color:var(--dark)}
+.result-card p{font-size:13px;color:var(--muted);line-height:1.85}
 .result-card .action-btn{margin-top:10px}
 
 .cafe-worker-head{display:flex;align-items:center;gap:13px;margin-bottom:12px}
-.cafe-worker-photo{width:76px;height:76px;flex-shrink:0;object-fit:cover;border-radius:15px;border:2px solid var(--red2);background:#1c2230}
+.cafe-worker-photo{width:76px;height:76px;flex-shrink:0;object-fit:cover;border-radius:18px;border:2px solid var(--border);background:#f1f5f9}
 .cafe-worker-info{flex:1;min-width:0}
 
-.photo-preview{width:118px;height:118px;object-fit:cover;border-radius:18px;border:2px solid var(--blue);background:#101520;display:none;margin-top:12px}
+.photo-preview{width:118px;height:118px;object-fit:cover;border-radius:20px;border:2px solid var(--dark);background:#f1f5f9;display:none;margin-top:12px}
 .upload-label{
- display:block;padding:15px;text-align:center;
- background:rgba(29,140,248,.12);border:1.5px dashed rgba(101,186,255,.65);
- border-radius:15px;color:#cde6ff;font-weight:800;cursor:pointer;
+ display:block;padding:16px;text-align:center;
+ background:#f8fafc;border:1.5px dashed #94a3b8;
+ border-radius:18px;color:var(--dark);font-weight:800;cursor:pointer;
 }
 .upload-label input{display:none}
 
 .transport-choice{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:10px}
 .transport-option{
- margin:0;padding:13px 6px;text-align:center;border:1px solid rgba(255,255,255,.14);
- border-radius:14px;background:#0c0f16;font-weight:800;font-size:13.5px;cursor:pointer;
+ margin:0;padding:13px 6px;text-align:center;border:1.5px solid var(--border);
+ border-radius:16px;background:var(--bg);font-weight:800;font-size:13.5px;cursor:pointer;color:var(--dark);
 }
-.transport-option input{width:auto;margin-left:5px;accent-color:var(--red2)}
-.transport-option:has(input:checked){background:linear-gradient(135deg,#661218,#3d0b10);border-color:var(--red2)}
+.transport-option input{width:auto;margin-left:5px;accent-color:var(--dark)}
+.transport-option:has(input:checked){background:var(--lime);border-color:var(--lime);color:var(--dark)}
 
 footer{
- background:#07090e;border-top:1px solid var(--border);color:var(--muted);
- text-align:center;padding:28px 14px;margin-top:36px;font-size:12.5px;line-height:2.2;
+ background:var(--surface);border-top:1px solid var(--border);color:var(--muted);
+ text-align:center;padding:24px 14px;margin-top:32px;font-size:12.5px;line-height:2.1;
 }
-footer strong{color:var(--red2)}
+footer strong{color:var(--dark);font-weight:900}
 
 @media(max-width:420px){
  .services{gap:10px}
@@ -323,17 +384,37 @@ footer strong{color:var(--red2)}
  .request-type{font-size:12px}
  .transport-choice{gap:6px}
  .bottom-nav{padding-left:8px;padding-right:8px;gap:6px}
- .bottom-nav button{font-size:11.5px}
+ .bottom-nav button{font-size:12px}
 }
 </style>
 </head>
 <body>
 
+<div id="splashScreen" class="splash-screen" aria-hidden="true">
+ <div class="splash-brand">
+  <img src="serdep-logo.png" alt="SER DÉP" class="splash-logo-img" onerror="this.style.display='none'">
+  <div class="splash-title">SER <span>DÉP</span></div>
+  <div class="splash-sub">Service Dépannage — آسفي والنواحي</div>
+ </div>
+ <div class="splash-bottom">
+  <div class="splash-dots-ring">
+   <span></span><span></span><span></span><span></span>
+   <span></span><span></span><span></span><span></span>
+   <span></span><span></span><span></span><span></span>
+  </div>
+  <div class="splash-meta">جاري التحميل... | SER DÉP 2026</div>
+ </div>
+</div>
+
 <header>
  <div class="top">
-  <div class="logo" onclick="navigateTo('home')">SOS <span>SERVICES</span></div>
+  <div class="logo" onclick="navigateTo('home')">
+   <img src="serdep-logo.png" alt="SER DÉP" class="logo-img" onerror="this.style.display='none'">
+   SER <span>DÉP</span>
+  </div>
  </div>
 </header>
+
 <main class="container">
  <!-- الصفحة الرئيسية -->
  <section class="page active" id="home">
@@ -398,7 +479,7 @@ footer strong{color:var(--red2)}
    <h3>الحرفي المختار</h3>
    <p id="selectedTechnicianInfo"></p>
    <button type="button" class="action-btn" onclick="sendToTechnician()">تواصل عبر WhatsApp</button>
-   <p style="margin-top:10px;font-size:11.5px;color:#d1e8ff">غادي يتحل واتساب، خاصك تضغط على زر الإرسال داخل واتساب باش توصل الرسالة.</p>
+   <p style="margin-top:10px;font-size:11.5px;color:var(--muted)">غادي يتحل واتساب، خاصك تضغط على زر الإرسال داخل واتساب باش توصل الرسالة.</p>
   </div>
  </section>
 
@@ -439,7 +520,7 @@ footer strong{color:var(--red2)}
   <div class="badge-pill">تسجيل مهني — نقل البضائع</div>
   <h2 class="page-title">تسجيل سائقي نقل البضائع</h2>
   <p class="page-sub">إلا كنتي سائق هوندا أو تريبورتور أو كاميو، سجل معنا باش توصلك طلبات الزبائن.</p>
-  <div class="notice">التسجيل مجاني 100%. المعلومات وصورة السيلفي غادي توصل لإدارة SOS SERVICES للمراجعة.</div>
+  <div class="notice">التسجيل مجاني 100%. المعلومات وصورة السيلفي غادي توصل لإدارة SER DÉP للمراجعة.</div>
   <form id="transportDriverForm">
    <label for="driverName">الاسم الكامل</label>
    <input id="driverName" required maxlength="100" placeholder="الاسم الكامل">
@@ -474,7 +555,7 @@ footer strong{color:var(--red2)}
   <div class="badge-pill" id="proBadge">تسجيل مهني — حرفة</div>
   <h2 class="page-title" id="proTitle">👷 تسجيل الحرفيين</h2>
   <p class="page-sub" id="proSub">سجل معنا باش تقرب من الزبائن وتوصلك طلبات الخدمات حسب المنطقة والتخصص ديالك.</p>
-  <div class="notice">التسجيل مجاني 100%. طلب الانضمام كيوصل مباشرة لإدارة SOS SERVICES.</div>
+  <div class="notice">التسجيل مجاني 100%. طلب الانضمام كيوصل مباشرة لإدارة SER DÉP.</div>
   <form id="proForm">
    <label for="proName">الاسم الكامل</label>
    <input id="proName" required maxlength="100" placeholder="أدخل اسمك الكامل">
@@ -500,7 +581,7 @@ footer strong{color:var(--red2)}
   <div class="badge-pill">تسجيل مهني — سمسارة</div>
   <h2 class="page-title">تسجيل السمسارة</h2>
   <p class="page-sub">إلا كنتي سمسار عقارات أو سيارات، سجل معنا باش تقرب من الزبائن.</p>
-  <div class="notice">التسجيل مجاني 100%. طلب التسجيل كيوصل مباشرة لإدارة SOS SERVICES.</div>
+  <div class="notice">التسجيل مجاني 100%. طلب التسجيل كيوصل مباشرة لإدارة SER DÉP.</div>
   <form id="brokerForm">
    <label for="brokerName">الاسم الكامل</label>
    <input id="brokerName" required maxlength="100" placeholder="الاسم الكامل">
@@ -528,7 +609,7 @@ footer strong{color:var(--red2)}
  <section class="page sub-page" id="brokerSearch">
   <button class="back-btn" onclick="goBack()">← الرجوع</button>
   <h2 class="page-title">البحث عن سمسار</h2>
-  <p class="page-sub">قلب على سمسار عقارات أو سيارات مسجل في SOS SERVICES.</p>
+  <p class="page-sub">قلب على سمسار عقارات أو سيارات مسجل في SER DÉP.</p>
   <label for="brokerSearchType">نوع النشاط</label>
   <select id="brokerSearchType">
    <option value="">جميع الأنشطة</option><option value="سمسار عقارات">عقارات</option><option value="سمسار سيارات">سيارات</option><option value="أراضي ومحلات تجارية">أراضي ومحلات تجارية</option>
@@ -547,7 +628,7 @@ footer strong{color:var(--red2)}
   <div class="badge-pill">تسجيل مهني — المقاهي</div>
   <h2 class="page-title">☕ تسجيل عمال المقاهي</h2>
   <p class="page-sub">إلا كنتي كتقلب على خدمة فالمقاهي أو عندك تجربة فالمجال، سجل معنا.</p>
-  <div class="notice">التسجيل مجاني 100%. طلب التسجيل كيوصل مباشرة لإدارة SOS SERVICES.</div>
+  <div class="notice">التسجيل مجاني 100%. طلب التسجيل كيوصل مباشرة لإدارة SER DÉP.</div>
   <form id="cafeForm">
    <label for="cafeName">الاسم الكامل</label>
    <input id="cafeName" required maxlength="100" placeholder="الاسم الكامل">
@@ -577,7 +658,7 @@ footer strong{color:var(--red2)}
  <section class="page sub-page" id="cafeSearch">
   <button class="back-btn" onclick="goBack()">← الرجوع</button>
   <h2 class="page-title">البحث عن عمال المقاهي</h2>
-  <p class="page-sub">قلب على سرباي أو بارمان أو عامل مقهى مسجل في SOS SERVICES.</p>
+  <p class="page-sub">قلب على سرباي أو بارمان أو عامل مقهى مسجل في SER DÉP.</p>
   <label for="cafeSearchJob">نوع العامل</label>
   <select id="cafeSearchJob">
    <option value="">جميع التخصصات</option><option>سرباي</option><option>بارمان</option><option>مساعد مقهى</option><option>عامل مقهى</option>
@@ -621,9 +702,9 @@ footer strong{color:var(--red2)}
 </nav>
 
 <footer>
- <strong>SOS SERVICES</strong><br>
- خدمات احترافية في منزلك - آسفي والنواحي<br>
- © 2026 SOS SERVICES - All Rights Reserved
+ <strong>SER DÉP</strong><br>
+ Service Dépannage — خدمات احترافية في منزلك - آسفي والنواحي<br>
+ © 2026 SER DÉP - All Rights Reserved
 </footer>
 
 <script>
@@ -708,7 +789,7 @@ const CORE_SERVICES = [
 ];
 
 const SPECIAL_SERVICES = [
- {name:"السمسارة والعقارات والسيارات",description:"تواصل مع السمسارة المسجلين في SOS SERVICES.",key:"broker",icon:"🏠",page:"brokerSearch"},
+ {name:"السمسارة والعقارات والسيارات",description:"تواصل مع السمسارة المسجلين في SER DÉP.",key:"broker",icon:"🏠",page:"brokerSearch"},
  {name:"عمال المقاهي",description:"البحث عن سرباي وبارمان وعمال المقاهي.",key:"cafe",icon:"☕",page:"cafeSearch"}
 ];
 
@@ -733,7 +814,7 @@ const TECHNICIANS = [
  {name:"مصطفى المودن",phone:"212716701270",service:"الرخام والزليج",zone:"جنوب آسفي",photo:"mostapha-profile.jpg"},
  {name:"توفيق باسبوس",phone:"212623325669",service:"الحدادة",zone:"وسط آسفي",photo:"toufik-profile.jpg"},
  {name:"عبدالله",phone:"212649919740",service:"الصباغة",zone:"جنوب آسفي",photo:"abdelah-profile.jpg"},
- {name:"حليم",phone:"212613247164",service:"الصباغة",zone:"وسط آسفي",photo:"halim-profile.jpg"}
+ {name:"حليم",phone:"212613247164",service:"الصباغة",zone:"وسط آسفي",experience:"كل انواع الصباغة ، 25 سنة من الخبرة",photo:"halim-profile.jpg"}
 ];
 
 const TRANSPORT_DRIVERS = [
@@ -753,7 +834,6 @@ let currentTransportRequest=null;
 let selectedTransportDriver=null;
 let currentPageId="home";
 
-/* ===== نظام التنقل الجديد بين الصفحات (يدعم زر الرجوع ديال الهاتف) ===== */
 function renderPage(id){
  const target=document.getElementById(id);
  if(!target)return;
@@ -802,14 +882,26 @@ window.addEventListener("popstate",function(e){
  }
 });
 
-/* تهيئة الحالة الأولى */
 (function initRouter(){
  const initial=location.hash.replace("#","");
  const startPage=(initial&&document.getElementById(initial))?initial:"home";
  history.replaceState({page:startPage},"","#"+startPage);
  renderPage(startPage);
+
+ const splash=document.getElementById("splashScreen");
+ if(splash){
+  const hideSplash=()=>{
+   splash.classList.add("hide");
+   setTimeout(()=>splash.remove(),500);
+  };
+  if(document.readyState==="complete"){
+   setTimeout(hideSplash,1500);
+  }else{
+   window.addEventListener("load",()=>setTimeout(hideSplash,1500),{once:true});
+   setTimeout(hideSplash,3200);
+  }
+ }
 })();
-/* ===================================================================== */
 
 function buildServiceCards(filterText=""){
  const grid=document.getElementById("servicesGrid");
@@ -904,7 +996,7 @@ function renderProTradeFields(selectedList){
  const hint=cfg?cfg.proHint:"اختر التخصص المناسب وأضف نبذة مختصرة عن خبرتك.";
  box.innerHTML=`
   <div class="custom-fields-title">بيانات إضافية حسب الحرفة</div>
-  <p style="font-size:12.5px;color:#c7def7;margin-bottom:8px;line-height:1.7">${hint}</p>
+  <p style="font-size:12.5px;color:var(--muted);margin-bottom:8px;line-height:1.7">${hint}</p>
   <label for="proExperienceNote" style="margin-top:4px">الخبرة والمعدات المتوفرة (اختياري)</label>
   <input id="proExperienceNote" maxlength="200" placeholder="مثلاً: 5 سنوات خبرة، عدة متكاملة">
  `;
@@ -979,7 +1071,7 @@ function openServiceRequest(service){
 
 function createRequestMessage(){
  const extraLine=currentRequest.extraDetail?`\n📌 تفاصيل إضافية: ${currentRequest.extraDetail}\n`:`\n`;
- return `🛠️ *طلب خدمة جديد - SOS SERVICES*\n\n👤 الاسم الكامل: ${currentRequest.name}\n\n📞 رقم الزبون: ${currentRequest.phone}\n\n🔧 الخدمة المطلوبة: ${currentRequest.service}\n\n📋 نوع الطلب: ${currentRequest.problem}\n\n📍 الحي: ${currentRequest.address}${extraLine}\n👷 الحرفي المختار: ${selectedTechnician.name}\n\nشكراً لكم.\nSOS SERVICES`;
+ return `🛠️ *طلب خدمة جديد - SER DÉP*\n\n👤 الاسم الكامل: ${currentRequest.name}\n\n📞 رقم الزبون: ${currentRequest.phone}\n\n🔧 الخدمة المطلوبة: ${currentRequest.service}\n\n📋 نوع الطلب: ${currentRequest.problem}\n\n📍 الحي: ${currentRequest.address}${extraLine}\n👷 الحرفي المختار: ${selectedTechnician.name}\n\nشكراً لكم.\nSER DÉP`;
 }
 
 function displayTechnicians(service){
@@ -990,7 +1082,7 @@ function displayTechnicians(service){
  const matching=TECHNICIANS.filter(t=>t.service===service);
  area.style.display="block";
  if(!matching.length){
-  list.innerHTML='<div class="empty-technicians">مازال ما تسجل حتى حرفي فهاد التخصص. تقدر تعاود المحاولة من بعد أو تتواصل مع إدارة SOS SERVICES.</div>';
+  list.innerHTML='<div class="empty-technicians">مازال ما تسجل حتى حرفي فهاد التخصص. تقدر تعاود المحاولة من بعد أو تتواصل مع إدارة SER DÉP.</div>';
   area.scrollIntoView({behavior:"smooth",block:"start"});
   return;
  }
@@ -1002,9 +1094,14 @@ function displayTechnicians(service){
   const name=document.createElement("h3");name.textContent=tech.name;
   const zone=document.createElement("p");zone.textContent="📍 "+tech.zone;
   const specialty=document.createElement("p");specialty.textContent="🔧 "+tech.service;
-  const verified=document.createElement("p");verified.className="verified";verified.textContent="✓ حرفي مسجل في SOS SERVICES";
+  const verified=document.createElement("p");verified.className="verified";verified.textContent="✓ حرفي مسجل في SER DÉP";
   const choose=document.createElement("button");choose.type="button";choose.className="choose-btn";choose.textContent="اختيار الحرفي";choose.onclick=()=>chooseTechnician(tech,index);
-  info.append(name,zone,specialty,verified,choose);card.append(photo,info);list.appendChild(card);
+  info.append(name,zone,specialty,verified,choose);
+  if(tech.experience){
+   const exp=document.createElement("p");exp.textContent="🧰 "+tech.experience;
+   info.insertBefore(exp,verified);
+  }
+  card.append(photo,info);list.appendChild(card);
  });
  area.scrollIntoView({behavior:"smooth",block:"start"});
 }
@@ -1013,7 +1110,7 @@ function chooseTechnician(tech,index){
  selectedTechnician=tech;
  document.querySelectorAll("#techniciansArea .technician-card").forEach(c=>c.classList.remove("selected"));
  document.getElementById("technician-card-"+index).classList.add("selected");
- document.getElementById("selectedTechnicianInfo").textContent=tech.name+" - "+tech.service+" - "+tech.zone;
+ document.getElementById("selectedTechnicianInfo").textContent=tech.name+" - "+tech.service+" - "+tech.zone+(tech.experience?" - "+tech.experience:"");
  technicianMessage=createRequestMessage();
  document.getElementById("selectedArea").style.display="block";
  document.getElementById("selectedArea").scrollIntoView({behavior:"smooth",block:"start"});
@@ -1054,7 +1151,7 @@ function openTransportRequest(){
 
 function transportRequestMessage(){
  const cargoLine=currentTransportRequest.cargo?`\n📦 نوع البضاعة: ${currentTransportRequest.cargo}\n`:`\n`;
- return `🚚 *طلب نقل بضائع جديد - SOS SERVICES*\n\n👤 اسم الزبون: ${currentTransportRequest.name}\n\n📞 رقم الهاتف: ${currentTransportRequest.phone}\n\n📍 منطقة الزبون: ${currentTransportRequest.zone}${cargoLine}\n🚛 نوع وسيلة النقل: ${currentTransportRequest.vehicle}\n\n🧑‍✈️ السائق المختار: ${selectedTransportDriver.name}\n\nSOS SERVICES`;
+ return `🚚 *طلب نقل بضائع جديد - SER DÉP*\n\n👤 اسم الزبون: ${currentTransportRequest.name}\n\n📞 رقم الهاتف: ${currentTransportRequest.phone}\n\n📍 منطقة الزبون: ${currentTransportRequest.zone}${cargoLine}\n🚛 نوع وسيلة النقل: ${currentTransportRequest.vehicle}\n\n🧑‍✈️ السائق المختار: ${selectedTransportDriver.name}\n\nSER DÉP`;
 }
 
 document.getElementById("transportRequestForm").addEventListener("submit",function(e){
@@ -1111,13 +1208,13 @@ document.getElementById("transportDriverForm").addEventListener("submit",async f
  const photo=document.getElementById("driverSelfie").files[0];
  if(!vehicle){showStatus("driverRegisterStatus","اختار التخصص ديالك.","error");return;}
  if(!photo){showStatus("driverRegisterStatus","المرجو اختيار صورة سيلفي ديال الوجه.","error");return;}
- const message=`🚚 *طلب تسجيل سائق نقل بضائع جديد - SOS SERVICES*\n\n👤 الاسم الكامل: ${name}\n\n📞 رقم الهاتف: ${phone}\n\n🚛 التخصص: ${vehicle}\n\n📍 المنطقة: ${zone}\n\n📸 صورة السيلفي مرفقة مع طلب التسجيل.\n\n✅ التسجيل مجاني 100%.\nالمرجو مراجعة الطلب وإضافته بعد الموافقة.`;
+ const message=`🚚 *طلب تسجيل سائق نقل بضائع جديد - SER DÉP*\n\n👤 الاسم الكامل: ${name}\n\n📞 رقم الهاتف: ${phone}\n\n🚛 التخصص: ${vehicle}\n\n📍 المنطقة: ${zone}\n\n📸 صورة السيلفي مرفقة مع طلب التسجيل.\n\n✅ التسجيل مجاني 100%.\nالمرجو مراجعة الطلب وإضافته بعد الموافقة.`;
  const button=document.getElementById("driverRegisterButton");button.disabled=true;
  try{
   const shareFile=new File([photo],photo.name||"driver-selfie.jpg",{type:photo.type||"image/jpeg"});
   if(navigator.share&&navigator.canShare&&navigator.canShare({files:[shareFile]})){
-   await navigator.share({title:"طلب تسجيل سائق - SOS SERVICES",text:message,files:[shareFile]});
-   showStatus("driverRegisterStatus","تفتحات نافذة المشاركة. اختار WhatsApp ثم محادثة إدارة SOS SERVICES واضغط إرسال.","success");
+   await navigator.share({title:"طلب تسجيل سائق - SER DÉP",text:message,files:[shareFile]});
+   showStatus("driverRegisterStatus","تفتحات نافذة المشاركة. اختار WhatsApp ثم محادثة إدارة SER DÉP واضغط إرسال.","success");
   }else{
    openWhatsApp(ADMIN_CHANNEL,message+"\n\n⚠️ خاصك ترجع للموقع وترسل صورة السيلفي للإدارة فواتساب كمرفق.");
    showStatus("driverRegisterStatus","تحل واتساب بالرسالة؛ أرفق صورة السيلفي يدوياً ثم أرسلها للإدارة.","success");
@@ -1140,7 +1237,7 @@ document.getElementById("proForm").addEventListener("submit",function(e){
  const expNote=document.getElementById("proExperienceNote")?.value.trim()||"";
  if(!specialties.length){showStatus("proStatus","المرجو اختيار تخصص واحد على الأقل.","error");return;}
  if(!region){showStatus("proStatus","المرجو اختيار المنطقة.","error");return;}
- const message=`👷 *طلب تسجيل حرفي جديد - SOS SERVICES*\n\n👤 الاسم الكامل: ${name}\n\n📞 رقم WhatsApp: ${phone}\n\n🔧 التخصصات المهنية:\n${specialties.map(x=>"• "+x).join("\n")}\n\n🧰 الخبرة والمعدات: ${expNote||"غير مذكور"}\n\n📍 المنطقة: ${region}\n\n✅ التسجيل مجاني 100%.\nطلب انضمام إلى شبكة SOS SERVICES.`;
+ const message=`👷 *طلب تسجيل حرفي جديد - SER DÉP*\n\n👤 الاسم الكامل: ${name}\n\n📞 رقم WhatsApp: ${phone}\n\n🔧 التخصصات المهنية:\n${specialties.map(x=>"• "+x).join("\n")}\n\n🧰 الخبرة والمعدات: ${expNote||"غير مذكور"}\n\n📍 المنطقة: ${region}\n\n✅ التسجيل مجاني 100%.\nطلب انضمام إلى شبكة SER DÉP.`;
  openWhatsApp(ADMIN_CHANNEL,message);
  showStatus("proStatus","تحلات رسالة التسجيل في واتساب. ضغط على إرسال باش يوصل طلبك للإدارة.","success");
 });
@@ -1153,7 +1250,7 @@ document.getElementById("brokerForm").addEventListener("submit",function(e){
  const zone=document.getElementById("brokerZone").value;
  const description=document.getElementById("brokerDescription").value.trim();
  if(!types.length){showStatus("brokerStatus","المرجو اختيار نوع نشاط واحد على الأقل.","error");return;}
- const message=`🏠 *طلب تسجيل سمسار جديد - SOS SERVICES*\n\n👤 الاسم الكامل: ${name}\n\n📞 رقم WhatsApp: ${phone}\n\n🔎 نوع النشاط:\n${types.map(x=>"• "+x).join("\n")}\n\n📍 المنطقة: ${zone}\n\n📝 معلومات إضافية: ${description||"لا توجد"}\n\n✅ التسجيل مجاني 100%.`;
+ const message=`🏠 *طلب تسجيل سمسار جديد - SER DÉP*\n\n👤 الاسم الكامل: ${name}\n\n📞 رقم WhatsApp: ${phone}\n\n🔎 نوع النشاط:\n${types.map(x=>"• "+x).join("\n")}\n\n📍 المنطقة: ${zone}\n\n📝 معلومات إضافية: ${description||"لا توجد"}\n\n✅ التسجيل مجاني 100%.`;
  openWhatsApp(ADMIN_CHANNEL,message);
  showStatus("brokerStatus","تحلات رسالة التسجيل في واتساب. ضغط على إرسال باش يوصل طلبك للإدارة.","success");
 });
@@ -1170,7 +1267,7 @@ function searchBrokers(){
   const title=document.createElement("h3");title.textContent=b.name;
   const details=document.createElement("p");details.textContent="النشاط: "+(b.types||[]).join("، ")+" | المنطقة: "+b.zone;
   const btn=document.createElement("button");btn.className="action-btn";btn.textContent="تواصل عبر WhatsApp";
-  btn.onclick=()=>openWhatsApp(b.phone,"السلام عليكم، تواصلت معك عبر SOS SERVICES بخصوص خدماتك.");
+  btn.onclick=()=>openWhatsApp(b.phone,"السلام عليكم، تواصلت معك عبر SER DÉP بخصوص خدماتك.");
   card.append(title,details,btn);results.appendChild(card);
  });
 }
@@ -1183,7 +1280,7 @@ document.getElementById("cafeForm").addEventListener("submit",function(e){
  const zone=document.getElementById("cafeZone").value;
  const experience=document.getElementById("cafeExperience").value;
  if(!jobs.length){showStatus("cafeStatus","المرجو اختيار نوع عمل واحد على الأقل.","error");return;}
- const message=`☕ *طلب تسجيل عامل مقهى جديد - SOS SERVICES*\n\n👤 الاسم الكامل: ${name}\n\n📞 رقم WhatsApp: ${phone}\n\n💼 نوع العمل:\n${jobs.map(x=>"• "+x).join("\n")}\n\n📍 المنطقة: ${zone}\n\n🧰 التجربة المهنية: ${experience}\n\n✅ التسجيل مجاني 100%.`;
+ const message=`☕ *طلب تسجيل عامل مقهى جديد - SER DÉP*\n\n👤 الاسم الكامل: ${name}\n\n📞 رقم WhatsApp: ${phone}\n\n💼 نوع العمل:\n${jobs.map(x=>"• "+x).join("\n")}\n\n📍 المنطقة: ${zone}\n\n🧰 التجربة المهنية: ${experience}\n\n✅ التسجيل مجاني 100%.`;
  openWhatsApp(ADMIN_CHANNEL,message);
  showStatus("cafeStatus","تحلات رسالة التسجيل في واتساب. ضغط على إرسال باش يوصل طلبك للإدارة.","success");
 });
@@ -1207,7 +1304,7 @@ function searchCafeWorkers(){
   const experience=document.createElement("p");experience.textContent="🧰 التجربة: "+(w.experience||"غير محددة");
   info.append(title,specialty,zoneInfo,experience);head.append(photo,info);
   const btn=document.createElement("button");btn.className="action-btn";btn.textContent="تواصل عبر WhatsApp";
-  btn.onclick=()=>openWhatsApp(w.phone,"السلام عليكم، تواصلت معك عبر SOS SERVICES بخصوص فرصة عمل.");
+  btn.onclick=()=>openWhatsApp(w.phone,"السلام عليكم، تواصلت معك عبر SER DÉP بخصوص فرصة عمل.");
   card.append(head,btn);results.appendChild(card);
  });
 }
@@ -1219,7 +1316,7 @@ document.getElementById("complaintForm").addEventListener("submit",function(e){
  const proPhone=document.getElementById("complaintProPhone").value.trim();
  const artisan=document.getElementById("complaintPro").value.trim();
  const details=document.getElementById("complaintDetails").value.trim();
- const message=`⚠️ *شكاية جديدة - SOS SERVICES*\n\n👤 اسم الزبون: ${name}\n\n📞 رقم الهاتف: ${phone}\n\n👷 اسم الحرفي: ${artisan}\n\n📱 رقم هاتف الحرفي: ${proPhone}\n\n📝 تفاصيل الشكاية:\n${details}\n\nالمرجو مراجعة هذه الشكاية واتخاذ الإجراء المناسب.\n\nSOS SERVICES`;
+ const message=`⚠️ *شكاية جديدة - SER DÉP*\n\n👤 اسم الزبون: ${name}\n\n📞 رقم الهاتف: ${phone}\n\n👷 اسم الحرفي: ${artisan}\n\n📱 رقم هاتف الحرفي: ${proPhone}\n\n📝 تفاصيل الشكاية:\n${details}\n\nالمرجو مراجعة هذه الشكاية واتخاذ الإجراء المناسب.\n\nSER DÉP`;
  openWhatsApp(ADMIN_CHANNEL,message);
  showStatus("complaintStatus","تحلات رسالة الشكاية في واتساب. ضغط على إرسال باش توصل للإدارة.","success");
 });
@@ -1245,7 +1342,7 @@ document.getElementById("complaintForm").addEventListener("submit",function(e){
 
 (function initManifest(){
  try{
-  const manifest={name:"SOS SERVICES",short_name:"SOS SERVICES",display:"standalone",background_color:"#090b10",theme_color:"#090b10",start_url:"./"};
+  const manifest={name:"SER DÉP",short_name:"SER DÉP",display:"standalone",background_color:"#f4f6f8",theme_color:"#ffffff",start_url:"./"};
   const blob=new Blob([JSON.stringify(manifest)],{type:"application/manifest+json"});
   const link=document.createElement("link");link.rel="manifest";link.href=URL.createObjectURL(blob);
   document.head.appendChild(link);
